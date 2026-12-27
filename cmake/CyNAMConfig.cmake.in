@@ -1,0 +1,5 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(CyDSP 0.7.0 CONFIG)
+include("${CMAKE_CURRENT_LIST_DIR}/CyNAMTargets.cmake")
+check_required_components(CyNAM)

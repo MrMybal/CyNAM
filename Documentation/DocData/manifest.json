@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "name": "CyNAM",
+  "version": "0.1.0",
+  "defaultLocale": "en",
+  "locales": [
+    {
+      "code": "en",
+      "label": "English"
+    },
+    {
+      "code": "fr",
+      "label": "Français"
+    }
+  ],
+  "aliases": {},
+  "pages": [
+    {
+      "id": "build",
+      "title": "Build and link",
+      "description": "Configure CyDSP, build CyNAM for Windows x64 and link the CMake target.",
+      "section": "Getting started",
+      "parent": "overview",
+      "order": 2,
+      "revision": "1",
+      "previous": "overview",
+      "next": "export",
+      "locale": "en",
+      "html": "<h2 id=\"windows\">Windows x64<a class=\"heading-anchor\" href=\"#/en/build/windows\" aria-label=\"Link to Windows x64\">#</a></h2><p>Use CMake 3.24 or newer and Visual Studio 2022 with the C++ desktop tools. Put the CyNAM and CyDSP 0.7.0 source folders next to each other. In a developer PowerShell at the root of CyNAM, create the Python 3.11 environment once if you need the exporter.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">py -3.11 -m venv .venv</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.\\.venv\\Scripts\\python.exe -m pip install numpy</span></code></pre></div><p>Configure after installing NumPy so CMake can find it for the optional Python tests. The C++ library runs without Python.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">cmake --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">cmake --build --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L3\" data-line=\"3\">ctest --preset windows-x64</span></code></pre></div><p>The Release library is in <code>build/windows-x64/Release/</code>. To point at a different source tree, add <code>-DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP</code> to the first command. To use an installed CyDSP package, pass <code>-DCYNAM_CYDSP_SOURCE_DIR=</code> and set <code>CMAKE_PREFIX_PATH</code> to its installation prefix.</p>\n<h2 id=\"host\">Link a host application<a class=\"heading-anchor\" href=\"#/en/build/host\" aria-label=\"Link to Link a host application\">#</a></h2><p>In a CMake project containing the CyNAM directory and an existing target named <code>instrument</code>, use</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cmake</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cmake\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\"><span class=\"token keyword\">add_subdirectory</span><span class=\"token punctuation\">(</span>CyNAM<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\"><span class=\"token keyword\">target_link_libraries</span><span class=\"token punctuation\">(</span>instrument <span class=\"token namespace\">PRIVATE</span> <span class=\"token inserted class-name\">CyNAM::CyNAM</span><span class=\"token punctuation\">)</span></span></code></pre></div><p>For installed libraries, replace <code>add_subdirectory(CyNAM)</code> with <code>find_package(CyNAM 0.1 CONFIG REQUIRED)</code>. Set <code>CMAKE_PREFIX_PATH</code> so CMake can find both CyNAM and CyDSP. The target carries the C++20 requirement and links CyDSP.</p>\n<h2 id=\"options\">Optional targets<a class=\"heading-anchor\" href=\"#/en/build/options\" aria-label=\"Link to Optional targets\">#</a></h2><table>\n<thead>\n<tr>\n<th>CMake option</th>\n<th>Effect</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>CYNAM_BUILD_TESTS</code></td>\n<td>Enables the native tests and, when available, the NumPy round trip.</td>\n</tr>\n<tr>\n<td><code>CYNAM_BUILD_MEASUREMENTS</code></td>\n<td>Builds <code>cynam_cost</code> to measure the cost of a voice. The Windows preset enables it.</td>\n</tr>\n<tr>\n<td><code>CYNAM_INSTALL</code></td>\n<td>Installs headers, the static library, its license, the CMake package and this manual.</td>\n</tr>\n</tbody></table>\n<p>Tests and installation default to on for a standalone build. They default to off as a subdirectory.</p>\n",
+      "text": "Windows x64 # Use CMake 3.24 or newer and Visual Studio 2022 with the C++ desktop tools. Put the CyNAM and CyDSP 0.7.0 source folders next to each other. In a developer PowerShell at the root of CyNAM, create the Python 3.11 environment once if you need the exporter. powershell Copy py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy Configure after installing NumPy so CMake can find it for the optional Python tests. The C++ library runs without Python. powershell Copy cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 The Release library is in build/windows-x64/Release/ . To point at a different source tree, add -DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP to the first command. To use an installed CyDSP package, pass -DCYNAM_CYDSP_SOURCE_DIR= and set CMAKE_PREFIX_PATH to its installation prefix. Link a host application # In a CMake project containing the CyNAM directory and an existing target named instrument , use cmake Copy add_subdirectory ( CyNAM ) target_link_libraries ( instrument PRIVATE CyNAM::CyNAM ) For installed libraries, replace add_subdirectory(CyNAM) with find_package(CyNAM 0.1 CONFIG REQUIRED) . Set CMAKE_PREFIX_PATH so CMake can find both CyNAM and CyDSP. The target carries the C++20 requirement and links CyDSP. Optional targets # CMake option Effect CYNAM_BUILD_TESTS Enables the native tests and, when available, the NumPy round trip. CYNAM_BUILD_MEASUREMENTS Builds cynam_cost to measure the cost of a voice. The Windows preset enables it. CYNAM_INSTALL Installs headers, the static library, its license, the CMake package and this manual. Tests and installation default to on for a standalone build. They default to off as a subdirectory. py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 add_subdirectory(CyNAM) target_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
+      "headings": [
+        {
+          "id": "windows",
+          "text": "Windows x64",
+          "level": 2
+        },
+        {
+          "id": "host",
+          "text": "Link a host application",
+          "level": 2
+        },
+        {
+          "id": "options",
+          "text": "Optional targets",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-3-L1",
+        "code-3-L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "windows",
+          "start": 14,
+          "end": 860
+        },
+        {
+          "anchor": "host",
+          "start": 887,
+          "end": 1302
+        },
+        {
+          "anchor": "options",
+          "start": 1322,
+          "end": 1733
+        }
+      ],
+      "languages": [
+        "powershell",
+        "cmake"
+      ],
+      "code": "py -3.11 -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install numpy\ncmake --preset windows-x64\ncmake --build --preset windows-x64\nctest --preset windows-x64\nadd_subdirectory(CyNAM)\ntarget_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
+      "assets": [],
+      "links": [],
+      "kind": "guide"
+    },
+    {
+      "id": "errors",
+      "title": "Diagnose a failure",
+      "description": "Identify the failing step and keep the last valid network available.",
+      "section": "Reference",
+      "order": 5,
+      "revision": "1",
+      "previous": "run",
+      "next": "trial",
+      "locale": "en",
+      "html": "<h2 id=\"load\">The loader refused a file<a class=\"heading-anchor\" href=\"#/en/errors/load\" aria-label=\"Link to The loader refused a file\">#</a></h2><p><code>cynam::loadNetwork</code> returns a <code>cynam::Status</code>. It replaces the output pointer only on success. A rejected file leaves the previous network available.</p>\n<table>\n<thead>\n<tr>\n<th>Status</th>\n<th>What to check</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ok</code></td>\n<td>The buffer is valid and matches the expected shape. Prepare the runner.</td>\n</tr>\n<tr>\n<td><code>unsupported_format</code></td>\n<td>Check the CYDN signature and version 1. A training checkpoint uses a different format.</td>\n</tr>\n<tr>\n<td><code>invalid_argument</code></td>\n<td>Check the byte count, checksum and layer data. Re-export from the original weights and read the complete file in binary mode.</td>\n</tr>\n<tr>\n<td><code>channel_mismatch</code></td>\n<td>Compare the expected inputs and outputs with the first and last layer. The example uses <code>{2, 1}</code>.</td>\n</tr>\n</tbody></table>\n<p>A very short file may fail before the loader can identify its format. Check the file size first. CyDSP 0.7.0 allows at most 256 layers, 4,096 values per layer and 67,108,864 parameters.</p>\n<h2 id=\"values\">The values differ<a class=\"heading-anchor\" href=\"#/en/errors/values\" aria-label=\"Link to The values differ\">#</a></h2><p>Check <a href=\"#/en/export/layers\">matrix orientation</a> in Python and <a href=\"#/en/run/blocks\">channel order</a> in C++. Compare one frame before comparing a complete block. If <code>prepare</code> fails with <code>unsupported_backend</code> after a manual selection, omit the backend argument to allow automatic selection.</p>\n<h2 id=\"numpy\">CTest lists one test<a class=\"heading-anchor\" href=\"#/en/errors/numpy\" aria-label=\"Link to CTest lists one test\">#</a></h2><p>The native reference is always available when tests are enabled. Verify that <code>.\\.venv\\Scripts\\python.exe -c &quot;import numpy&quot;</code> succeeds. Reconfigure with <code>cmake --preset windows-x64 -DCYNAM_PYTHON=&quot;$PWD/.venv/Scripts/python.exe&quot;</code>, then rebuild and run CTest. With NumPy available, CTest lists three tests.</p>\n",
+      "text": "The loader refused a file # cynam::loadNetwork returns a cynam::Status . It replaces the output pointer only on success. A rejected file leaves the previous network available. Status What to check ok The buffer is valid and matches the expected shape. Prepare the runner. unsupported_format Check the CYDN signature and version 1. A training checkpoint uses a different format. invalid_argument Check the byte count, checksum and layer data. Re-export from the original weights and read the complete file in binary mode. channel_mismatch Compare the expected inputs and outputs with the first and last layer. The example uses {2, 1} . A very short file may fail before the loader can identify its format. Check the file size first. CyDSP 0.7.0 allows at most 256 layers, 4,096 values per layer and 67,108,864 parameters. The values differ # Check matrix orientation in Python and channel order in C++. Compare one frame before comparing a complete block. If prepare fails with unsupported_backend after a manual selection, omit the backend argument to allow automatic selection. CTest lists one test # The native reference is always available when tests are enabled. Verify that .\\.venv\\Scripts\\python.exe -c \"import numpy\" succeeds. Reconfigure with cmake --preset windows-x64 -DCYNAM_PYTHON=\"$PWD/.venv/Scripts/python.exe\" , then rebuild and run CTest. With NumPy available, CTest lists three tests.",
+      "headings": [
+        {
+          "id": "load",
+          "text": "The loader refused a file",
+          "level": 2
+        },
+        {
+          "id": "values",
+          "text": "The values differ",
+          "level": 2
+        },
+        {
+          "id": "numpy",
+          "text": "CTest lists one test",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "load",
+          "start": 28,
+          "end": 820
+        },
+        {
+          "anchor": "values",
+          "start": 841,
+          "end": 1078
+        },
+        {
+          "anchor": "numpy",
+          "start": 1102,
+          "end": 1401
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/en/export/layers",
+        "#/en/run/blocks"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "export",
+      "title": "Export with NumPy",
+      "description": "Set the layer dimensions, check the reference values and pack a CYDN file.",
+      "section": "Getting started",
+      "parent": "overview",
+      "order": 3,
+      "revision": "1",
+      "previous": "build",
+      "next": "run",
+      "locale": "en",
+      "html": "<h2 id=\"write\">Write the mixer<a class=\"heading-anchor\" href=\"#/en/export/write\" aria-label=\"Link to Write the mixer\">#</a></h2><p>From the CyNAM root, set <code>$env:PYTHONPATH = (Resolve-Path .\\python).Path</code> in PowerShell. Run <code>.\\.venv\\Scripts\\python.exe</code> and enter the following code.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>python</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-python\"><span class=\"code-line\" id=\"L1\" data-line=\"1\"><span class=\"token keyword\">from</span> pathlib <span class=\"token keyword\">import</span> Path</span><span class=\"code-line\" id=\"L2\" data-line=\"2\"><span class=\"token keyword\">import</span> numpy <span class=\"token keyword\">as</span> np</span><span class=\"code-line\" id=\"L3\" data-line=\"3\"><span class=\"token keyword\">from</span> cynam<span class=\"token punctuation\">.</span>dense <span class=\"token keyword\">import</span> evaluate<span class=\"token punctuation\">,</span> multiplications<span class=\"token punctuation\">,</span> pack</span><span class=\"code-line\" id=\"L4\" data-line=\"4\"> </span><span class=\"code-line\" id=\"L5\" data-line=\"5\">weights <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token punctuation\">[</span><span class=\"token number\">0.5</span><span class=\"token punctuation\">,</span> <span class=\"token operator\">-</span><span class=\"token number\">0.25</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L6\" data-line=\"6\">bias <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token number\">0.125</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L7\" data-line=\"7\">layers <span class=\"token operator\">=</span> <span class=\"token punctuation\">[</span><span class=\"token punctuation\">(</span>weights<span class=\"token punctuation\">,</span> bias<span class=\"token punctuation\">,</span> <span class=\"token string\">\"linear\"</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">]</span></span><span class=\"code-line\" id=\"L8\" data-line=\"8\">frames <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token punctuation\">[</span><span class=\"token number\">1.0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">0.5</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> <span class=\"token punctuation\">[</span><span class=\"token number\">0.0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1.0</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L9\" data-line=\"9\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span>evaluate<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">,</span> frames<span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>ravel<span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>tolist<span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L10\" data-line=\"10\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span>multiplications<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L11\" data-line=\"11\">payload <span class=\"token operator\">=</span> pack<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L12\" data-line=\"12\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span><span class=\"token builtin\">len</span><span class=\"token punctuation\">(</span>payload<span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L13\" data-line=\"13\">Path<span class=\"token punctuation\">(</span><span class=\"token string\">\"build/mixer.cydn\"</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>write_bytes<span class=\"token punctuation\">(</span>payload<span class=\"token punctuation\">)</span></span></code></pre></div><p>After the <a href=\"#/en/build/windows\">build</a>, the <code>build</code> folder already exists. The three printed results are <code>[0.5, -0.125]</code>, <code>2</code> and <code>44</code>. Use the resulting file in the <a href=\"#/en/run/example\">C++ example</a>.</p>\n<h2 id=\"layers\">Supply your own layers<a class=\"heading-anchor\" href=\"#/en/export/layers\" aria-label=\"Link to Supply your own layers\">#</a></h2><p>Each tuple has a weight matrix shaped <code>[outputs, inputs]</code>, a bias vector shaped <code>[outputs]</code> and an activation name. Use one row per output. The next matrix needs one column for each output of the previous layer.</p>\n<ul>\n<li><code>pack(layers)</code> returns bytes. Use at least one layer and finite values representable in float32. Supported names are <code>linear</code>, <code>relu</code>, <code>leakyRelu</code>, <code>tanh</code>, <code>sigmoid</code>, <code>softsign</code> and <code>silu</code>.</li>\n<li><code>evaluate(layers, frames)</code> takes one row per frame and returns one column per output. By default it computes in float64. Expect small rounding differences with a float32 runner.</li>\n<li><code>multiplications(layers)</code> counts the weights multiplied per frame. Activation costs are separate.</li>\n</ul>\n<p>A transposed two-input matrix has shape <code>(2, 1)</code> and describes two outputs. If the bias has only one entry, the exporter rejects that combination.</p>\n",
+      "text": "Write the mixer # From the CyNAM root, set $env:PYTHONPATH = (Resolve-Path .\\python).Path in PowerShell. Run .\\.venv\\Scripts\\python.exe and enter the following code. python Copy from pathlib import Path import numpy as np from cynam . dense import evaluate , multiplications , pack weights = np . array ( [ [ 0.5 , - 0.25 ] ] , dtype = np . float32 ) bias = np . array ( [ 0.125 ] , dtype = np . float32 ) layers = [ ( weights , bias , \"linear\" ) ] frames = np . array ( [ [ 1.0 , 0.5 ] , [ 0.0 , 1.0 ] ] , dtype = np . float32 ) print ( evaluate ( layers , frames ) . ravel ( ) . tolist ( ) ) print ( multiplications ( layers ) ) payload = pack ( layers ) print ( len ( payload ) ) Path ( \"build/mixer.cydn\" ) . write_bytes ( payload ) After the build , the build folder already exists. The three printed results are [0.5, -0.125] , 2 and 44 . Use the resulting file in the C++ example . Supply your own layers # Each tuple has a weight matrix shaped [outputs, inputs] , a bias vector shaped [outputs] and an activation name. Use one row per output. The next matrix needs one column for each output of the previous layer. pack(layers) returns bytes. Use at least one layer and finite values representable in float32. Supported names are linear , relu , leakyRelu , tanh , sigmoid , softsign and silu . evaluate(layers, frames) takes one row per frame and returns one column per output. By default it computes in float64. Expect small rounding differences with a float32 runner. multiplications(layers) counts the weights multiplied per frame. Activation costs are separate. A transposed two-input matrix has shape (2, 1) and describes two outputs. If the bias has only one entry, the exporter rejects that combination. from pathlib import Path import numpy as np from cynam.dense import evaluate, multiplications, pack weights = np.array([[0.5, -0.25]], dtype=np.float32) bias = np.array([0.125], dtype=np.float32) layers = [(weights, bias, \"linear\")] frames = np.array([[1.0, 0.5], [0.0, 1.0]], dtype=np.float32) print(evaluate(layers, frames).ravel().tolist()) print(multiplications(layers)) payload = pack(layers) print(len(payload)) Path(\"build/mixer.cydn\").write_bytes(payload)",
+      "headings": [
+        {
+          "id": "write",
+          "text": "Write the mixer",
+          "level": 2
+        },
+        {
+          "id": "layers",
+          "text": "Supply your own layers",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "L13"
+      ],
+      "searchSections": [
+        {
+          "anchor": "write",
+          "start": 18,
+          "end": 888
+        },
+        {
+          "anchor": "layers",
+          "start": 914,
+          "end": 1719
+        }
+      ],
+      "languages": [
+        "python"
+      ],
+      "code": "from pathlib import Path\nimport numpy as np\nfrom cynam.dense import evaluate, multiplications, pack\n\nweights = np.array([[0.5, -0.25]], dtype=np.float32)\nbias = np.array([0.125], dtype=np.float32)\nlayers = [(weights, bias, \"linear\")]\nframes = np.array([[1.0, 0.5], [0.0, 1.0]], dtype=np.float32)\nprint(evaluate(layers, frames).ravel().tolist())\nprint(multiplications(layers))\npayload = pack(layers)\nprint(len(payload))\nPath(\"build/mixer.cydn\").write_bytes(payload)",
+      "assets": [],
+      "links": [
+        "#/en/build/windows",
+        "#/en/run/example"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "overview",
+      "title": "Your first network",
+      "description": "Follow two numbers from a NumPy layer to a C++ audio callback.",
+      "section": "Getting started",
+      "order": 1,
+      "revision": "1",
+      "next": "build",
+      "locale": "en",
+      "html": "<p>CyNAM lets an audio application run a small dense network written in Python. The application reads the bytes once. Each voice then uses the same weights and its own working memory.</p>\n<h2 id=\"mixer\">A two-input mixer<a class=\"heading-anchor\" href=\"#/en/overview/mixer\" aria-label=\"Link to A two-input mixer\">#</a></h2><p>Take two input values, halve the first, subtract a quarter of the second and add a bias of 0.125. A single linear layer can do that. These two frames make it easy to check the order of the inputs.</p>\n<table>\n<thead>\n<tr>\n<th>Frame</th>\n<th align=\"right\">Input 0</th>\n<th align=\"right\">Input 1</th>\n<th align=\"right\">Output</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">0.5</td>\n<td align=\"right\">0.5</td>\n</tr>\n<tr>\n<td>1</td>\n<td align=\"right\">0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">−0.125</td>\n</tr>\n</tbody></table>\n<ol>\n<li><a href=\"#/en/build/windows\">Build the library</a> and link your application.</li>\n<li><a href=\"#/en/export/write\">Write the layer</a> as a 44-byte <code>.cydn</code> file.</li>\n<li><a href=\"#/en/run/example\">Run both frames in C++</a> and compare the results above.</li>\n</ol>\n<h2 id=\"scope\">What the file contains<a class=\"heading-anchor\" href=\"#/en/overview/scope\" aria-label=\"Link to What the file contains\">#</a></h2><p>A CYDN v1 file carries the network topology, activations, weights and biases. The host supplies the meaning of each input and output. For example, 120 output values could describe the levels of 96 partials and 24 noise bands. Turning those levels into audio requires a synthesizer.</p>\n<p>CyNAM 0.1.0 covers network export and inference. The two <a href=\"#/en/trial/methods\">sound modelling experiments</a> are separate. The instrument format <code>.cynam</code>, a general training tool and the polyphonic instrument are planned for later versions.</p>\n",
+      "text": "CyNAM lets an audio application run a small dense network written in Python. The application reads the bytes once. Each voice then uses the same weights and its own working memory. A two-input mixer # Take two input values, halve the first, subtract a quarter of the second and add a bias of 0.125. A single linear layer can do that. These two frames make it easy to check the order of the inputs. Frame Input 0 Input 1 Output 0 1 0.5 0.5 1 0 1 −0.125 Build the library and link your application. Write the layer as a 44-byte .cydn file. Run both frames in C++ and compare the results above. What the file contains # A CYDN v1 file carries the network topology, activations, weights and biases. The host supplies the meaning of each input and output. For example, 120 output values could describe the levels of 96 partials and 24 noise bands. Turning those levels into audio requires a synthesizer. CyNAM 0.1.0 covers network export and inference. The two sound modelling experiments are separate. The instrument format .cynam , a general training tool and the polyphonic instrument are planned for later versions.",
+      "headings": [
+        {
+          "id": "mixer",
+          "text": "A two-input mixer",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "text": "What the file contains",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "mixer",
+          "start": 201,
+          "end": 591
+        },
+        {
+          "anchor": "scope",
+          "start": 617,
+          "end": 1114
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/en/build/windows",
+        "#/en/export/write",
+        "#/en/run/example",
+        "#/en/trial/methods"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "run",
+      "title": "Run a network in C++",
+      "description": "Load a byte span, prepare a runner and process individual frames or audio blocks.",
+      "section": "Getting started",
+      "parent": "overview",
+      "order": 4,
+      "revision": "1",
+      "previous": "export",
+      "next": "errors",
+      "locale": "en",
+      "html": "<h2 id=\"example\">Check the mixer<a class=\"heading-anchor\" href=\"#/en/run/example\" aria-label=\"Link to Check the mixer\">#</a></h2><p>Read <a href=\"#/en/export/write\">mixer.cydn</a> in binary mode in your application and pass its contents to <code>checkMixer</code>. This small example runs entirely on a control thread. It returns <code>true</code> for the two frames in the <a href=\"#/en/overview/mixer\">mixer table</a>.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"L1\" data-line=\"1\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;cynam/CyNAM.h></span></span></span><span class=\"code-line\" id=\"L2\" data-line=\"2\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;array></span></span></span><span class=\"code-line\" id=\"L3\" data-line=\"3\"> </span><span class=\"code-line\" id=\"L4\" data-line=\"4\"><span class=\"token keyword\">bool</span> <span class=\"token function\">checkMixer</span><span class=\"token punctuation\">(</span>std<span class=\"token double-colon punctuation\">::</span>span<span class=\"token operator\">&lt;</span><span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>byte<span class=\"token operator\">></span> bytes<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"L5\" data-line=\"5\">    <span class=\"token keyword\">using</span> cynam<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L6\" data-line=\"6\">    std<span class=\"token double-colon punctuation\">::</span>shared_ptr<span class=\"token operator\">&lt;</span><span class=\"token keyword\">const</span> cydsp<span class=\"token double-colon punctuation\">::</span>DenseNetwork<span class=\"token operator\">></span> network<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L7\" data-line=\"7\">    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span>cynam<span class=\"token double-colon punctuation\">::</span><span class=\"token function\">loadNetwork</span><span class=\"token punctuation\">(</span>bytes<span class=\"token punctuation\">,</span> <span class=\"token punctuation\">{</span><span class=\"token number\">2</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">,</span> network<span class=\"token punctuation\">)</span> <span class=\"token operator\">!=</span> Status<span class=\"token double-colon punctuation\">::</span>ok<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L8\" data-line=\"8\">        <span class=\"token keyword\">return</span> <span class=\"token boolean\">false</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L9\" data-line=\"9\">    cydsp<span class=\"token double-colon punctuation\">::</span>DenseNetworkRunner runner<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L10\" data-line=\"10\">    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span>runner<span class=\"token punctuation\">.</span><span class=\"token function\">prepare</span><span class=\"token punctuation\">(</span>network<span class=\"token punctuation\">)</span> <span class=\"token operator\">!=</span> Status<span class=\"token double-colon punctuation\">::</span>ok<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L11\" data-line=\"11\">        <span class=\"token keyword\">return</span> <span class=\"token boolean\">false</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L12\" data-line=\"12\"> </span><span class=\"code-line\" id=\"L13\" data-line=\"13\">    <span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>array<span class=\"token operator\">&lt;</span><span class=\"token keyword\">float</span><span class=\"token punctuation\">,</span> <span class=\"token number\">2</span><span class=\"token operator\">></span> a<span class=\"token punctuation\">{</span><span class=\"token number\">1.0f</span><span class=\"token punctuation\">,</span> <span class=\"token number\">0.5f</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">,</span> b<span class=\"token punctuation\">{</span><span class=\"token number\">0.0f</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1.0f</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L14\" data-line=\"14\">    std<span class=\"token double-colon punctuation\">::</span>array<span class=\"token operator\">&lt;</span><span class=\"token keyword\">float</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1</span><span class=\"token operator\">></span> out<span class=\"token punctuation\">{</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L15\" data-line=\"15\">    <span class=\"token keyword\">return</span> runner<span class=\"token punctuation\">.</span><span class=\"token function\">process</span><span class=\"token punctuation\">(</span>a<span class=\"token punctuation\">,</span> out<span class=\"token punctuation\">)</span> <span class=\"token operator\">==</span> Status<span class=\"token double-colon punctuation\">::</span>ok <span class=\"token operator\">&amp;&amp;</span> out<span class=\"token punctuation\">[</span><span class=\"token number\">0</span><span class=\"token punctuation\">]</span> <span class=\"token operator\">==</span> <span class=\"token number\">0.5f</span> <span class=\"token operator\">&amp;&amp;</span></span><span class=\"code-line\" id=\"L16\" data-line=\"16\">           runner<span class=\"token punctuation\">.</span><span class=\"token function\">process</span><span class=\"token punctuation\">(</span>b<span class=\"token punctuation\">,</span> out<span class=\"token punctuation\">)</span> <span class=\"token operator\">==</span> Status<span class=\"token double-colon punctuation\">::</span>ok <span class=\"token operator\">&amp;&amp;</span> out<span class=\"token punctuation\">[</span><span class=\"token number\">0</span><span class=\"token punctuation\">]</span> <span class=\"token operator\">==</span> <span class=\"token operator\">-</span><span class=\"token number\">0.125f</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L17\" data-line=\"17\"><span class=\"token punctuation\">}</span></span></code></pre></div><h2 id=\"audio\">Keep the callback small<a class=\"heading-anchor\" href=\"#/en/run/audio\" aria-label=\"Link to Keep the callback small\">#</a></h2><ol>\n<li>On a control thread, call <code>cynam::loadNetwork(bytes, expected, result)</code>. Set <code>NetworkShape::inputs</code> and <code>outputs</code> to the dimensions your host accepts. Check the <a href=\"#/en/errors/load\">returned status</a> before using the result.</li>\n<li>Prepare a <code>cydsp::DenseNetworkRunner</code> for each voice or processing thread. Share the immutable network. Keep the runners alive across callbacks.</li>\n<li>In the audio callback, pass preallocated buffers to <code>process</code>. Handle a failure without logging or allocating on that thread.</li>\n<li>When replacing a network, prepare the replacement off the audio thread. Wait for the last callback using the old runners to finish before destroying those runners and releasing the last reference on a control thread.</li>\n</ol>\n<h2 id=\"blocks\">Process several frames<a class=\"heading-anchor\" href=\"#/en/run/blocks\" aria-label=\"Link to Process several frames\">#</a></h2><p>For <code>N</code> frames of the mixer, pass a <code>cydsp::AudioBlock&lt;const float&gt;</code> with two channels and a <code>cydsp::AudioBlock&lt;float&gt;</code> with one channel. Both blocks must have <code>N</code> frames. Channel 0 holds the first input across time, channel 1 the second. With the example above, they contain <code>[1, 0]</code> and <code>[0.5, 1]</code>.</p>\n<p>For the same runner and input sequence, splitting a block into smaller calls preserves the output. Let CyDSP choose the CPU backend during preparation.</p>\n",
+      "text": "Check the mixer # Read mixer.cydn in binary mode in your application and pass its contents to checkMixer . This small example runs entirely on a control thread. It returns true for the two frames in the mixer table . cpp Copy # include <cynam/CyNAM.h> # include <array> bool checkMixer ( std :: span < const std :: byte > bytes ) { using cynam :: Status ; std :: shared_ptr < const cydsp :: DenseNetwork > network ; if ( cynam :: loadNetwork ( bytes , { 2 , 1 } , network ) != Status :: ok ) return false ; cydsp :: DenseNetworkRunner runner ; if ( runner . prepare ( network ) != Status :: ok ) return false ; const std :: array < float , 2 > a { 1.0f , 0.5f } , b { 0.0f , 1.0f } ; std :: array < float , 1 > out { } ; return runner . process ( a , out ) == Status :: ok && out [ 0 ] == 0.5f && runner . process ( b , out ) == Status :: ok && out [ 0 ] == - 0.125f ; } Keep the callback small # On a control thread, call cynam::loadNetwork(bytes, expected, result) . Set NetworkShape::inputs and outputs to the dimensions your host accepts. Check the returned status before using the result. Prepare a cydsp::DenseNetworkRunner for each voice or processing thread. Share the immutable network. Keep the runners alive across callbacks. In the audio callback, pass preallocated buffers to process . Handle a failure without logging or allocating on that thread. When replacing a network, prepare the replacement off the audio thread. Wait for the last callback using the old runners to finish before destroying those runners and releasing the last reference on a control thread. Process several frames # For N frames of the mixer, pass a cydsp::AudioBlock<const float> with two channels and a cydsp::AudioBlock<float> with one channel. Both blocks must have N frames. Channel 0 holds the first input across time, channel 1 the second. With the example above, they contain [1, 0] and [0.5, 1] . For the same runner and input sequence, splitting a block into smaller calls preserves the output. Let CyDSP choose the CPU backend during preparation. #include <cynam/CyNAM.h> #include <array> bool checkMixer(std::span<const std::byte> bytes) { using cynam::Status; std::shared_ptr<const cydsp::DenseNetwork> network; if (cynam::loadNetwork(bytes, {2, 1}, network) != Status::ok) return false; cydsp::DenseNetworkRunner runner; if (runner.prepare(network) != Status::ok) return false; const std::array<float, 2> a{1.0f, 0.5f}, b{0.0f, 1.0f}; std::array<float, 1> out{}; return runner.process(a, out) == Status::ok && out[0] == 0.5f && runner.process(b, out) == Status::ok && out[0] == -0.125f; }",
+      "headings": [
+        {
+          "id": "example",
+          "text": "Check the mixer",
+          "level": 2
+        },
+        {
+          "id": "audio",
+          "text": "Keep the callback small",
+          "level": 2
+        },
+        {
+          "id": "blocks",
+          "text": "Process several frames",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        "L17"
+      ],
+      "searchSections": [
+        {
+          "anchor": "example",
+          "start": 18,
+          "end": 870
+        },
+        {
+          "anchor": "audio",
+          "start": 897,
+          "end": 1578
+        },
+        {
+          "anchor": "blocks",
+          "start": 1604,
+          "end": 2045
+        }
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "code": "#include <cynam/CyNAM.h>\n#include <array>\n\nbool checkMixer(std::span<const std::byte> bytes) {\n    using cynam::Status;\n    std::shared_ptr<const cydsp::DenseNetwork> network;\n    if (cynam::loadNetwork(bytes, {2, 1}, network) != Status::ok)\n        return false;\n    cydsp::DenseNetworkRunner runner;\n    if (runner.prepare(network) != Status::ok)\n        return false;\n\n    const std::array<float, 2> a{1.0f, 0.5f}, b{0.0f, 1.0f};\n    std::array<float, 1> out{};\n    return runner.process(a, out) == Status::ok && out[0] == 0.5f &&\n           runner.process(b, out) == Status::ok && out[0] == -0.125f;\n}",
+      "assets": [],
+      "links": [
+        "#/en/export/write",
+        "#/en/overview/mixer",
+        "#/en/errors/load"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "trial",
+      "title": "Explore the sound experiments",
+      "description": "Compare samples and partials using the included clarinet, flute and piano measurements.",
+      "section": "Reference",
+      "order": 6,
+      "revision": "1",
+      "previous": "errors",
+      "locale": "en",
+      "html": "<h2 id=\"methods\">What do A and B predict?<a class=\"heading-anchor\" href=\"#/en/trial/methods\" aria-label=\"Link to What do A and B predict?\">#</a></h2><p>Both experiments use a note, velocity and elapsed time. They differ in what the network produces.</p>\n<table>\n<thead>\n<tr>\n<th>Method</th>\n<th>Output</th>\n<th>What the host still needs</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>One audio sample per evaluation</td>\n<td>Oscillator and noise inputs at the audio rate.</td>\n</tr>\n<tr>\n<td>B</td>\n<td>Levels for 96 partials and 24 noise bands</td>\n<td>A bank of oscillators and noise filters that interpolates the levels.</td>\n</tr>\n</tbody></table>\n<p>The <code>.cydn</code> files in <code>trial/results/</code> contain only the networks. Neither experiment defines a complete instrument file. The choice of method remains open.</p>\n<h2 id=\"compare\">Read the measurements<a class=\"heading-anchor\" href=\"#/en/trial/compare\" aria-label=\"Link to Read the measurements\">#</a></h2><p>Open <code>trial/results/measures-clarinet.json</code>. Under <code>networks</code>, check <code>inputs</code>, <code>outputs</code> and <code>bytes</code> before loading one of the files. Under <code>rows</code>, compare entries with the same <code>note</code> and <code>split</code>. A smaller <code>band</code> value means a closer match to the recording in third-octave bands, measured in dB.</p>\n<p>Select <code>pitch</code> for a held-out pitch or <code>velocity</code> for a held-out playing intensity. Compare <code>A</code> and <code>B</code> with <code>harmonic</code>, the classical baseline. Check the other training runs (<code>A2</code>, <code>B2</code> and <code>B3</code>) before interpreting a small difference.</p>\n<p>With NumPy and PyTorch in the project environment, run <code>.\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet</code> for a text summary. Reading the existing measurements requires no sound bank. Training and listening examples use local VSCO and VCSL recordings.</p>\n",
+      "text": "What do A and B predict? # Both experiments use a note, velocity and elapsed time. They differ in what the network produces. Method Output What the host still needs A One audio sample per evaluation Oscillator and noise inputs at the audio rate. B Levels for 96 partials and 24 noise bands A bank of oscillators and noise filters that interpolates the levels. The .cydn files in trial/results/ contain only the networks. Neither experiment defines a complete instrument file. The choice of method remains open. Read the measurements # Open trial/results/measures-clarinet.json . Under networks , check inputs , outputs and bytes before loading one of the files. Under rows , compare entries with the same note and split . A smaller band value means a closer match to the recording in third-octave bands, measured in dB. Select pitch for a held-out pitch or velocity for a held-out playing intensity. Compare A and B with harmonic , the classical baseline. Check the other training runs ( A2 , B2 and B3 ) before interpreting a small difference. With NumPy and PyTorch in the project environment, run .\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet for a text summary. Reading the existing measurements requires no sound bank. Training and listening examples use local VSCO and VCSL recordings.",
+      "headings": [
+        {
+          "id": "methods",
+          "text": "What do A and B predict?",
+          "level": 2
+        },
+        {
+          "id": "compare",
+          "text": "Read the measurements",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "methods",
+          "start": 27,
+          "end": 510
+        },
+        {
+          "anchor": "compare",
+          "start": 535,
+          "end": 1307
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [],
+      "kind": "guide"
+    },
+    {
+      "id": "build",
+      "title": "Compiler et intégrer",
+      "description": "Configurez CyDSP, compilez CyNAM pour Windows x64 et liez la cible CMake.",
+      "section": "Premiers pas",
+      "parent": "overview",
+      "order": 2,
+      "sourceRevision": "1",
+      "previous": "overview",
+      "next": "export",
+      "locale": "fr",
+      "html": "<h2 id=\"windows\">Windows x64<a class=\"heading-anchor\" href=\"#/fr/build/windows\" aria-label=\"Lien vers Windows x64\">#</a></h2><p>Utilisez CMake 3.24 ou plus récent et Visual Studio 2022 avec les outils de développement de bureau en C++. Placez les dossiers sources de CyNAM et de CyDSP 0.7.0 côte à côte. Si vous avez besoin de l’exporteur, créez une fois l’environnement Python 3.11 dans un PowerShell développeur à la racine de CyNAM.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">py -3.11 -m venv .venv</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.\\.venv\\Scripts\\python.exe -m pip install numpy</span></code></pre></div><p>Lancez la configuration après l’installation de NumPy pour que CMake le détecte et active les tests Python facultatifs. La bibliothèque C++ fonctionne sans Python.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">cmake --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">cmake --build --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L3\" data-line=\"3\">ctest --preset windows-x64</span></code></pre></div><p>La bibliothèque Release se trouve dans <code>build/windows-x64/Release/</code>. Pour indiquer un autre dossier de sources, ajoutez <code>-DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP</code> à la première commande. Pour utiliser un paquet CyDSP installé, passez <code>-DCYNAM_CYDSP_SOURCE_DIR=</code> et réglez <code>CMAKE_PREFIX_PATH</code> sur son préfixe d’installation.</p>\n<h2 id=\"host\">Lier une application hôte<a class=\"heading-anchor\" href=\"#/fr/build/host\" aria-label=\"Lien vers Lier une application hôte\">#</a></h2><p>Dans un projet CMake qui contient le dossier CyNAM et une cible existante nommée <code>instrument</code>, ajoutez ces deux lignes.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cmake</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cmake\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\"><span class=\"token keyword\">add_subdirectory</span><span class=\"token punctuation\">(</span>CyNAM<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\"><span class=\"token keyword\">target_link_libraries</span><span class=\"token punctuation\">(</span>instrument <span class=\"token namespace\">PRIVATE</span> <span class=\"token inserted class-name\">CyNAM::CyNAM</span><span class=\"token punctuation\">)</span></span></code></pre></div><p>Pour des bibliothèques installées, remplacez <code>add_subdirectory(CyNAM)</code> par <code>find_package(CyNAM 0.1 CONFIG REQUIRED)</code>. Réglez <code>CMAKE_PREFIX_PATH</code> pour que CMake trouve CyNAM et CyDSP. La cible impose C++20 et assure la liaison avec CyDSP.</p>\n<h2 id=\"options\">Options de compilation<a class=\"heading-anchor\" href=\"#/fr/build/options\" aria-label=\"Lien vers Options de compilation\">#</a></h2><table>\n<thead>\n<tr>\n<th>Option CMake</th>\n<th>Effet</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>CYNAM_BUILD_TESTS</code></td>\n<td>Active les tests natifs et, si NumPy est disponible, le passage de Python au C++.</td>\n</tr>\n<tr>\n<td><code>CYNAM_BUILD_MEASUREMENTS</code></td>\n<td>Compile <code>cynam_cost</code> pour mesurer le coût d’une voix. Le préréglage Windows active cette option.</td>\n</tr>\n<tr>\n<td><code>CYNAM_INSTALL</code></td>\n<td>Installe les en-têtes, la bibliothèque statique, sa licence, le paquet CMake et ce manuel.</td>\n</tr>\n</tbody></table>\n<p>Par défaut, les tests et l’installation sont activés quand CyNAM est le projet principal et désactivés quand il est ajouté en sous-dossier.</p>\n",
+      "text": "Windows x64 # Utilisez CMake 3.24 ou plus récent et Visual Studio 2022 avec les outils de développement de bureau en C++. Placez les dossiers sources de CyNAM et de CyDSP 0.7.0 côte à côte. Si vous avez besoin de l’exporteur, créez une fois l’environnement Python 3.11 dans un PowerShell développeur à la racine de CyNAM. powershell Copier py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy Lancez la configuration après l’installation de NumPy pour que CMake le détecte et active les tests Python facultatifs. La bibliothèque C++ fonctionne sans Python. powershell Copier cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 La bibliothèque Release se trouve dans build/windows-x64/Release/ . Pour indiquer un autre dossier de sources, ajoutez -DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP à la première commande. Pour utiliser un paquet CyDSP installé, passez -DCYNAM_CYDSP_SOURCE_DIR= et réglez CMAKE_PREFIX_PATH sur son préfixe d’installation. Lier une application hôte # Dans un projet CMake qui contient le dossier CyNAM et une cible existante nommée instrument , ajoutez ces deux lignes. cmake Copier add_subdirectory ( CyNAM ) target_link_libraries ( instrument PRIVATE CyNAM::CyNAM ) Pour des bibliothèques installées, remplacez add_subdirectory(CyNAM) par find_package(CyNAM 0.1 CONFIG REQUIRED) . Réglez CMAKE_PREFIX_PATH pour que CMake trouve CyNAM et CyDSP. La cible impose C++20 et assure la liaison avec CyDSP. Options de compilation # Option CMake Effet CYNAM_BUILD_TESTS Active les tests natifs et, si NumPy est disponible, le passage de Python au C++. CYNAM_BUILD_MEASUREMENTS Compile cynam_cost pour mesurer le coût d’une voix. Le préréglage Windows active cette option. CYNAM_INSTALL Installe les en-têtes, la bibliothèque statique, sa licence, le paquet CMake et ce manuel. Par défaut, les tests et l’installation sont activés quand CyNAM est le projet principal et désactivés quand il est ajouté en sous-dossier. py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 add_subdirectory(CyNAM) target_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
+      "headings": [
+        {
+          "id": "windows",
+          "text": "Windows x64",
+          "level": 2
+        },
+        {
+          "id": "host",
+          "text": "Lier une application hôte",
+          "level": 2
+        },
+        {
+          "id": "options",
+          "text": "Options de compilation",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-3-L1",
+        "code-3-L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "windows",
+          "start": 14,
+          "end": 998
+        },
+        {
+          "anchor": "host",
+          "start": 1027,
+          "end": 1476
+        },
+        {
+          "anchor": "options",
+          "start": 1502,
+          "end": 1985
+        }
+      ],
+      "languages": [
+        "powershell",
+        "cmake"
+      ],
+      "code": "py -3.11 -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install numpy\ncmake --preset windows-x64\ncmake --build --preset windows-x64\nctest --preset windows-x64\nadd_subdirectory(CyNAM)\ntarget_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
+      "assets": [],
+      "links": [],
+      "kind": "guide",
+      "revision": "31eb2f00be53"
+    },
+    {
+      "id": "errors",
+      "title": "Diagnostiquer un échec",
+      "description": "Identifiez l’étape en cause et gardez le dernier réseau valide disponible.",
+      "section": "Référence",
+      "order": 5,
+      "sourceRevision": "1",
+      "previous": "run",
+      "next": "trial",
+      "locale": "fr",
+      "html": "<h2 id=\"load\">Le chargement échoue<a class=\"heading-anchor\" href=\"#/fr/errors/load\" aria-label=\"Lien vers Le chargement échoue\">#</a></h2><p><code>cynam::loadNetwork</code> renvoie un <code>cynam::Status</code>. La fonction remplace le pointeur de sortie uniquement en cas de succès. Le réseau précédent reste disponible si elle refuse le fichier.</p>\n<table>\n<thead>\n<tr>\n<th>Statut</th>\n<th>Points à vérifier</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ok</code></td>\n<td>Le tampon est valide et les dimensions correspondent. Préparez le calcul.</td>\n</tr>\n<tr>\n<td><code>unsupported_format</code></td>\n<td>Vérifiez la signature CYDN et la version 1. Une sauvegarde d’entraînement emploie un autre format.</td>\n</tr>\n<tr>\n<td><code>invalid_argument</code></td>\n<td>Vérifiez la taille, la somme de contrôle et les données des couches. Réexportez les poids d’origine et lisez tout le fichier en mode binaire.</td>\n</tr>\n<tr>\n<td><code>channel_mismatch</code></td>\n<td>Comparez les dimensions attendues à celles de la première et de la dernière couche. L’exemple utilise <code>{2, 1}</code>.</td>\n</tr>\n</tbody></table>\n<p>Un fichier très court peut empêcher l’identification du format. Vérifiez d’abord sa taille. CyDSP 0.7.0 accepte au plus 256 couches, 4 096 valeurs par couche et 67 108 864 paramètres.</p>\n<h2 id=\"values\">Les valeurs diffèrent<a class=\"heading-anchor\" href=\"#/fr/errors/values\" aria-label=\"Lien vers Les valeurs diffèrent\">#</a></h2><p>Vérifiez <a href=\"#/fr/export/layers\">l’orientation des matrices</a> en Python et <a href=\"#/fr/run/blocks\">l’ordre des canaux</a> en C++. Comparez une trame avant de comparer un bloc entier. Si <code>prepare</code> renvoie <code>unsupported_backend</code> après une sélection manuelle, omettez le deuxième argument pour rétablir la sélection automatique.</p>\n<h2 id=\"numpy\">CTest ne trouve qu’un test<a class=\"heading-anchor\" href=\"#/fr/errors/numpy\" aria-label=\"Lien vers CTest ne trouve qu’un test\">#</a></h2><p>La référence native est toujours disponible quand les tests sont activés. Vérifiez que <code>.\\.venv\\Scripts\\python.exe -c &quot;import numpy&quot;</code> réussit. Reconfigurez avec <code>cmake --preset windows-x64 -DCYNAM_PYTHON=&quot;$PWD/.venv/Scripts/python.exe&quot;</code>, puis recompilez et relancez CTest. Avec NumPy, CTest affiche trois tests.</p>\n",
+      "text": "Le chargement échoue # cynam::loadNetwork renvoie un cynam::Status . La fonction remplace le pointeur de sortie uniquement en cas de succès. Le réseau précédent reste disponible si elle refuse le fichier. Statut Points à vérifier ok Le tampon est valide et les dimensions correspondent. Préparez le calcul. unsupported_format Vérifiez la signature CYDN et la version 1. Une sauvegarde d’entraînement emploie un autre format. invalid_argument Vérifiez la taille, la somme de contrôle et les données des couches. Réexportez les poids d’origine et lisez tout le fichier en mode binaire. channel_mismatch Comparez les dimensions attendues à celles de la première et de la dernière couche. L’exemple utilise {2, 1} . Un fichier très court peut empêcher l’identification du format. Vérifiez d’abord sa taille. CyDSP 0.7.0 accepte au plus 256 couches, 4 096 valeurs par couche et 67 108 864 paramètres. Les valeurs diffèrent # Vérifiez l’orientation des matrices en Python et l’ordre des canaux en C++. Comparez une trame avant de comparer un bloc entier. Si prepare renvoie unsupported_backend après une sélection manuelle, omettez le deuxième argument pour rétablir la sélection automatique. CTest ne trouve qu’un test # La référence native est toujours disponible quand les tests sont activés. Vérifiez que .\\.venv\\Scripts\\python.exe -c \"import numpy\" réussit. Reconfigurez avec cmake --preset windows-x64 -DCYNAM_PYTHON=\"$PWD/.venv/Scripts/python.exe\" , puis recompilez et relancez CTest. Avec NumPy, CTest affiche trois tests.",
+      "headings": [
+        {
+          "id": "load",
+          "text": "Le chargement échoue",
+          "level": 2
+        },
+        {
+          "id": "values",
+          "text": "Les valeurs diffèrent",
+          "level": 2
+        },
+        {
+          "id": "numpy",
+          "text": "CTest ne trouve qu’un test",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "load",
+          "start": 23,
+          "end": 895
+        },
+        {
+          "anchor": "values",
+          "start": 920,
+          "end": 1186
+        },
+        {
+          "anchor": "numpy",
+          "start": 1216,
+          "end": 1524
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/fr/export/layers",
+        "#/fr/run/blocks"
+      ],
+      "kind": "guide",
+      "revision": "3fe2910e1919"
+    },
+    {
+      "id": "export",
+      "title": "Exporter avec NumPy",
+      "description": "Choisissez les dimensions, vérifiez les valeurs de référence et créez un fichier CYDN.",
+      "section": "Premiers pas",
+      "parent": "overview",
+      "order": 3,
+      "sourceRevision": "1",
+      "previous": "build",
+      "next": "run",
+      "locale": "fr",
+      "html": "<h2 id=\"write\">Enregistrer le mélangeur<a class=\"heading-anchor\" href=\"#/fr/export/write\" aria-label=\"Lien vers Enregistrer le mélangeur\">#</a></h2><p>À la racine de CyNAM, saisissez <code>$env:PYTHONPATH = (Resolve-Path .\\python).Path</code> dans PowerShell. Lancez <code>.\\.venv\\Scripts\\python.exe</code> et exécutez le code suivant.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>python</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-python\"><span class=\"code-line\" id=\"L1\" data-line=\"1\"><span class=\"token keyword\">from</span> pathlib <span class=\"token keyword\">import</span> Path</span><span class=\"code-line\" id=\"L2\" data-line=\"2\"><span class=\"token keyword\">import</span> numpy <span class=\"token keyword\">as</span> np</span><span class=\"code-line\" id=\"L3\" data-line=\"3\"><span class=\"token keyword\">from</span> cynam<span class=\"token punctuation\">.</span>dense <span class=\"token keyword\">import</span> evaluate<span class=\"token punctuation\">,</span> multiplications<span class=\"token punctuation\">,</span> pack</span><span class=\"code-line\" id=\"L4\" data-line=\"4\"> </span><span class=\"code-line\" id=\"L5\" data-line=\"5\">weights <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token punctuation\">[</span><span class=\"token number\">0.5</span><span class=\"token punctuation\">,</span> <span class=\"token operator\">-</span><span class=\"token number\">0.25</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L6\" data-line=\"6\">bias <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token number\">0.125</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L7\" data-line=\"7\">layers <span class=\"token operator\">=</span> <span class=\"token punctuation\">[</span><span class=\"token punctuation\">(</span>weights<span class=\"token punctuation\">,</span> bias<span class=\"token punctuation\">,</span> <span class=\"token string\">\"linear\"</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">]</span></span><span class=\"code-line\" id=\"L8\" data-line=\"8\">frames <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token punctuation\">[</span><span class=\"token number\">1.0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">0.5</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> <span class=\"token punctuation\">[</span><span class=\"token number\">0.0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1.0</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L9\" data-line=\"9\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span>evaluate<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">,</span> frames<span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>ravel<span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>tolist<span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L10\" data-line=\"10\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span>multiplications<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L11\" data-line=\"11\">payload <span class=\"token operator\">=</span> pack<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L12\" data-line=\"12\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span><span class=\"token builtin\">len</span><span class=\"token punctuation\">(</span>payload<span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L13\" data-line=\"13\">Path<span class=\"token punctuation\">(</span><span class=\"token string\">\"build/mixer.cydn\"</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>write_bytes<span class=\"token punctuation\">(</span>payload<span class=\"token punctuation\">)</span></span></code></pre></div><p>Après la <a href=\"#/fr/build/windows\">compilation</a>, le dossier <code>build</code> existe déjà. Les trois appels à <code>print</code> affichent <code>[0.5, -0.125]</code>, <code>2</code> et <code>44</code>. Utilisez le fichier obtenu dans <a href=\"#/fr/run/example\">l’exemple C++</a>.</p>\n<h2 id=\"layers\">Définir vos propres couches<a class=\"heading-anchor\" href=\"#/fr/export/layers\" aria-label=\"Lien vers Définir vos propres couches\">#</a></h2><p>Chaque triplet contient une matrice de poids de forme <code>[sorties, entrées]</code>, un vecteur de biais de forme <code>[sorties]</code> et le nom de la fonction d’activation. Prévoyez une ligne par sortie. La matrice suivante doit avoir une colonne par sortie de la couche précédente.</p>\n<ul>\n<li><code>pack(layers)</code> renvoie les octets du réseau. Fournissez au moins une couche et des valeurs finies représentables en float32. Les noms admis sont <code>linear</code>, <code>relu</code>, <code>leakyRelu</code>, <code>tanh</code>, <code>sigmoid</code>, <code>softsign</code> et <code>silu</code>.</li>\n<li><code>evaluate(layers, frames)</code> prend une ligne par trame et renvoie une colonne par sortie. Le calcul se fait en float64 par défaut. De petits écarts d’arrondi avec le calcul en float32 sont possibles.</li>\n<li><code>multiplications(layers)</code> compte les poids multipliés par trame. Le coût des activations s’y ajoute.</li>\n</ul>\n<p>Si vous transposez la matrice du mélangeur, sa forme devient <code>(2, 1)</code> et elle décrit deux sorties. L’exporteur la refuse si le vecteur de biais ne contient qu’une valeur.</p>\n",
+      "text": "Enregistrer le mélangeur # À la racine de CyNAM, saisissez $env:PYTHONPATH = (Resolve-Path .\\python).Path dans PowerShell. Lancez .\\.venv\\Scripts\\python.exe et exécutez le code suivant. python Copier from pathlib import Path import numpy as np from cynam . dense import evaluate , multiplications , pack weights = np . array ( [ [ 0.5 , - 0.25 ] ] , dtype = np . float32 ) bias = np . array ( [ 0.125 ] , dtype = np . float32 ) layers = [ ( weights , bias , \"linear\" ) ] frames = np . array ( [ [ 1.0 , 0.5 ] , [ 0.0 , 1.0 ] ] , dtype = np . float32 ) print ( evaluate ( layers , frames ) . ravel ( ) . tolist ( ) ) print ( multiplications ( layers ) ) payload = pack ( layers ) print ( len ( payload ) ) Path ( \"build/mixer.cydn\" ) . write_bytes ( payload ) Après la compilation , le dossier build existe déjà. Les trois appels à print affichent [0.5, -0.125] , 2 et 44 . Utilisez le fichier obtenu dans l’exemple C++ . Définir vos propres couches # Chaque triplet contient une matrice de poids de forme [sorties, entrées] , un vecteur de biais de forme [sorties] et le nom de la fonction d’activation. Prévoyez une ligne par sortie. La matrice suivante doit avoir une colonne par sortie de la couche précédente. pack(layers) renvoie les octets du réseau. Fournissez au moins une couche et des valeurs finies représentables en float32. Les noms admis sont linear , relu , leakyRelu , tanh , sigmoid , softsign et silu . evaluate(layers, frames) prend une ligne par trame et renvoie une colonne par sortie. Le calcul se fait en float64 par défaut. De petits écarts d’arrondi avec le calcul en float32 sont possibles. multiplications(layers) compte les poids multipliés par trame. Le coût des activations s’y ajoute. Si vous transposez la matrice du mélangeur, sa forme devient (2, 1) et elle décrit deux sorties. L’exporteur la refuse si le vecteur de biais ne contient qu’une valeur. from pathlib import Path import numpy as np from cynam.dense import evaluate, multiplications, pack weights = np.array([[0.5, -0.25]], dtype=np.float32) bias = np.array([0.125], dtype=np.float32) layers = [(weights, bias, \"linear\")] frames = np.array([[1.0, 0.5], [0.0, 1.0]], dtype=np.float32) print(evaluate(layers, frames).ravel().tolist()) print(multiplications(layers)) payload = pack(layers) print(len(payload)) Path(\"build/mixer.cydn\").write_bytes(payload)",
+      "headings": [
+        {
+          "id": "write",
+          "text": "Enregistrer le mélangeur",
+          "level": 2
+        },
+        {
+          "id": "layers",
+          "text": "Définir vos propres couches",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "L13"
+      ],
+      "searchSections": [
+        {
+          "anchor": "write",
+          "start": 27,
+          "end": 920
+        },
+        {
+          "anchor": "layers",
+          "start": 951,
+          "end": 1884
+        }
+      ],
+      "languages": [
+        "python"
+      ],
+      "code": "from pathlib import Path\nimport numpy as np\nfrom cynam.dense import evaluate, multiplications, pack\n\nweights = np.array([[0.5, -0.25]], dtype=np.float32)\nbias = np.array([0.125], dtype=np.float32)\nlayers = [(weights, bias, \"linear\")]\nframes = np.array([[1.0, 0.5], [0.0, 1.0]], dtype=np.float32)\nprint(evaluate(layers, frames).ravel().tolist())\nprint(multiplications(layers))\npayload = pack(layers)\nprint(len(payload))\nPath(\"build/mixer.cydn\").write_bytes(payload)",
+      "assets": [],
+      "links": [
+        "#/fr/build/windows",
+        "#/fr/run/example"
+      ],
+      "kind": "guide",
+      "revision": "79eea40201dc"
+    },
+    {
+      "id": "overview",
+      "title": "Votre premier réseau",
+      "description": "Suivez deux valeurs depuis une couche NumPy jusqu’au traitement audio en C++.",
+      "section": "Premiers pas",
+      "order": 1,
+      "sourceRevision": "1",
+      "next": "build",
+      "locale": "fr",
+      "html": "<p>Avec CyNAM, une application audio peut exécuter un petit réseau dense écrit en Python. L’application lit les données une fois. Les voix partagent ensuite les poids du réseau et disposent chacune de leur propre mémoire de travail.</p>\n<h2 id=\"mixer\">Un mélangeur à deux entrées<a class=\"heading-anchor\" href=\"#/fr/overview/mixer\" aria-label=\"Lien vers Un mélangeur à deux entrées\">#</a></h2><p>Prenez la moitié de la première valeur, retranchez le quart de la seconde et ajoutez un biais de 0,125. Une seule couche linéaire suffit pour effectuer ce calcul. Ces deux trames permettent de vérifier l’ordre des entrées.</p>\n<table>\n<thead>\n<tr>\n<th>Trame</th>\n<th align=\"right\">Entrée 0</th>\n<th align=\"right\">Entrée 1</th>\n<th align=\"right\">Sortie</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">0,5</td>\n<td align=\"right\">0,5</td>\n</tr>\n<tr>\n<td>1</td>\n<td align=\"right\">0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">−0,125</td>\n</tr>\n</tbody></table>\n<ol>\n<li><a href=\"#/fr/build/windows\">Compilez la bibliothèque</a> et liez-la à votre application.</li>\n<li><a href=\"#/fr/export/write\">Enregistrez la couche</a> dans un fichier <code>.cydn</code> de 44 octets.</li>\n<li><a href=\"#/fr/run/example\">Calculez les deux trames en C++</a> et comparez les résultats avec le tableau.</li>\n</ol>\n<h2 id=\"scope\">Contenu du fichier<a class=\"heading-anchor\" href=\"#/fr/overview/scope\" aria-label=\"Lien vers Contenu du fichier\">#</a></h2><p>Un fichier CYDN v1 contient la structure du réseau, ses fonctions d’activation, ses poids et ses biais. L’application détermine le rôle des entrées et des sorties. Par exemple, 120 valeurs de sortie peuvent décrire les niveaux de 96 partiels et de 24 bandes de bruit. Un synthétiseur doit ensuite convertir ces niveaux en son.</p>\n<p>CyNAM 0.1.0 permet d’exporter et d’exécuter des réseaux. Les deux <a href=\"#/fr/trial/methods\">essais de modélisation sonore</a> sont indépendants de cette bibliothèque. Le format d’instrument <code>.cynam</code>, l’outil général d’entraînement et l’instrument polyphonique restent à développer.</p>\n",
+      "text": "Avec CyNAM, une application audio peut exécuter un petit réseau dense écrit en Python. L’application lit les données une fois. Les voix partagent ensuite les poids du réseau et disposent chacune de leur propre mémoire de travail. Un mélangeur à deux entrées # Prenez la moitié de la première valeur, retranchez le quart de la seconde et ajoutez un biais de 0,125. Une seule couche linéaire suffit pour effectuer ce calcul. Ces deux trames permettent de vérifier l’ordre des entrées. Trame Entrée 0 Entrée 1 Sortie 0 1 0,5 0,5 1 0 1 −0,125 Compilez la bibliothèque et liez-la à votre application. Enregistrez la couche dans un fichier .cydn de 44 octets. Calculez les deux trames en C++ et comparez les résultats avec le tableau. Contenu du fichier # Un fichier CYDN v1 contient la structure du réseau, ses fonctions d’activation, ses poids et ses biais. L’application détermine le rôle des entrées et des sorties. Par exemple, 120 valeurs de sortie peuvent décrire les niveaux de 96 partiels et de 24 bandes de bruit. Un synthétiseur doit ensuite convertir ces niveaux en son. CyNAM 0.1.0 permet d’exporter et d’exécuter des réseaux. Les deux essais de modélisation sonore sont indépendants de cette bibliothèque. Le format d’instrument .cynam , l’outil général d’entraînement et l’instrument polyphonique restent à développer.",
+      "headings": [
+        {
+          "id": "mixer",
+          "text": "Un mélangeur à deux entrées",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "text": "Contenu du fichier",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "mixer",
+          "start": 260,
+          "end": 728
+        },
+        {
+          "anchor": "scope",
+          "start": 750,
+          "end": 1327
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "#/fr/build/windows",
+        "#/fr/export/write",
+        "#/fr/run/example",
+        "#/fr/trial/methods"
+      ],
+      "kind": "guide",
+      "revision": "818443a33126"
+    },
+    {
+      "id": "run",
+      "title": "Exécuter le réseau en C++",
+      "description": "Chargez les octets, préparez une voix et traitez des trames ou des blocs audio.",
+      "section": "Premiers pas",
+      "parent": "overview",
+      "order": 4,
+      "sourceRevision": "1",
+      "previous": "export",
+      "next": "errors",
+      "locale": "fr",
+      "html": "<h2 id=\"example\">Vérifier le mélangeur<a class=\"heading-anchor\" href=\"#/fr/run/example\" aria-label=\"Lien vers Vérifier le mélangeur\">#</a></h2><p>Dans votre application, lisez <a href=\"#/fr/export/write\">mixer.cydn</a> en mode binaire et passez son contenu à <code>checkMixer</code>. Cet exemple s’exécute entièrement sur un thread de contrôle. Il renvoie <code>true</code> pour les deux trames du <a href=\"#/fr/overview/mixer\">tableau du mélangeur</a>.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"L1\" data-line=\"1\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;cynam/CyNAM.h></span></span></span><span class=\"code-line\" id=\"L2\" data-line=\"2\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;array></span></span></span><span class=\"code-line\" id=\"L3\" data-line=\"3\"> </span><span class=\"code-line\" id=\"L4\" data-line=\"4\"><span class=\"token keyword\">bool</span> <span class=\"token function\">checkMixer</span><span class=\"token punctuation\">(</span>std<span class=\"token double-colon punctuation\">::</span>span<span class=\"token operator\">&lt;</span><span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>byte<span class=\"token operator\">></span> bytes<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"L5\" data-line=\"5\">    <span class=\"token keyword\">using</span> cynam<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L6\" data-line=\"6\">    std<span class=\"token double-colon punctuation\">::</span>shared_ptr<span class=\"token operator\">&lt;</span><span class=\"token keyword\">const</span> cydsp<span class=\"token double-colon punctuation\">::</span>DenseNetwork<span class=\"token operator\">></span> network<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L7\" data-line=\"7\">    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span>cynam<span class=\"token double-colon punctuation\">::</span><span class=\"token function\">loadNetwork</span><span class=\"token punctuation\">(</span>bytes<span class=\"token punctuation\">,</span> <span class=\"token punctuation\">{</span><span class=\"token number\">2</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">,</span> network<span class=\"token punctuation\">)</span> <span class=\"token operator\">!=</span> Status<span class=\"token double-colon punctuation\">::</span>ok<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L8\" data-line=\"8\">        <span class=\"token keyword\">return</span> <span class=\"token boolean\">false</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L9\" data-line=\"9\">    cydsp<span class=\"token double-colon punctuation\">::</span>DenseNetworkRunner runner<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L10\" data-line=\"10\">    <span class=\"token keyword\">if</span> <span class=\"token punctuation\">(</span>runner<span class=\"token punctuation\">.</span><span class=\"token function\">prepare</span><span class=\"token punctuation\">(</span>network<span class=\"token punctuation\">)</span> <span class=\"token operator\">!=</span> Status<span class=\"token double-colon punctuation\">::</span>ok<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L11\" data-line=\"11\">        <span class=\"token keyword\">return</span> <span class=\"token boolean\">false</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L12\" data-line=\"12\"> </span><span class=\"code-line\" id=\"L13\" data-line=\"13\">    <span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>array<span class=\"token operator\">&lt;</span><span class=\"token keyword\">float</span><span class=\"token punctuation\">,</span> <span class=\"token number\">2</span><span class=\"token operator\">></span> a<span class=\"token punctuation\">{</span><span class=\"token number\">1.0f</span><span class=\"token punctuation\">,</span> <span class=\"token number\">0.5f</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">,</span> b<span class=\"token punctuation\">{</span><span class=\"token number\">0.0f</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1.0f</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L14\" data-line=\"14\">    std<span class=\"token double-colon punctuation\">::</span>array<span class=\"token operator\">&lt;</span><span class=\"token keyword\">float</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1</span><span class=\"token operator\">></span> out<span class=\"token punctuation\">{</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L15\" data-line=\"15\">    <span class=\"token keyword\">return</span> runner<span class=\"token punctuation\">.</span><span class=\"token function\">process</span><span class=\"token punctuation\">(</span>a<span class=\"token punctuation\">,</span> out<span class=\"token punctuation\">)</span> <span class=\"token operator\">==</span> Status<span class=\"token double-colon punctuation\">::</span>ok <span class=\"token operator\">&amp;&amp;</span> out<span class=\"token punctuation\">[</span><span class=\"token number\">0</span><span class=\"token punctuation\">]</span> <span class=\"token operator\">==</span> <span class=\"token number\">0.5f</span> <span class=\"token operator\">&amp;&amp;</span></span><span class=\"code-line\" id=\"L16\" data-line=\"16\">           runner<span class=\"token punctuation\">.</span><span class=\"token function\">process</span><span class=\"token punctuation\">(</span>b<span class=\"token punctuation\">,</span> out<span class=\"token punctuation\">)</span> <span class=\"token operator\">==</span> Status<span class=\"token double-colon punctuation\">::</span>ok <span class=\"token operator\">&amp;&amp;</span> out<span class=\"token punctuation\">[</span><span class=\"token number\">0</span><span class=\"token punctuation\">]</span> <span class=\"token operator\">==</span> <span class=\"token operator\">-</span><span class=\"token number\">0.125f</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"L17\" data-line=\"17\"><span class=\"token punctuation\">}</span></span></code></pre></div><h2 id=\"audio\">Limiter le travail du thread audio<a class=\"heading-anchor\" href=\"#/fr/run/audio\" aria-label=\"Lien vers Limiter le travail du thread audio\">#</a></h2><ol>\n<li>Sur un thread de contrôle, appelez <code>cynam::loadNetwork(bytes, expected, result)</code>. Renseignez <code>NetworkShape::inputs</code> et <code>outputs</code> avec les dimensions attendues par votre application. Vérifiez le <a href=\"#/fr/errors/load\">statut renvoyé</a> avant d’utiliser le résultat.</li>\n<li>Préparez un <code>cydsp::DenseNetworkRunner</code> par voix ou par thread de calcul. Partagez le réseau immuable. Conservez ces objets entre les appels audio.</li>\n<li>Dans la fonction de traitement audio, passez des tampons préalloués à <code>process</code>. En cas d’échec, évitez toute écriture dans un journal et toute allocation sur ce thread.</li>\n<li>Préparez un éventuel réseau de remplacement hors du thread audio. Attendez la fin du dernier traitement utilisant les anciens objets avant de les détruire et de libérer la dernière référence sur un thread de contrôle.</li>\n</ol>\n<h2 id=\"blocks\">Traiter plusieurs trames<a class=\"heading-anchor\" href=\"#/fr/run/blocks\" aria-label=\"Lien vers Traiter plusieurs trames\">#</a></h2><p>Pour <code>N</code> trames du mélangeur, passez un <code>cydsp::AudioBlock&lt;const float&gt;</code> à deux canaux et un <code>cydsp::AudioBlock&lt;float&gt;</code> à un canal. Les deux blocs doivent compter <code>N</code> trames. Le canal 0 contient les valeurs successives de la première entrée et le canal 1 celles de la seconde. Dans cet exemple, ils contiennent <code>[1, 0]</code> et <code>[0.5, 1]</code>.</p>\n<p>Avec la même instance de calcul et les mêmes entrées, découper un bloc en appels plus courts préserve la sortie. Laissez CyDSP choisir les instructions du processeur lors de la préparation.</p>\n",
+      "text": "Vérifier le mélangeur # Dans votre application, lisez mixer.cydn en mode binaire et passez son contenu à checkMixer . Cet exemple s’exécute entièrement sur un thread de contrôle. Il renvoie true pour les deux trames du tableau du mélangeur . cpp Copier # include <cynam/CyNAM.h> # include <array> bool checkMixer ( std :: span < const std :: byte > bytes ) { using cynam :: Status ; std :: shared_ptr < const cydsp :: DenseNetwork > network ; if ( cynam :: loadNetwork ( bytes , { 2 , 1 } , network ) != Status :: ok ) return false ; cydsp :: DenseNetworkRunner runner ; if ( runner . prepare ( network ) != Status :: ok ) return false ; const std :: array < float , 2 > a { 1.0f , 0.5f } , b { 0.0f , 1.0f } ; std :: array < float , 1 > out { } ; return runner . process ( a , out ) == Status :: ok && out [ 0 ] == 0.5f && runner . process ( b , out ) == Status :: ok && out [ 0 ] == - 0.125f ; } Limiter le travail du thread audio # Sur un thread de contrôle, appelez cynam::loadNetwork(bytes, expected, result) . Renseignez NetworkShape::inputs et outputs avec les dimensions attendues par votre application. Vérifiez le statut renvoyé avant d’utiliser le résultat. Préparez un cydsp::DenseNetworkRunner par voix ou par thread de calcul. Partagez le réseau immuable. Conservez ces objets entre les appels audio. Dans la fonction de traitement audio, passez des tampons préalloués à process . En cas d’échec, évitez toute écriture dans un journal et toute allocation sur ce thread. Préparez un éventuel réseau de remplacement hors du thread audio. Attendez la fin du dernier traitement utilisant les anciens objets avant de les détruire et de libérer la dernière référence sur un thread de contrôle. Traiter plusieurs trames # Pour N trames du mélangeur, passez un cydsp::AudioBlock<const float> à deux canaux et un cydsp::AudioBlock<float> à un canal. Les deux blocs doivent compter N trames. Le canal 0 contient les valeurs successives de la première entrée et le canal 1 celles de la seconde. Dans cet exemple, ils contiennent [1, 0] et [0.5, 1] . Avec la même instance de calcul et les mêmes entrées, découper un bloc en appels plus courts préserve la sortie. Laissez CyDSP choisir les instructions du processeur lors de la préparation. #include <cynam/CyNAM.h> #include <array> bool checkMixer(std::span<const std::byte> bytes) { using cynam::Status; std::shared_ptr<const cydsp::DenseNetwork> network; if (cynam::loadNetwork(bytes, {2, 1}, network) != Status::ok) return false; cydsp::DenseNetworkRunner runner; if (runner.prepare(network) != Status::ok) return false; const std::array<float, 2> a{1.0f, 0.5f}, b{0.0f, 1.0f}; std::array<float, 1> out{}; return runner.process(a, out) == Status::ok && out[0] == 0.5f && runner.process(b, out) == Status::ok && out[0] == -0.125f; }",
+      "headings": [
+        {
+          "id": "example",
+          "text": "Vérifier le mélangeur",
+          "level": 2
+        },
+        {
+          "id": "audio",
+          "text": "Limiter le travail du thread audio",
+          "level": 2
+        },
+        {
+          "id": "blocks",
+          "text": "Traiter plusieurs trames",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        "L17"
+      ],
+      "searchSections": [
+        {
+          "anchor": "example",
+          "start": 24,
+          "end": 897
+        },
+        {
+          "anchor": "audio",
+          "start": 935,
+          "end": 1701
+        },
+        {
+          "anchor": "blocks",
+          "start": 1729,
+          "end": 2242
+        }
+      ],
+      "languages": [
+        "cpp"
+      ],
+      "code": "#include <cynam/CyNAM.h>\n#include <array>\n\nbool checkMixer(std::span<const std::byte> bytes) {\n    using cynam::Status;\n    std::shared_ptr<const cydsp::DenseNetwork> network;\n    if (cynam::loadNetwork(bytes, {2, 1}, network) != Status::ok)\n        return false;\n    cydsp::DenseNetworkRunner runner;\n    if (runner.prepare(network) != Status::ok)\n        return false;\n\n    const std::array<float, 2> a{1.0f, 0.5f}, b{0.0f, 1.0f};\n    std::array<float, 1> out{};\n    return runner.process(a, out) == Status::ok && out[0] == 0.5f &&\n           runner.process(b, out) == Status::ok && out[0] == -0.125f;\n}",
+      "assets": [],
+      "links": [
+        "#/fr/export/write",
+        "#/fr/overview/mixer",
+        "#/fr/errors/load"
+      ],
+      "kind": "guide",
+      "revision": "f1cd652260a1"
+    },
+    {
+      "id": "trial",
+      "title": "Explorer les essais sonores",
+      "description": "Comparez échantillons et partiels à partir des mesures de clarinette, de flûte et de piano.",
+      "section": "Référence",
+      "order": 6,
+      "sourceRevision": "1",
+      "previous": "errors",
+      "locale": "fr",
+      "html": "<h2 id=\"methods\">Que prédisent A et B ?<a class=\"heading-anchor\" href=\"#/fr/trial/methods\" aria-label=\"Lien vers Que prédisent A et B ?\">#</a></h2><p>Les deux méthodes utilisent la note, la vélocité et le temps écoulé. Elles diffèrent par la sortie du réseau.</p>\n<table>\n<thead>\n<tr>\n<th>Méthode</th>\n<th>Sortie</th>\n<th>Ce que l’application doit fournir</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>Un échantillon audio par calcul</td>\n<td>Les signaux d’oscillateurs et de bruit à la fréquence audio.</td>\n</tr>\n<tr>\n<td>B</td>\n<td>Les niveaux de 96 partiels et de 24 bandes de bruit</td>\n<td>Un banc d’oscillateurs et de filtres de bruit qui interpole les niveaux.</td>\n</tr>\n</tbody></table>\n<p>Les fichiers <code>.cydn</code> de <code>trial/results/</code> contiennent uniquement les réseaux. Aucun des essais ne définit un fichier d’instrument complet. Le choix de la méthode reste ouvert.</p>\n<h2 id=\"compare\">Lire les mesures<a class=\"heading-anchor\" href=\"#/fr/trial/compare\" aria-label=\"Lien vers Lire les mesures\">#</a></h2><p>Ouvrez <code>trial/results/measures-clarinet.json</code>. Dans <code>networks</code>, vérifiez <code>inputs</code>, <code>outputs</code> et <code>bytes</code> avant de charger un fichier. Dans <code>rows</code>, comparez les entrées ayant les mêmes valeurs de <code>note</code> et de <code>split</code>. Plus la valeur de <code>band</code> est basse, plus le son est proche de l’enregistrement en dB par tiers d’octave.</p>\n<p>Choisissez <code>pitch</code> pour une hauteur absente de l’apprentissage ou <code>velocity</code> pour une vélocité absente. Comparez <code>A</code> et <code>B</code> à <code>harmonic</code>, le modèle classique de référence. Consultez les autres entraînements (<code>A2</code>, <code>B2</code> et <code>B3</code>) avant d’interpréter un faible écart.</p>\n<p>Avec NumPy et PyTorch dans l’environnement du projet, lancez <code>.\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet</code> pour afficher un résumé. La lecture des mesures existantes ne nécessite aucune banque sonore. Les entraînements et les exemples d’écoute utilisent les enregistrements locaux de VSCO et de VCSL.</p>\n",
+      "text": "Que prédisent A et B ? # Les deux méthodes utilisent la note, la vélocité et le temps écoulé. Elles diffèrent par la sortie du réseau. Méthode Sortie Ce que l’application doit fournir A Un échantillon audio par calcul Les signaux d’oscillateurs et de bruit à la fréquence audio. B Les niveaux de 96 partiels et de 24 bandes de bruit Un banc d’oscillateurs et de filtres de bruit qui interpole les niveaux. Les fichiers .cydn de trial/results/ contiennent uniquement les réseaux. Aucun des essais ne définit un fichier d’instrument complet. Le choix de la méthode reste ouvert. Lire les mesures # Ouvrez trial/results/measures-clarinet.json . Dans networks , vérifiez inputs , outputs et bytes avant de charger un fichier. Dans rows , comparez les entrées ayant les mêmes valeurs de note et de split . Plus la valeur de band est basse, plus le son est proche de l’enregistrement en dB par tiers d’octave. Choisissez pitch pour une hauteur absente de l’apprentissage ou velocity pour une vélocité absente. Comparez A et B à harmonic , le modèle classique de référence. Consultez les autres entraînements ( A2 , B2 et B3 ) avant d’interpréter un faible écart. Avec NumPy et PyTorch dans l’environnement du projet, lancez .\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet pour afficher un résumé. La lecture des mesures existantes ne nécessite aucune banque sonore. Les entraînements et les exemples d’écoute utilisent les enregistrements locaux de VSCO et de VCSL.",
+      "headings": [
+        {
+          "id": "methods",
+          "text": "Que prédisent A et B ?",
+          "level": 2
+        },
+        {
+          "id": "compare",
+          "text": "Lire les mesures",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "methods",
+          "start": 25,
+          "end": 576
+        },
+        {
+          "anchor": "compare",
+          "start": 596,
+          "end": 1473
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [],
+      "kind": "guide",
+      "revision": "2a48e64c7c36"
+    }
+  ]
+}

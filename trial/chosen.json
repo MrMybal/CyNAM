@@ -1,0 +1,14 @@
+{
+ "clarinet": {
+  "A": "clarinet-A-64x64x64-f0-e.npz",
+  "B": "clarinet-B-64x64-f0-e.npz"
+ },
+ "flute": {
+  "A": "flute-A-64x64x64-f0-e.npz",
+  "B": "flute-B-64x64-f0-e.npz"
+ },
+ "piano": {
+  "A": "piano-A-64x64x64-f0-e.npz",
+  "B": "piano-B-64x64-f2-e.npz"
+ }
+}

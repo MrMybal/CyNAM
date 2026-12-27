@@ -1,0 +1,32 @@
+{
+ "every 32 frames": {
+  "band": 5.67,
+  "timbre": 6.42,
+  "attack": 6.56
+ },
+ "with the recorded head": {
+  "band": 5.67,
+  "timbre": 6.41,
+  "attack": 6.37
+ },
+ "every 128 frames": {
+  "band": 5.67,
+  "timbre": 6.42,
+  "attack": 6.56
+ },
+ "every 256 frames": {
+  "band": 5.67,
+  "timbre": 6.42,
+  "attack": 6.56
+ },
+ "every 512 frames": {
+  "band": 5.67,
+  "timbre": 6.42,
+  "attack": 6.57
+ },
+ "every 1024 frames": {
+  "band": 5.67,
+  "timbre": 6.42,
+  "attack": 6.63
+ }
+}
