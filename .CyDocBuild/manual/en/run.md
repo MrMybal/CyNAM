@@ -4,8 +4,8 @@ title: Run a network in C++
 description: Load a byte span, prepare a runner and process individual frames or audio blocks.
 section: Getting started
 parent: overview
-order: 4
-revision: 1
+order: 6
+revision: 2
 previous: export
 next: errors
 ---

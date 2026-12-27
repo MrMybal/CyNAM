@@ -42,6 +42,32 @@ def pack(layers: list[Layer]) -> bytes:
     return b"CYDN" + struct.pack("<III", 1, 16 + len(body), zlib.crc32(body)) + body
 
 
+def unpack(data: bytes) -> list[Layer]:
+    """The layers of a block of weights; ValueError when it is not one."""
+    if len(data) < 24 or data[:4] != b"CYDN":
+        raise ValueError("not a network")
+    version, size, check, inputs, count = struct.unpack("<5I", data[4:24])
+    if version != 1:
+        raise ValueError(f"version {version} of the networks is unknown")
+    if size != len(data) or check != zlib.crc32(data[16:]):
+        raise ValueError("the network is damaged")
+    if not (0 < inputs <= 4096 and 0 < count <= 256 and len(data) >= 24 + 8 * count):
+        raise ValueError("false sizes in a network")
+    shapes = [struct.unpack_from("<II", data, 24 + 8 * index) for index in range(count)]
+    values, at, layers, names = np.frombuffer(data, "<f4", offset=24 + 8 * count), 0, [], list(ACTIVATIONS)
+    for outputs, activation in shapes:
+        if not 0 < outputs <= 4096 or activation >= len(names) or at + (inputs + 1) * outputs > len(values):
+            raise ValueError("false sizes in a network")
+        weights = values[at:at + inputs * outputs].reshape(outputs, inputs)
+        biases = values[at + inputs * outputs:at + (inputs + 1) * outputs]
+        layers.append((weights, biases, names[activation]))
+        at += (inputs + 1) * outputs
+        inputs = outputs
+    if at != len(values) or not np.all(np.abs(values) <= 1e15):
+        raise ValueError("false values in a network")
+    return layers
+
+
 def evaluate(layers: list[Layer], frames: np.ndarray, dtype=np.float64) -> np.ndarray:
     """The outputs [frames, outputs] for inputs [frames, inputs]."""
     values = frames.astype(dtype)

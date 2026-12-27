@@ -1,0 +1,240 @@
+{
+ "model": {
+  "name": "Flute",
+  "origin": "VSCO 2 Community Edition, Flute susNV",
+  "licence": "CC0-1.0",
+  "held": true,
+  "notes": [
+   59.96,
+   96.02
+  ],
+  "velocities": [
+   0.333,
+   1.0
+  ],
+  "holdSeconds": 4.0,
+  "releaseSeconds": 1.129,
+  "bytes": 53945,
+  "multiplications": 12544
+ },
+ "learntDb": 3.02,
+ "controlDb": 5.54,
+ "samplerDb": 6.2,
+ "verdict": "ok",
+ "advice": "It plays the notes kept aside better than the nearest recording moved to their pitch.",
+ "notes": [
+  {
+   "note": "LDFlute_susNV_C3_v1_1",
+   "midi": 59.96,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 4.22,
+   "levelDb": -0.01
+  },
+  {
+   "note": "LDFlute_susNV_C3_v3_1",
+   "midi": 59.99,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 2.54,
+   "levelDb": 0.05
+  },
+  {
+   "note": "LDFlute_susNV_E3_v1_1",
+   "midi": 63.98,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 3.87,
+   "levelDb": -0.16
+  },
+  {
+   "note": "LDFlute_susNV_E3_v3_1",
+   "midi": 64.0,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 2.49,
+   "levelDb": 0.28
+  },
+  {
+   "note": "LDFlute_susNV_A3_v1_1",
+   "midi": 69.0,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 2.68,
+   "levelDb": -0.76
+  },
+  {
+   "note": "LDFlute_susNV_A3_v3_1",
+   "midi": 69.0,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 1.95,
+   "levelDb": -0.14
+  },
+  {
+   "note": "LDFlute_susNV_C4_v3_1",
+   "midi": 72.0,
+   "velocity": 1.0,
+   "control": true,
+   "bandDb": 4.01,
+   "levelDb": -1.14,
+   "samplerDb": 5.2,
+   "sampler": "LDFlute_susNV_A3_v3_1"
+  },
+  {
+   "note": "LDFlute_susNV_C4_v1_1",
+   "midi": 72.01,
+   "velocity": 0.333,
+   "control": true,
+   "bandDb": 3.99,
+   "levelDb": -0.58,
+   "samplerDb": 6.11,
+   "sampler": "LDFlute_susNV_A3_v1_1"
+  },
+  {
+   "note": "LDFlute_susNV_E4_v3_1",
+   "midi": 76.0,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 2.65,
+   "levelDb": -0.23
+  },
+  {
+   "note": "LDFlute_susNV_E4_v1_1",
+   "midi": 76.0,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 3.3,
+   "levelDb": 0.12
+  },
+  {
+   "note": "LDFlute_susNV_A4_v3_1",
+   "midi": 81.0,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 3.19,
+   "levelDb": 0.96
+  },
+  {
+   "note": "LDFlute_susNV_A4_v1_1",
+   "midi": 81.0,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 3.71,
+   "levelDb": -1.23
+  },
+  {
+   "note": "LDFlute_susNV_C5_v1_1",
+   "midi": 84.0,
+   "velocity": 0.333,
+   "control": true,
+   "bandDb": 6.77,
+   "levelDb": -5.73,
+   "samplerDb": 7.01,
+   "sampler": "LDFlute_susNV_A4_v1_1"
+  },
+  {
+   "note": "LDFlute_susNV_C5_v2_1",
+   "midi": 84.0,
+   "velocity": 0.667,
+   "control": true,
+   "bandDb": 7.39,
+   "levelDb": 4.88,
+   "samplerDb": 6.46,
+   "sampler": "LDFlute_susNV_E5_v2_1"
+  },
+  {
+   "note": "LDFlute_susNV_E5_v2_1",
+   "midi": 88.0,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 3.1,
+   "levelDb": -0.21
+  },
+  {
+   "note": "LDFlute_susNV_E5_v1_1",
+   "midi": 88.0,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 3.34,
+   "levelDb": 2.83
+  },
+  {
+   "note": "LDFlute_susNV_A5_v3_1",
+   "midi": 93.01,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 2.86,
+   "levelDb": -0.07
+  },
+  {
+   "note": "LDFlute_susNV_A5_v1_1",
+   "midi": 93.01,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 2.92,
+   "levelDb": 0.97
+  },
+  {
+   "note": "LDFlute_susNV_C6_v1_1",
+   "midi": 96.02,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 2.54,
+   "levelDb": 0.42
+  }
+ ],
+ "remarks": [
+  "The octaves of the names are moved by +1, to what is heard."
+ ],
+ "training": {
+  "options": {
+   "hidden": [
+    64,
+    64
+   ],
+   "steps": 1500,
+   "refine": 2100,
+   "seed": 1,
+   "threads": 4,
+   "rate": 0.004,
+   "batch": 6,
+   "length": 12288,
+   "hop": 64
+  },
+  "log": {
+   "levels": {
+    "steps": 1500,
+    "seconds": 5.3,
+    "loss": [
+     2.8707,
+     1.1386,
+     1.0092,
+     0.9309,
+     0.8882,
+     0.8615,
+     0.8437,
+     0.8334,
+     0.8342,
+     0.831
+    ]
+   },
+   "sound": {
+    "steps": 2100,
+    "seconds": 253.1,
+    "loss": [
+     0.6039,
+     0.5824,
+     0.573,
+     0.566,
+     0.5533,
+     0.5506,
+     0.5509,
+     0.5434,
+     0.5477,
+     0.5463
+    ]
+   }
+  }
+ }
+}

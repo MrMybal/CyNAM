@@ -3,6 +3,7 @@ project(CyNAM VERSION 0.1.0 LANGUAGES CXX)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 option(CYNAM_BUILD_TESTS "Build the regression tests" ${PROJECT_IS_TOP_LEVEL})
+option(CYNAM_BUILD_EXAMPLES "Build the example that plays a model" ${PROJECT_IS_TOP_LEVEL})
 option(CYNAM_BUILD_MEASUREMENTS "Build the cost measurements" OFF)
 option(CYNAM_INSTALL "Install the library and its CMake package" ${PROJECT_IS_TOP_LEVEL})
 
@@ -20,7 +21,8 @@ if(NOT TARGET CyDSP::CyDSP)
     endif()
 endif()
 
-add_library(CyNAM STATIC src/Network.cpp)
+add_library(CyNAM STATIC src/Bank.cpp src/Instrument.cpp src/Model.cpp src/Network.cpp src/Noise.cpp
+    src/Voice.cpp)
 add_library(CyNAM::CyNAM ALIAS CyNAM)
 target_compile_features(CyNAM PUBLIC cxx_std_20)
 target_include_directories(CyNAM PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -51,6 +53,11 @@ if(CYNAM_INSTALL)
     install(FILES ${CMAKE_CURRENT_BINARY_DIR}/CyNAMConfig.cmake
         ${CMAKE_CURRENT_BINARY_DIR}/CyNAMConfigVersion.cmake
         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/CyNAM)
+endif()
+if(CYNAM_BUILD_EXAMPLES)
+    add_executable(play_model examples/PlayModel.cpp)
+    target_link_libraries(play_model PRIVATE CyNAM::CyNAM)
+    cynam_warnings(play_model)
 endif()
 if(CYNAM_BUILD_TESTS)
     enable_testing()

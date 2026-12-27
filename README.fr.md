@@ -17,44 +17,72 @@
 
 <h1 align="center">CyNAM</h1>
 
-**CyNAM permet aux développeurs audio d’exporter un réseau dense depuis Python et de l’exécuter en C++20.**
-L’application lit les poids une seule fois. Chaque voix traite les trames ou les blocs avec sa propre mémoire de travail.
+**CyNAM apprend le timbre d’un instrument à partir de notes enregistrées et le restitue en temps réel.**
+Entraînez un petit réseau de neurones en Python, puis chargez le fichier `.cynam` obtenu dans un instrument polyphonique en C++20.
+Les trois modèles fournis en exemple pèsent environ 53 Kio chacun.
 
 > **0.1.0 · En développement**
 >
-> Cette version permet d’exporter, de charger et d’exécuter un réseau. Le format d’instrument `.cynam`,
-> l’outil général d’entraînement et l’instrument polyphonique restent à développer. Voir les [notes de version et limites](VERSION.fr.md).
+> Tout ce qui suit fonctionne sous Windows x64. Voir les [notes de version et limites](VERSION.fr.md).
 
-## De Python au thread audio
+## Créer un modèle, puis le jouer
 
-1. **Exporter.** Passez à `cynam.dense.pack` une liste de matrices de poids, de vecteurs de biais et de noms
-   de fonctions d’activation. Les octets renvoyés forment un réseau CYDN v1 (`.cydn`).
-2. **Préparer.** Passez les octets et les dimensions attendues à `cynam::loadNetwork`. En cas d’échec,
-   le réseau précédent reste disponible. Préparez un `cydsp::DenseNetworkRunner` par voix hors du thread audio.
-3. **Calculer.** Appelez `process` avec une trame ou un bloc audio. Le calcul se fait sans allocation.
-   Libérez la dernière référence aux poids hors du thread audio.
+1. **Entraîner.** Une commande lit un dossier de notes WAV nommées d’après leur hauteur, comme `Clarinet_A#3_v2.wav`,
+   et écrit le modèle avec son rapport. Adaptez le dossier et la licence de l’exemple à vos enregistrements.
 
-[L’exemple du mélangeur](Documentation/Documentation.html#/fr/overview/mixer) utilise deux entrées et une sortie.
-Il fournit un export NumPy complet et une fonction C++ qui vérifie les deux trames.
-Après le clonage, ouvrez `Documentation/Documentation.html` dans un navigateur en gardant `DocData/` à côté.
-GitHub affiche le code HTML. Le lecteur s’exécute en local.
+   ```powershell
+   .\.venv\Scripts\python.exe python/cynam train "notes/clarinet" build/clarinet.cynam --name "Clarinette" --licence CC0-1.0 --wav build/listen
+   ```
 
-## Essais de modélisation sonore
+2. **Vérifier.** `build/clarinet.report.md` dit comment le réseau joue des notes jamais entendues, et signale un réseau
+   qui n’a appris que ses exemples. `build/listen/` contient chaque enregistrement suivi du modèle.
+3. **Jouer.** Le programme d’exemple joue un accord avec le modèle. Dans votre application, `cynam::Instrument` le fait en direct.
 
-Pour l’atelier Neural de Fondry, CyNAM explore deux façons d’apprendre le son d’un instrument.
-Un réseau prédit chaque échantillon. L’autre prédit les niveaux de 96 partiels et de 24 bandes de bruit.
-Les [mesures](trial/results/) portent sur la clarinette, la flûte et le piano. Le [rapport d’essai](docs/Trial.fr.md)
-compare les deux approches à un modèle sonore classique. Le choix reste ouvert.
+   ```powershell
+   .\build\windows-x64\Release\play_model.exe build/clarinet.cynam build/chord.wav
+   ```
+
+```cpp
+std::shared_ptr<const cynam::Model> model;
+cynam::Instrument instrument;
+if (cynam::Model::load(bytes, model) == cynam::Status::ok &&
+    instrument.prepare(48000, {.polyphony = 16}) == cynam::Status::ok &&
+    instrument.setModel(model) == cynam::Status::ok) {
+    // Dans le traitement audio, chaque événement intervient à sa trame, sans allocation ni verrou.
+    const std::array events{cynam::NoteEvent::on(0, 60, 60.0f, 0.8f)};
+    const auto status = instrument.process(output, events);
+}
+```
+
+Pour essayer sans entraînement, [`examples/`](examples/) contient une clarinette, une flûte et un piano appris sur des
+enregistrements CC0. Le [manuel](Documentation/Documentation.html#/fr/create) détaille chaque étape. Après le clonage, ouvrez
+`Documentation/Documentation.html` dans un navigateur en gardant `DocData/` à côté. GitHub affiche le code HTML.
+Le [format du fichier](docs/Format.fr.md) est décrit octet par octet.
+
+## Fonctionnement
+
+À chaque instant d’une note, le réseau donne les niveaux de 96 partiels et de 24 bandes de bruit d’après la hauteur,
+la vélocité et le temps. L’instrument transforme ces niveaux en son. Un essai préalable a comparé cette méthode
+à un réseau qui prédit chaque échantillon. Le [rapport d’essai](docs/Trial.fr.md) en donne les mesures.
+
+CyNAM apprend les instruments qui ont une hauteur. Les percussions et les effets comme les amplis sont hors de son champ.
+Un fichier `.cynam` est sans rapport avec les fichiers `.nam` de Neural Amp Modeler.
+
+## Exécuter votre propre réseau
+
+`cynam.dense.pack` écrit tout petit réseau dense depuis NumPy dans un fichier CYDN v1 (`.cydn`). `cynam::loadNetwork`
+le vérifie et `cydsp::DenseNetworkRunner` le calcule trame par trame ou bloc par bloc, sans allocation.
+[L’exemple du mélangeur](Documentation/Documentation.html#/fr/overview/mixer) montre les deux côtés.
 
 ---
 
 ## Installation
 
-La bibliothèque C++ requiert **CyDSP 0.7.0** (révision testée `1506065`). Utilisez les sources ou le paquet
-installé de cette version. La version publique 0.4.7 de CyDSP ne contient pas l’API de réseau dense nécessaire.
-L’exporteur Python fonctionne indépendamment avec Python 3.11 et NumPy.
+La bibliothèque C++ requiert **[CyDSP 0.7.0](https://github.com/MrMybal/CyDSP/tree/08aa5e6a608917f83fade97329953ddecaf0d4e2)**.
+Utilisez les sources de cette version ou le paquet installé.
+Les outils Python fonctionnent seuls avec Python 3.11 et NumPy. L’entraînement demande aussi PyTorch et s’exécute sur le processeur.
 
-### Récupérer les sources et essayer l’exporteur
+### Récupérer les sources et essayer les outils Python
 
 Dans PowerShell, exécutez les commandes suivantes. Créez l’environnement virtuel une seule fois.
 
@@ -62,27 +90,30 @@ Dans PowerShell, exécutez les commandes suivantes. Créez l’environnement vir
 git clone https://github.com/MrMybal/CyNAM.git
 cd CyNAM
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install numpy
-.\.venv\Scripts\python.exe -B tests/write_network.py build/example
+.\.venv\Scripts\python.exe -m pip install numpy torch
+.\.venv\Scripts\python.exe python/cynam render examples/clarinet.cynam build/note.wav --note D4
 ```
 
-La dernière commande écrit `network.cydn`, `inputs.f32` et `outputs.f64` dans `build/example/`.
-Elle fonctionne sans banque sonore ni PyTorch.
+La dernière commande joue une note de clarinette avec le lecteur Python de référence. Elle fonctionne sans banque sonore ni PyTorch.
+Sans entraînement à faire, retirez `torch`.
 
 ### Compiler sous Windows x64
 
 Utilisez CMake 3.24 ou plus récent et Visual Studio 2022 avec les outils de développement de bureau en C++.
-Placez CyDSP 0.7.0 dans `../CyDSP`, puis lancez ces commandes dans un PowerShell développeur.
+Lancez ces commandes depuis la racine de CyNAM dans un PowerShell développeur. Sautez les deux commandes Git
+si vous avez déjà CyDSP 0.7.0 dans `../CyDSP` ou si vous utilisez un paquet installé.
 
 ```powershell
+git clone https://github.com/MrMybal/CyDSP.git ../CyDSP
+git -C ../CyDSP switch --detach 08aa5e6a608917f83fade97329953ddecaf0d4e2
 cmake --preset windows-x64
 cmake --build --preset windows-x64
 ctest --preset windows-x64
 cmake --install build/windows-x64 --config Release --prefix "$PWD/build/install"
 ```
 
-Le préréglage compile une bibliothèque statique. CTest exécute trois tests si NumPy est détecté.
-Sans NumPy, le test natif de référence reste disponible. Pour un paquet CyDSP installé, configurez
+Le préréglage compile une bibliothèque statique, `play_model` et `cynam_cost`. CTest exécute onze tests en une minute environ
+avec NumPy et PyTorch, sept avec NumPy seul et deux sans Python. Pour un paquet CyDSP installé, configurez
 avec `-DCYNAM_CYDSP_SOURCE_DIR=` et réglez `CMAKE_PREFIX_PATH` sur le préfixe d’installation.
 
 Pour utiliser les bibliothèques installées, rendez les deux paquets accessibles à CMake.
@@ -105,12 +136,12 @@ CyNAM est disponible sous [licence MIT](LICENSE). La [provenance du code](docs/P
 | Bibliothèque ou source | Licence et notices | Utilisation |
 | --- | --- | --- |
 | [CyDSP](https://github.com/MrMybal/CyDSP) 0.7.0 | [MIT](https://github.com/MrMybal/CyDSP/blob/main/LICENSE) et [notices des composants](https://github.com/MrMybal/CyDSP/tree/main/third_party/licenses) | Seule dépendance C++ à l’exécution. Conservez les notices du paquet correspondant. |
-| [NumPy](https://numpy.org/) | [BSD-3-Clause et notices incluses](https://github.com/numpy/numpy/blob/main/LICENSE.txt) | Export Python, valeurs de référence et essais. |
-| [PyTorch](https://pytorch.org/) | [BSD-3-Clause et conditions des composants](https://github.com/pytorch/pytorch/blob/main/LICENSE) | Facultatif, pour les scripts de `trial/`. |
+| [NumPy](https://numpy.org/) | [BSD-3-Clause et notices incluses](https://github.com/numpy/numpy/blob/main/LICENSE.txt) | Outils Python : analyse, lecteur de référence, export. |
+| [PyTorch](https://pytorch.org/) | [BSD-3-Clause et conditions des composants](https://github.com/pytorch/pytorch/blob/main/LICENSE) | Facultatif, pour entraîner un modèle et pour les scripts de `trial/`. |
 | [Sous-ensemble de CyDaw](python/cynam/matching/) | [Autorisation MIT pour les fichiers repris](docs/Provenance.md) | Analyse en Python et modèle classique de référence. |
-| VSCO 2 CE et VCSL | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Sources locales de l’essai. Les enregistrements sont exclus. |
+| VSCO 2 CE et VCSL | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Sons appris par les modèles de `examples/` et utilisés par l’essai. Les enregistrements sont exclus. |
 | [CyDoc](https://github.com/MrMybal/CyDoc) 0.2.0 | [MIT](Documentation/DocData/CyDoc.LICENSE.txt) | Génération du manuel et lecteur hors ligne. |
 
 ## Références
 
-[Manuel](Documentation/Documentation.html#/fr/overview) · [État des étapes](docs/Status.fr.md) · [Suivi des problèmes](https://github.com/MrMybal/CyNAM/issues)
+[Manuel](Documentation/Documentation.html#/fr/overview) · [Format du fichier](docs/Format.fr.md) · [État, tests et mesures](docs/Status.fr.md) · [Suivi des problèmes](https://github.com/MrMybal/CyNAM/issues)

@@ -2,18 +2,13 @@
 // blocks, on every backend; refused files; no allocation while it plays.
 //   cynam_tests <folder of write_network.py>
 #include "Allocations.h"
+#include "Testing.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
-#include <cstring>
 #include <cynam/CyNAM.h>
 #include <exception>
-#include <filesystem>
-#include <fstream>
 #include <memory>
-#include <stdexcept>
-#include <string>
-#include <vector>
 namespace {
 using cydsp::AudioBlock;
 using cydsp::AudioBuffer;
@@ -23,25 +18,6 @@ using cydsp::DenseNetworkRunner;
 using cynam::Status;
 using Network = std::shared_ptr<const DenseNetwork>;
 constexpr cynam::NetworkShape shape{11, 9};
-
-void require(bool value, const std::string& message) {
-    if (!value)
-        throw std::runtime_error(message);
-}
-// Called while allocations are counted: its message is made for a failure only.
-void check(Status status, const char* message) {
-    if (status != Status::ok)
-        throw std::runtime_error(std::string(message) + ": status " + std::to_string(int(status)));
-}
-template <class T> std::vector<T> read(const std::filesystem::path& path) {
-    std::ifstream file(path, std::ios::binary);
-    require(bool(file), "cannot read " + path.string());
-    const std::vector<char> bytes((std::istreambuf_iterator<char>(file)), {});
-    require(!bytes.empty() && bytes.size() % sizeof(T) == 0, "size of " + path.string());
-    std::vector<T> values(bytes.size() / sizeof(T));
-    std::memcpy(values.data(), bytes.data(), bytes.size());
-    return values;
-}
 
 struct Reference {
     std::vector<std::byte> file;

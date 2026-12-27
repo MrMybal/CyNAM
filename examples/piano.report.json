@@ -1,0 +1,1115 @@
+{
+ "model": {
+  "name": "Grand piano",
+  "origin": "VCSL, Grand Piano, Steinway B, NoSus",
+  "licence": "CC0-1.0",
+  "held": false,
+  "notes": [
+   23.85,
+   104.21
+  ],
+  "velocities": [
+   0.333,
+   1.0
+  ],
+  "holdSeconds": 6.0,
+  "releaseSeconds": 0.0,
+  "bytes": 54270,
+  "multiplications": 12608
+ },
+ "learntDb": 5.22,
+ "controlDb": 6.17,
+ "samplerDb": 6.97,
+ "verdict": "ok",
+ "advice": "It plays the notes kept aside better than the nearest recording moved to their pitch.",
+ "notes": [
+  {
+   "note": "JHPiano_NoSus_Close_C1_vl3_rr1",
+   "midi": 23.85,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 3.41,
+   "levelDb": 0.51
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C1_vl4_rr1",
+   "midi": 23.85,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 3.32,
+   "levelDb": -0.0
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C1_vl2_rr1",
+   "midi": 23.87,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 3.4,
+   "levelDb": -0.07
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D1_vl3_rr1",
+   "midi": 25.92,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.06,
+   "levelDb": -0.4
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D1_vl4_rr1",
+   "midi": 25.92,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.46,
+   "levelDb": -0.51
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D1_vl2_rr1",
+   "midi": 25.95,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 4.76,
+   "levelDb": 0.01
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E1_vl3_rr1",
+   "midi": 27.86,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 2.83,
+   "levelDb": -0.9
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E1_vl4_rr1",
+   "midi": 27.86,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 2.35,
+   "levelDb": -0.96
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E1_vl2_rr1",
+   "midi": 27.87,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 2.25,
+   "levelDb": -0.66
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#1_vl2_rr1",
+   "midi": 29.89,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.72,
+   "levelDb": 0.75
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#1_vl4_rr1",
+   "midi": 29.9,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 3.53,
+   "levelDb": 0.2
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#1_vl3_rr1",
+   "midi": 29.91,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 3.45,
+   "levelDb": -0.37
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#1_vl3_rr1",
+   "midi": 31.9,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 3.68,
+   "levelDb": -0.26
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#1_vl4_rr1",
+   "midi": 31.91,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 3.8,
+   "levelDb": 0.03
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#1_vl2_rr1",
+   "midi": 31.92,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 4.27,
+   "levelDb": 0.24
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#1_vl2_rr1",
+   "midi": 33.9,
+   "velocity": 0.333,
+   "control": true,
+   "bandDb": 6.79,
+   "levelDb": -4.67,
+   "samplerDb": 8.26,
+   "sampler": "JHPiano_NoSus_Close_G#1_vl2_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#1_vl4_rr1",
+   "midi": 33.91,
+   "velocity": 1.0,
+   "control": true,
+   "bandDb": 6.04,
+   "levelDb": -1.58,
+   "samplerDb": 7.41,
+   "sampler": "JHPiano_NoSus_Close_G#1_vl4_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#1_vl3_rr1",
+   "midi": 33.91,
+   "velocity": 0.667,
+   "control": true,
+   "bandDb": 6.1,
+   "levelDb": -2.61,
+   "samplerDb": 7.83,
+   "sampler": "JHPiano_NoSus_Close_G#1_vl3_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C2_vl4_rr1",
+   "midi": 35.93,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 3.89,
+   "levelDb": -0.34
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C2_vl3_rr1",
+   "midi": 35.94,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.07,
+   "levelDb": -0.48
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C2_vl2_rr1",
+   "midi": 35.96,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 3.78,
+   "levelDb": -3.03
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D2_vl4_rr1",
+   "midi": 37.95,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 5.85,
+   "levelDb": -0.01
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D2_vl3_rr1",
+   "midi": 37.95,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.61,
+   "levelDb": -0.28
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D2_vl2_rr1",
+   "midi": 37.98,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.86,
+   "levelDb": -0.25
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E2_vl4_rr1",
+   "midi": 39.94,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 2.65,
+   "levelDb": 0.14
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E2_vl2_rr1",
+   "midi": 39.95,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 3.4,
+   "levelDb": 1.11
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E2_vl3_rr1",
+   "midi": 39.95,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 3.09,
+   "levelDb": 0.04
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#2_vl2_rr1",
+   "midi": 41.93,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 4.49,
+   "levelDb": -1.01
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#2_vl3_rr1",
+   "midi": 41.94,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.15,
+   "levelDb": -0.93
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#2_vl4_rr1",
+   "midi": 41.95,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 3.75,
+   "levelDb": -0.31
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#2_vl2_rr1",
+   "midi": 43.94,
+   "velocity": 0.333,
+   "control": true,
+   "bandDb": 7.69,
+   "levelDb": 0.98,
+   "samplerDb": 6.34,
+   "sampler": "JHPiano_NoSus_Close_A#2_vl2_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#2_vl3_rr1",
+   "midi": 43.96,
+   "velocity": 0.667,
+   "control": true,
+   "bandDb": 5.78,
+   "levelDb": 1.22,
+   "samplerDb": 5.33,
+   "sampler": "JHPiano_NoSus_Close_A#2_vl3_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#2_vl4_rr1",
+   "midi": 43.98,
+   "velocity": 1.0,
+   "control": true,
+   "bandDb": 5.69,
+   "levelDb": 0.45,
+   "samplerDb": 5.17,
+   "sampler": "JHPiano_NoSus_Close_A#2_vl4_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#2_vl3_rr1",
+   "midi": 45.94,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 6.9,
+   "levelDb": -0.13
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#2_vl2_rr1",
+   "midi": 45.94,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 8.04,
+   "levelDb": 0.63
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#2_vl4_rr1",
+   "midi": 45.96,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 5.96,
+   "levelDb": -0.9
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C3_vl3_rr1",
+   "midi": 47.95,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.35,
+   "levelDb": 0.17
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C3_vl4_rr1",
+   "midi": 47.96,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.01,
+   "levelDb": -0.71
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C3_vl2_rr1",
+   "midi": 47.97,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.27,
+   "levelDb": 0.44
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D3_vl4_rr1",
+   "midi": 50.01,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 3.73,
+   "levelDb": -0.14
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D3_vl3_rr1",
+   "midi": 50.01,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.04,
+   "levelDb": -0.03
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D3_vl2_rr1",
+   "midi": 50.03,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 4.35,
+   "levelDb": -0.44
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E3_vl2_rr1",
+   "midi": 51.95,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.06,
+   "levelDb": 0.2
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E3_vl3_rr1",
+   "midi": 51.95,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.78,
+   "levelDb": 0.97
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E3_vl4_rr1",
+   "midi": 51.95,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.97,
+   "levelDb": 0.9
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#3_vl2_rr1",
+   "midi": 53.96,
+   "velocity": 0.333,
+   "control": true,
+   "bandDb": 5.06,
+   "levelDb": -0.72,
+   "samplerDb": 6.99,
+   "sampler": "JHPiano_NoSus_Close_G#3_vl2_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#3_vl4_rr1",
+   "midi": 53.96,
+   "velocity": 1.0,
+   "control": true,
+   "bandDb": 3.52,
+   "levelDb": -0.34,
+   "samplerDb": 5.72,
+   "sampler": "JHPiano_NoSus_Close_G#3_vl4_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#3_vl3_rr1",
+   "midi": 53.96,
+   "velocity": 0.667,
+   "control": true,
+   "bandDb": 4.25,
+   "levelDb": -0.72,
+   "samplerDb": 6.45,
+   "sampler": "JHPiano_NoSus_Close_G#3_vl3_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#3_vl4_rr1",
+   "midi": 55.96,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.91,
+   "levelDb": -1.19
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#3_vl3_rr1",
+   "midi": 55.96,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.57,
+   "levelDb": -4.14
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#3_vl2_rr1",
+   "midi": 55.96,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 6.3,
+   "levelDb": -4.72
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#3_vl2_rr1",
+   "midi": 57.92,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 6.1,
+   "levelDb": 4.63
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#3_vl3_rr1",
+   "midi": 57.93,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.61,
+   "levelDb": 3.3
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#3_vl4_rr1",
+   "midi": 57.95,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.39,
+   "levelDb": 4.82
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C4_vl3_rr1",
+   "midi": 59.99,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.28,
+   "levelDb": -1.77
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C4_vl2_rr1",
+   "midi": 60.0,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 6.77,
+   "levelDb": -0.96
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C4_vl4_rr1",
+   "midi": 60.01,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 5.09,
+   "levelDb": -0.58
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D4_vl3_rr1",
+   "midi": 61.97,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.43,
+   "levelDb": -0.5
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D4_vl2_rr1",
+   "midi": 61.98,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 6.12,
+   "levelDb": 0.2
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D4_vl4_rr1",
+   "midi": 61.99,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.61,
+   "levelDb": 0.16
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E4_vl3_rr1",
+   "midi": 63.99,
+   "velocity": 0.667,
+   "control": true,
+   "bandDb": 6.68,
+   "levelDb": -4.39,
+   "samplerDb": 8.14,
+   "sampler": "JHPiano_NoSus_Close_F#4_vl3_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E4_vl4_rr1",
+   "midi": 64.01,
+   "velocity": 1.0,
+   "control": true,
+   "bandDb": 6.09,
+   "levelDb": -3.36,
+   "samplerDb": 7.43,
+   "sampler": "JHPiano_NoSus_Close_F#4_vl4_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E4_vl2_rr1",
+   "midi": 64.01,
+   "velocity": 0.333,
+   "control": true,
+   "bandDb": 7.16,
+   "levelDb": -6.44,
+   "samplerDb": 8.41,
+   "sampler": "JHPiano_NoSus_Close_F#4_vl2_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#4_vl2_rr1",
+   "midi": 65.94,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.7,
+   "levelDb": 0.51
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#4_vl3_rr1",
+   "midi": 65.94,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.6,
+   "levelDb": -0.21
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#4_vl4_rr1",
+   "midi": 65.96,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 5.43,
+   "levelDb": 0.41
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#4_vl3_rr1",
+   "midi": 67.95,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.63,
+   "levelDb": -0.23
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#4_vl4_rr1",
+   "midi": 67.95,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.51,
+   "levelDb": -0.54
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#4_vl2_rr1",
+   "midi": 67.96,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.08,
+   "levelDb": -0.72
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#4_vl3_rr1",
+   "midi": 69.97,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.73,
+   "levelDb": -1.91
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#4_vl4_rr1",
+   "midi": 69.98,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.63,
+   "levelDb": -2.07
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#4_vl2_rr1",
+   "midi": 70.0,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.28,
+   "levelDb": -0.57
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C5_vl2_rr1",
+   "midi": 71.95,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.27,
+   "levelDb": 2.61
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C5_vl3_rr1",
+   "midi": 71.95,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 6.75,
+   "levelDb": 1.59
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C5_vl4_rr1",
+   "midi": 71.96,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 5.34,
+   "levelDb": 1.76
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D5_vl3_rr1",
+   "midi": 73.96,
+   "velocity": 0.667,
+   "control": true,
+   "bandDb": 5.1,
+   "levelDb": 1.16,
+   "samplerDb": 8.62,
+   "sampler": "JHPiano_NoSus_Close_C5_vl3_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D5_vl4_rr1",
+   "midi": 73.97,
+   "velocity": 1.0,
+   "control": true,
+   "bandDb": 5.0,
+   "levelDb": -0.03,
+   "samplerDb": 5.9,
+   "sampler": "JHPiano_NoSus_Close_E5_vl4_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D5_vl2_rr1",
+   "midi": 73.99,
+   "velocity": 0.333,
+   "control": true,
+   "bandDb": 7.22,
+   "levelDb": 5.14,
+   "samplerDb": 6.73,
+   "sampler": "JHPiano_NoSus_Close_E5_vl2_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E5_vl4_rr1",
+   "midi": 75.97,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 6.7,
+   "levelDb": -1.4
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E5_vl3_rr1",
+   "midi": 75.98,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.26,
+   "levelDb": -1.26
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E5_vl2_rr1",
+   "midi": 76.0,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.5,
+   "levelDb": -2.22
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#5_vl3_rr1",
+   "midi": 77.96,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.47,
+   "levelDb": 2.25
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#5_vl4_rr1",
+   "midi": 77.96,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.49,
+   "levelDb": 1.56
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#5_vl2_rr1",
+   "midi": 77.99,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.29,
+   "levelDb": -0.08
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#5_vl4_rr1",
+   "midi": 79.99,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 5.23,
+   "levelDb": -1.91
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#5_vl3_rr1",
+   "midi": 79.99,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.68,
+   "levelDb": -1.61
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#5_vl2_rr1",
+   "midi": 80.02,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 8.33,
+   "levelDb": 2.51
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#5_vl4_rr1",
+   "midi": 81.97,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 6.38,
+   "levelDb": -1.02
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#5_vl2_rr1",
+   "midi": 82.01,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.74,
+   "levelDb": -2.03
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#5_vl3_rr1",
+   "midi": 82.02,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.63,
+   "levelDb": -0.36
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C6_vl4_rr1",
+   "midi": 84.02,
+   "velocity": 1.0,
+   "control": true,
+   "bandDb": 5.43,
+   "levelDb": 2.51,
+   "samplerDb": 6.55,
+   "sampler": "JHPiano_NoSus_Close_A#5_vl4_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C6_vl2_rr1",
+   "midi": 84.03,
+   "velocity": 0.333,
+   "control": true,
+   "bandDb": 6.02,
+   "levelDb": 2.85,
+   "samplerDb": 7.04,
+   "sampler": "JHPiano_NoSus_Close_D6_vl2_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C6_vl3_rr1",
+   "midi": 84.05,
+   "velocity": 0.667,
+   "control": true,
+   "bandDb": 5.52,
+   "levelDb": 3.63,
+   "samplerDb": 7.54,
+   "sampler": "JHPiano_NoSus_Close_D6_vl3_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D6_vl2_rr1",
+   "midi": 86.04,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 6.58,
+   "levelDb": 6.16
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D6_vl3_rr1",
+   "midi": 86.05,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 6.63,
+   "levelDb": 3.81
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D6_vl4_rr1",
+   "midi": 86.08,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 5.92,
+   "levelDb": 2.52
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E6_vl3_rr1",
+   "midi": 88.02,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 6.29,
+   "levelDb": -2.81
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E6_vl4_rr1",
+   "midi": 88.02,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 6.44,
+   "levelDb": -3.77
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E6_vl2_rr1",
+   "midi": 88.05,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 5.45,
+   "levelDb": -3.42
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#6_vl3_rr1",
+   "midi": 90.0,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.11,
+   "levelDb": -2.27
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#6_vl4_rr1",
+   "midi": 90.0,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.35,
+   "levelDb": -2.65
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#6_vl2_rr1",
+   "midi": 90.07,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 6.59,
+   "levelDb": -1.98
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#6_vl4_rr1",
+   "midi": 92.01,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 6.23,
+   "levelDb": 5.22
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#6_vl3_rr1",
+   "midi": 92.02,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 6.57,
+   "levelDb": 3.33
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#6_vl2_rr1",
+   "midi": 92.05,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 9.02,
+   "levelDb": -0.34
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#6_vl3_rr1",
+   "midi": 93.81,
+   "velocity": 0.667,
+   "control": true,
+   "bandDb": 6.81,
+   "levelDb": 3.6,
+   "samplerDb": 6.01,
+   "sampler": "JHPiano_NoSus_Close_G#6_vl3_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#6_vl4_rr1",
+   "midi": 93.96,
+   "velocity": 1.0,
+   "control": true,
+   "bandDb": 7.83,
+   "levelDb": 3.59,
+   "samplerDb": 8.47,
+   "sampler": "JHPiano_NoSus_Close_G#6_vl4_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_A#6_vl2_rr1",
+   "midi": 94.08,
+   "velocity": 0.333,
+   "control": true,
+   "bandDb": 9.73,
+   "levelDb": -0.91,
+   "samplerDb": 6.01,
+   "sampler": "JHPiano_NoSus_Close_G#6_vl2_rr1"
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C7_vl3_rr1",
+   "midi": 96.07,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 6.62,
+   "levelDb": 0.65
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C7_vl4_rr1",
+   "midi": 96.09,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 8.42,
+   "levelDb": 1.23
+  },
+  {
+   "note": "JHPiano_NoSus_Close_C7_vl2_rr1",
+   "midi": 96.15,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 9.69,
+   "levelDb": -0.17
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D7_vl3_rr1",
+   "midi": 98.04,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 4.22,
+   "levelDb": -3.11
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D7_vl2_rr1",
+   "midi": 98.04,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 4.38,
+   "levelDb": -0.15
+  },
+  {
+   "note": "JHPiano_NoSus_Close_D7_vl4_rr1",
+   "midi": 98.04,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 5.22,
+   "levelDb": -3.32
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#7_vl2_rr1",
+   "midi": 100.13,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 4.98,
+   "levelDb": 0.97
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E7_vl4_rr1",
+   "midi": 100.15,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 7.61,
+   "levelDb": -3.0
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E7_vl2_rr1",
+   "midi": 100.15,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 6.81,
+   "levelDb": 0.87
+  },
+  {
+   "note": "JHPiano_NoSus_Close_E7_vl3_rr1",
+   "midi": 100.15,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 7.0,
+   "levelDb": -0.92
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#7_vl3_rr1",
+   "midi": 102.15,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.22,
+   "levelDb": -0.91
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#7_vl2_rr1",
+   "midi": 102.15,
+   "velocity": 0.333,
+   "control": false,
+   "bandDb": 6.66,
+   "levelDb": -2.69
+  },
+  {
+   "note": "JHPiano_NoSus_Close_F#7_vl4_rr1",
+   "midi": 102.16,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 4.61,
+   "levelDb": -0.74
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#7_vl4_rr1",
+   "midi": 104.06,
+   "velocity": 1.0,
+   "control": false,
+   "bandDb": 6.36,
+   "levelDb": 2.0
+  },
+  {
+   "note": "JHPiano_NoSus_Close_G#7_vl3_rr1",
+   "midi": 104.21,
+   "velocity": 0.667,
+   "control": false,
+   "bandDb": 5.44,
+   "levelDb": 2.3
+  }
+ ],
+ "remarks": [
+  "JHPiano_NoSus_Close_A#6_vl2_rr1.wav: named 94, but 46.1 is heard, octaves away. Its name is believed; check it.",
+  "JHPiano_NoSus_Close_D7_vl2_rr1.wav: named 98, but 86.0 is heard, octaves away. Its name is believed; check it.",
+  "JHPiano_NoSus_Close_E7_vl2_rr1.wav: named 100, but 88.1 is heard, octaves away. Its name is believed; check it.",
+  "JHPiano_NoSus_Close_F#7_vl2_rr1.wav: named 102, but 66.2 is heard, octaves away. Its name is believed; check it.",
+  "JHPiano_NoSus_Close_G#7_vl4_rr1.wav: named 104, but 92.2 is heard, octaves away. Its name is believed; check it.",
+  "JHPiano_NoSus_Close_A#0_vl2_rr1.wav: left out, its partials are those of 16.6 and not of 22.0.",
+  "JHPiano_NoSus_Close_A#0_vl3_rr1.wav: left out, its partials are those of 17.4 and not of 22.0.",
+  "JHPiano_NoSus_Close_A#0_vl4_rr1.wav: left out, its partials are those of 17.4 and not of 22.0.",
+  "JHPiano_NoSus_Close_F#7_vl2_rr1.wav: named 102, taken as it is heard, 100.1.",
+  "JHPiano_NoSus_Close_G#7_vl2_rr1.wav: named 104, taken as it is heard, 102.2."
+ ],
+ "training": {
+  "options": {
+   "hidden": [
+    64,
+    64
+   ],
+   "steps": 1500,
+   "refine": 2100,
+   "seed": 1,
+   "threads": 4,
+   "rate": 0.004,
+   "batch": 6,
+   "length": 12288,
+   "hop": 64
+  },
+  "log": {
+   "levels": {
+    "steps": 1500,
+    "seconds": 3.2,
+    "loss": [
+     2.794,
+     1.5205,
+     1.4433,
+     1.3936,
+     1.3548,
+     1.3252,
+     1.3081,
+     1.2902,
+     1.2909,
+     1.2835
+    ]
+   },
+   "sound": {
+    "steps": 2100,
+    "seconds": 72.5,
+    "loss": [
+     0.7422,
+     0.722,
+     0.7234,
+     0.6999,
+     0.7008,
+     0.7039,
+     0.6961,
+     0.6919,
+     0.6846,
+     0.6916
+    ]
+   }
+  }
+ }
+}

@@ -4,9 +4,9 @@ title: Export with NumPy
 description: Set the layer dimensions, check the reference values and pack a CYDN file.
 section: Getting started
 parent: overview
-order: 3
-revision: 1
-previous: build
+order: 5
+revision: 2
+previous: play
 next: run
 ---
 

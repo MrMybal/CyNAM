@@ -1,9 +1,10 @@
-// What one voice costs, on one core at 48 kHz: networks computed at every frame or every few
-// frames, and CyDSP's classic sound model beside them. Never run by the tests.
-//   cynam_cost <network.cydn>...
+// What one voice costs, on one core at 48 kHz: the instrument with a model, networks alone, and
+// CyDSP's classic sound model beside them. Never run by the tests.
+//   cynam_cost <model.cynam or network.cydn>...
 // Every round runs all the cases; the median and the lowest of the rounds are given, for a machine
 // that is busy with something else raises the first one.
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -86,6 +87,64 @@ void addNetwork(const std::filesystem::path& path, std::vector<Case>& cases) {
                          }});
 }
 
+// Eight notes of the instrument, held where the most partials sound; a voice is an eighth of them.
+struct InstrumentCase {
+    static constexpr std::size_t voices = 8;
+    cynam::Instrument instrument;
+    std::vector<float> out = std::vector<float>(block);
+    float note = 0;
+    bool glides = false;
+    std::size_t blocks = 0;
+};
+void addInstrument(const std::filesystem::path& path, std::vector<Case>& cases) {
+    std::ifstream file(path, std::ios::binary);
+    const std::vector<char> bytes((std::istreambuf_iterator<char>(file)), {});
+    std::shared_ptr<const cynam::Model> model;
+    check(cynam::Model::load(std::as_bytes(std::span(bytes)), model), "load a model");
+    const auto name = path.stem().string();
+    std::printf("%s: %zu partials, %zu bands, %zu bytes\n", name.c_str(), model->partials(),
+                model->bands(), bytes.size());
+    const auto add = [&](std::size_t partials, std::size_t every, bool glides) {
+        auto data = std::make_shared<InstrumentCase>();
+        check(data->instrument.prepare(rate, {.polyphony = InstrumentCase::voices}), "prepare");
+        check(data->instrument.setSettings({.controlFrames = every, .partials = partials}),
+              "settings");
+        check(data->instrument.setModel(model), "model");
+        data->note = model->info().lowestNote;
+        data->glides = glides;
+        cases.push_back(
+            {name + ", " + std::to_string(partials) + " partials, every " + std::to_string(every) +
+                 (glides ? ", gliding" : ""),
+             double(block * InstrumentCase::voices), [data] {
+                 // Struck again every two seconds: what dies away is then still there.
+                 std::array<cynam::NoteEvent, InstrumentCase::voices * 4> events;
+                 std::size_t count = 0;
+                 for (std::size_t i = 0; i < InstrumentCase::voices; ++i)
+                     if (data->blocks % 188 == 0)
+                         events[count++] =
+                             cynam::NoteEvent::on(0, int(i), data->note + float(i), .8f);
+                 // As a wheel or a finger that never rests: a pitch every 128 frames.
+                 if (data->glides && data->blocks % 188)
+                     for (std::size_t step = 0; step < 4; ++step)
+                         for (std::size_t i = 0; i < InstrumentCase::voices; ++i)
+                             events[count++] = cynam::NoteEvent::toPitch(
+                                 128 * step, int(i),
+                                 data->note + float(i) +
+                                     .5f * float(std::sin(.1 * double(4 * data->blocks + step))));
+                 ++data->blocks;
+                 auto* channel = data->out.data();
+                 check(data->instrument.process(AudioBlock<float>(&channel, 1, block),
+                                                std::span(events).first(count)),
+                       "process");
+             }});
+    };
+    for (const std::size_t partials : {24, 48, 96})
+        add(partials, 64, false);
+    for (const std::size_t every : {32, 256, 512})
+        add(96, every, false);
+    add(96, 64, true);
+}
+
 // Four zones blended, as between two notes and two velocities: 96 partials and 24 bands of noise.
 struct ClassicCase {
     std::shared_ptr<const SoundModel> model;
@@ -143,7 +202,9 @@ int main(int count, char** arguments) {
         }());
         std::vector<Case> cases;
         for (int i = 1; i < count; ++i)
-            addNetwork(arguments[i], cases);
+            std::filesystem::path(arguments[i]).extension() == ".cynam"
+                ? addInstrument(arguments[i], cases)
+                : addNetwork(arguments[i], cases);
         for (const std::size_t partials : {24, 48, 96})
             addClassic(partials, cases);
         std::mt19937 random(7);

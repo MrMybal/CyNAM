@@ -3,8 +3,8 @@ id: trial
 title: Explore the sound experiments
 description: Compare samples and partials using the included clarinet, flute and piano measurements.
 section: Reference
-order: 6
-revision: 1
+order: 8
+revision: 2
 previous: errors
 ---
 
@@ -17,7 +17,7 @@ Both experiments use a note, velocity and elapsed time. They differ in what the 
 | A | One audio sample per evaluation | Oscillator and noise inputs at the audio rate. |
 | B | Levels for 96 partials and 24 noise bands | A bank of oscillators and noise filters that interpolates the levels. |
 
-The `.cydn` files in `trial/results/` contain only the networks. Neither experiment defines a complete instrument file. The choice of method remains open.
+The `.cydn` files in `trial/results/` contain only the networks. Method B was chosen on 27 December 2026. It became the `.cynam` format and the [instrument](doc:play). These scripts and measurements remain as the record of the experiment.
 
 ## Read the measurements {#compare}
 

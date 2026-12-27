@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.cydn binary
+*.cynam binary
 *.f32 binary
 *.f64 binary
 *.wav binary

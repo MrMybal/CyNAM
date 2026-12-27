@@ -26,10 +26,16 @@ attack earlier than the one whose head plays, its first positions are negative, 
 extrapolated below zero and the sound held invalid values (21 ms of clarinet note F4, soft). CyDSP's
 `SoundModelVoice` limits the position and does not have it.
 
-No C++ file of CyDaw was copied.
+No C++ file of CyDaw was copied. Steps 3 to 5 (`.cynam`, training, instrument) copied nothing more: they call the
+files above, and the training grew from CyNAM's own `trial/`.
 
 ## CyDSP
 
 - `python/cynam/dense.py`: `pack()` and the activations, from `tests/data/neural/dense_reference.py` (MIT).
 - `tests/Allocations.cpp`: after `tests/RealtimeRegression.cpp` (MIT).
 - `.clang-format` and `LICENSE`: the same as CyDSP's.
+
+## Sounds
+
+The models in `examples/` learnt from recordings under CC0 1.0, which each file names: VSCO 2 Community Edition
+(Clarinet susLong, Flute susNV) and VCSL (Grand Piano, Steinway B, NoSus). No recording is in this repository.

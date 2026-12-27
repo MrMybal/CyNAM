@@ -5,21 +5,21 @@ description: Configure CyDSP, build CyNAM for Windows x64 and link the CMake tar
 section: Getting started
 parent: overview
 order: 2
-revision: 1
+revision: 2
 previous: overview
-next: export
+next: create
 ---
 
 ## Windows x64 {#windows}
 
-Use CMake 3.24 or newer and Visual Studio 2022 with the C++ desktop tools. Put the CyNAM and CyDSP 0.7.0 source folders next to each other. In a developer PowerShell at the root of CyNAM, create the Python 3.11 environment once if you need the exporter.
+Use CMake 3.24 or newer and Visual Studio 2022 with the C++ desktop tools. Put the CyNAM and CyDSP 0.7.0 source folders next to each other. In a developer PowerShell at the root of CyNAM, create the Python 3.11 environment once if you need the Python tools.
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install numpy
+.\.venv\Scripts\python.exe -m pip install numpy torch
 ```
 
-Configure after installing NumPy so CMake can find it for the optional Python tests. The C++ library runs without Python.
+PyTorch is only needed to [train a model](doc:create#train). Leave it out to render, evaluate and export with NumPy alone. Configure after installing them so CMake can find them for the optional Python tests. The C++ library runs without Python.
 
 ```powershell
 cmake --preset windows-x64
@@ -44,8 +44,9 @@ For installed libraries, replace `add_subdirectory(CyNAM)` with `find_package(Cy
 
 | CMake option | Effect |
 | --- | --- |
-| `CYNAM_BUILD_TESTS` | Enables the native tests and, when available, the NumPy round trip. |
+| `CYNAM_BUILD_TESTS` | Enables the native tests and, when available, those that need NumPy and PyTorch. |
+| `CYNAM_BUILD_EXAMPLES` | Builds `play_model`, which [plays a chord](doc:play#chord) into a WAV file. |
 | `CYNAM_BUILD_MEASUREMENTS` | Builds `cynam_cost` to measure the cost of a voice. The Windows preset enables it. |
 | `CYNAM_INSTALL` | Installs headers, the static library, its license, the CMake package and this manual. |
 
-Tests and installation default to on for a standalone build. They default to off as a subdirectory.
+Tests, examples and installation default to on for a standalone build. They default to off as a subdirectory.

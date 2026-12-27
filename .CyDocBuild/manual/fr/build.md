@@ -5,21 +5,21 @@ description: Configurez CyDSP, compilez CyNAM pour Windows x64 et liez la cible 
 section: Premiers pas
 parent: overview
 order: 2
-sourceRevision: 1
+sourceRevision: 2
 previous: overview
-next: export
+next: create
 ---
 
 ## Windows x64 {#windows}
 
-Utilisez CMake 3.24 ou plus récent et Visual Studio 2022 avec les outils de développement de bureau en C++. Placez les dossiers sources de CyNAM et de CyDSP 0.7.0 côte à côte. Si vous avez besoin de l’exporteur, créez une fois l’environnement Python 3.11 dans un PowerShell développeur à la racine de CyNAM.
+Utilisez CMake 3.24 ou plus récent et Visual Studio 2022 avec les outils de développement de bureau en C++. Placez les dossiers sources de CyNAM et de CyDSP 0.7.0 côte à côte. Si vous avez besoin des outils Python, créez une fois l’environnement Python 3.11 dans un PowerShell développeur à la racine de CyNAM.
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install numpy
+.\.venv\Scripts\python.exe -m pip install numpy torch
 ```
 
-Lancez la configuration après l’installation de NumPy pour que CMake le détecte et active les tests Python facultatifs. La bibliothèque C++ fonctionne sans Python.
+PyTorch sert uniquement à [entraîner un modèle](doc:create#train). Sans lui, NumPy suffit pour jouer une note, évaluer et exporter. Lancez la configuration après leur installation pour que CMake les détecte et active les tests Python facultatifs. La bibliothèque C++ fonctionne sans Python.
 
 ```powershell
 cmake --preset windows-x64
@@ -44,8 +44,9 @@ Pour des bibliothèques installées, remplacez `add_subdirectory(CyNAM)` par `fi
 
 | Option CMake | Effet |
 | --- | --- |
-| `CYNAM_BUILD_TESTS` | Active les tests natifs et, si NumPy est disponible, le passage de Python au C++. |
+| `CYNAM_BUILD_TESTS` | Active les tests natifs et, selon leur présence, ceux qui demandent NumPy et PyTorch. |
+| `CYNAM_BUILD_EXAMPLES` | Compile `play_model`, qui [joue un accord](doc:play#chord) dans un fichier WAV. |
 | `CYNAM_BUILD_MEASUREMENTS` | Compile `cynam_cost` pour mesurer le coût d’une voix. Le préréglage Windows active cette option. |
 | `CYNAM_INSTALL` | Installe les en-têtes, la bibliothèque statique, sa licence, le paquet CMake et ce manuel. |
 
-Par défaut, les tests et l’installation sont activés quand CyNAM est le projet principal et désactivés quand il est ajouté en sous-dossier.
+Par défaut, les tests, les exemples et l’installation sont activés quand CyNAM est le projet principal et désactivés quand il est ajouté en sous-dossier.

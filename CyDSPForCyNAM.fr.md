@@ -1,10 +1,11 @@
 # Demandes de CyNAM à CyDSP
 
-État du 27 décembre 2026, CyDSP 0.7.0 (`1506065`). CyNAM ne modifie pas CyDSP.
+État du 27 décembre 2026, CyDSP 0.7.0 (`08aa5e6`). CyNAM ne modifie pas CyDSP.
 
-## 1. Un banc de partiels et de bruits pilotable
+**Aucune demande n'est bloquante.** La méthode B avait besoin d'un banc de partiels et de bruits que CyDSP n'offre pas ;
+CyNAM l'a écrit lui-même (`src/Bank.cpp`, `src/Noise.cpp`, `src/Voice.cpp`).
 
-**Cette demande dépend du choix de la méthode B.**
+## 1. Un banc de partiels et de bruits pilotable (facultatif)
 
 **Besoin.** Une voix qui joue des niveaux donnés de l'extérieur, sans modèle sonore enregistré :
 
@@ -15,17 +16,17 @@
 - les partiels proches de la moitié de la fréquence d'échantillonnage éteints progressivement ;
 - une limite de partiels, pour alléger une machine chargée.
 
-**Raison.** `SoundModelVoice` contient déjà ce banc, avec ses calculs SSE2, AVX2 et AVX-512, mais il ne lit que
-des zones enregistrées. C'est lui, et non le réseau, qui fait le coût de la méthode B : environ 1,6 % d'un cœur
-pour 96 partiels et 0,6 % pour 24, contre 0,09 % pour le réseau (x64, AVX-512, machine chargée).
-Le réécrire dans CyNAM ferait deux fois le même code optimisé.
+**Raison.** `SoundModelVoice` contient un banc proche, avec des calculs AVX2 et AVX-512, mais il ne lit que des zones
+enregistrées. Celui de CyNAM n'utilise que SSE2, ou du C++ portable hors de x64. Un banc commun éviterait d'entretenir
+deux fois le même genre de code, et profiterait à CyNAM des instructions choisies à l'exécution.
+
+**Ce qu'on peut en attendre.** Peu, aujourd'hui : une voix de CyNAM coûte 0,29 % d'un cœur avec 96 partiels
+([mesures](docs/Status.fr.md#coût-dune-voix)). La demande vaut surtout pour ARM, où CyNAM n'a que du C++ portable, jamais mesuré.
 
 **Vérification attendue.**
 
-- Avec les niveaux d'une zone, le banc donne le même son que `SoundModelVoice` sans tête ni attaque.
+- Avec les mêmes niveaux, le banc donne le son du lecteur de référence de CyNAM (`python/cynam/player.py`) à −90 dB près.
 - Le même son pour des blocs de 1, 7, 64 et 512 trames.
 - Aucune allocation hors de `prepare`.
 - Aucun partiel au-dessus de la moitié de la fréquence d'échantillonnage, même quand la hauteur monte.
-- Coût publié pour 24, 48 et 96 partiels.
-
-**Sinon.** CyNAM l'écrit lui-même, en C++ portable d'abord.
+- Un coût publié pour 24, 48 et 96 partiels, inférieur à celui de CyNAM sur la même machine.

@@ -22,12 +22,12 @@
       "section": "Getting started",
       "parent": "overview",
       "order": 2,
-      "revision": "1",
+      "revision": "2",
       "previous": "overview",
-      "next": "export",
+      "next": "create",
       "locale": "en",
-      "html": "<h2 id=\"windows\">Windows x64<a class=\"heading-anchor\" href=\"#/en/build/windows\" aria-label=\"Link to Windows x64\">#</a></h2><p>Use CMake 3.24 or newer and Visual Studio 2022 with the C++ desktop tools. Put the CyNAM and CyDSP 0.7.0 source folders next to each other. In a developer PowerShell at the root of CyNAM, create the Python 3.11 environment once if you need the exporter.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">py -3.11 -m venv .venv</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.\\.venv\\Scripts\\python.exe -m pip install numpy</span></code></pre></div><p>Configure after installing NumPy so CMake can find it for the optional Python tests. The C++ library runs without Python.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">cmake --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">cmake --build --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L3\" data-line=\"3\">ctest --preset windows-x64</span></code></pre></div><p>The Release library is in <code>build/windows-x64/Release/</code>. To point at a different source tree, add <code>-DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP</code> to the first command. To use an installed CyDSP package, pass <code>-DCYNAM_CYDSP_SOURCE_DIR=</code> and set <code>CMAKE_PREFIX_PATH</code> to its installation prefix.</p>\n<h2 id=\"host\">Link a host application<a class=\"heading-anchor\" href=\"#/en/build/host\" aria-label=\"Link to Link a host application\">#</a></h2><p>In a CMake project containing the CyNAM directory and an existing target named <code>instrument</code>, use</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cmake</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cmake\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\"><span class=\"token keyword\">add_subdirectory</span><span class=\"token punctuation\">(</span>CyNAM<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\"><span class=\"token keyword\">target_link_libraries</span><span class=\"token punctuation\">(</span>instrument <span class=\"token namespace\">PRIVATE</span> <span class=\"token inserted class-name\">CyNAM::CyNAM</span><span class=\"token punctuation\">)</span></span></code></pre></div><p>For installed libraries, replace <code>add_subdirectory(CyNAM)</code> with <code>find_package(CyNAM 0.1 CONFIG REQUIRED)</code>. Set <code>CMAKE_PREFIX_PATH</code> so CMake can find both CyNAM and CyDSP. The target carries the C++20 requirement and links CyDSP.</p>\n<h2 id=\"options\">Optional targets<a class=\"heading-anchor\" href=\"#/en/build/options\" aria-label=\"Link to Optional targets\">#</a></h2><table>\n<thead>\n<tr>\n<th>CMake option</th>\n<th>Effect</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>CYNAM_BUILD_TESTS</code></td>\n<td>Enables the native tests and, when available, the NumPy round trip.</td>\n</tr>\n<tr>\n<td><code>CYNAM_BUILD_MEASUREMENTS</code></td>\n<td>Builds <code>cynam_cost</code> to measure the cost of a voice. The Windows preset enables it.</td>\n</tr>\n<tr>\n<td><code>CYNAM_INSTALL</code></td>\n<td>Installs headers, the static library, its license, the CMake package and this manual.</td>\n</tr>\n</tbody></table>\n<p>Tests and installation default to on for a standalone build. They default to off as a subdirectory.</p>\n",
-      "text": "Windows x64 # Use CMake 3.24 or newer and Visual Studio 2022 with the C++ desktop tools. Put the CyNAM and CyDSP 0.7.0 source folders next to each other. In a developer PowerShell at the root of CyNAM, create the Python 3.11 environment once if you need the exporter. powershell Copy py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy Configure after installing NumPy so CMake can find it for the optional Python tests. The C++ library runs without Python. powershell Copy cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 The Release library is in build/windows-x64/Release/ . To point at a different source tree, add -DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP to the first command. To use an installed CyDSP package, pass -DCYNAM_CYDSP_SOURCE_DIR= and set CMAKE_PREFIX_PATH to its installation prefix. Link a host application # In a CMake project containing the CyNAM directory and an existing target named instrument , use cmake Copy add_subdirectory ( CyNAM ) target_link_libraries ( instrument PRIVATE CyNAM::CyNAM ) For installed libraries, replace add_subdirectory(CyNAM) with find_package(CyNAM 0.1 CONFIG REQUIRED) . Set CMAKE_PREFIX_PATH so CMake can find both CyNAM and CyDSP. The target carries the C++20 requirement and links CyDSP. Optional targets # CMake option Effect CYNAM_BUILD_TESTS Enables the native tests and, when available, the NumPy round trip. CYNAM_BUILD_MEASUREMENTS Builds cynam_cost to measure the cost of a voice. The Windows preset enables it. CYNAM_INSTALL Installs headers, the static library, its license, the CMake package and this manual. Tests and installation default to on for a standalone build. They default to off as a subdirectory. py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 add_subdirectory(CyNAM) target_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
+      "html": "<h2 id=\"windows\">Windows x64<a class=\"heading-anchor\" href=\"#/en/build/windows\" aria-label=\"Link to Windows x64\">#</a></h2><p>Use CMake 3.24 or newer and Visual Studio 2022 with the C++ desktop tools. Put the CyNAM and CyDSP 0.7.0 source folders next to each other. In a developer PowerShell at the root of CyNAM, create the Python 3.11 environment once if you need the Python tools.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">py -3.11 -m venv .venv</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.\\.venv\\Scripts\\python.exe -m pip install numpy torch</span></code></pre></div><p>PyTorch is only needed to <a href=\"#/en/create/train\">train a model</a>. Leave it out to render, evaluate and export with NumPy alone. Configure after installing them so CMake can find them for the optional Python tests. The C++ library runs without Python.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">cmake --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">cmake --build --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L3\" data-line=\"3\">ctest --preset windows-x64</span></code></pre></div><p>The Release library is in <code>build/windows-x64/Release/</code>. To point at a different source tree, add <code>-DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP</code> to the first command. To use an installed CyDSP package, pass <code>-DCYNAM_CYDSP_SOURCE_DIR=</code> and set <code>CMAKE_PREFIX_PATH</code> to its installation prefix.</p>\n<h2 id=\"host\">Link a host application<a class=\"heading-anchor\" href=\"#/en/build/host\" aria-label=\"Link to Link a host application\">#</a></h2><p>In a CMake project containing the CyNAM directory and an existing target named <code>instrument</code>, use</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cmake</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cmake\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\"><span class=\"token keyword\">add_subdirectory</span><span class=\"token punctuation\">(</span>CyNAM<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\"><span class=\"token keyword\">target_link_libraries</span><span class=\"token punctuation\">(</span>instrument <span class=\"token namespace\">PRIVATE</span> <span class=\"token inserted class-name\">CyNAM::CyNAM</span><span class=\"token punctuation\">)</span></span></code></pre></div><p>For installed libraries, replace <code>add_subdirectory(CyNAM)</code> with <code>find_package(CyNAM 0.1 CONFIG REQUIRED)</code>. Set <code>CMAKE_PREFIX_PATH</code> so CMake can find both CyNAM and CyDSP. The target carries the C++20 requirement and links CyDSP.</p>\n<h2 id=\"options\">Optional targets<a class=\"heading-anchor\" href=\"#/en/build/options\" aria-label=\"Link to Optional targets\">#</a></h2><table>\n<thead>\n<tr>\n<th>CMake option</th>\n<th>Effect</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>CYNAM_BUILD_TESTS</code></td>\n<td>Enables the native tests and, when available, those that need NumPy and PyTorch.</td>\n</tr>\n<tr>\n<td><code>CYNAM_BUILD_EXAMPLES</code></td>\n<td>Builds <code>play_model</code>, which <a href=\"#/en/play/chord\">plays a chord</a> into a WAV file.</td>\n</tr>\n<tr>\n<td><code>CYNAM_BUILD_MEASUREMENTS</code></td>\n<td>Builds <code>cynam_cost</code> to measure the cost of a voice. The Windows preset enables it.</td>\n</tr>\n<tr>\n<td><code>CYNAM_INSTALL</code></td>\n<td>Installs headers, the static library, its license, the CMake package and this manual.</td>\n</tr>\n</tbody></table>\n<p>Tests, examples and installation default to on for a standalone build. They default to off as a subdirectory.</p>\n",
+      "text": "Windows x64 # Use CMake 3.24 or newer and Visual Studio 2022 with the C++ desktop tools. Put the CyNAM and CyDSP 0.7.0 source folders next to each other. In a developer PowerShell at the root of CyNAM, create the Python 3.11 environment once if you need the Python tools. powershell Copy py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy torch PyTorch is only needed to train a model . Leave it out to render, evaluate and export with NumPy alone. Configure after installing them so CMake can find them for the optional Python tests. The C++ library runs without Python. powershell Copy cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 The Release library is in build/windows-x64/Release/ . To point at a different source tree, add -DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP to the first command. To use an installed CyDSP package, pass -DCYNAM_CYDSP_SOURCE_DIR= and set CMAKE_PREFIX_PATH to its installation prefix. Link a host application # In a CMake project containing the CyNAM directory and an existing target named instrument , use cmake Copy add_subdirectory ( CyNAM ) target_link_libraries ( instrument PRIVATE CyNAM::CyNAM ) For installed libraries, replace add_subdirectory(CyNAM) with find_package(CyNAM 0.1 CONFIG REQUIRED) . Set CMAKE_PREFIX_PATH so CMake can find both CyNAM and CyDSP. The target carries the C++20 requirement and links CyDSP. Optional targets # CMake option Effect CYNAM_BUILD_TESTS Enables the native tests and, when available, those that need NumPy and PyTorch. CYNAM_BUILD_EXAMPLES Builds play_model , which plays a chord into a WAV file. CYNAM_BUILD_MEASUREMENTS Builds cynam_cost to measure the cost of a voice. The Windows preset enables it. CYNAM_INSTALL Installs headers, the static library, its license, the CMake package and this manual. Tests, examples and installation default to on for a standalone build. They default to off as a subdirectory. py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy torch cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 add_subdirectory(CyNAM) target_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
       "headings": [
         {
           "id": "windows",
@@ -58,26 +58,106 @@
         {
           "anchor": "windows",
           "start": 14,
-          "end": 860
+          "end": 975
         },
         {
           "anchor": "host",
-          "start": 887,
-          "end": 1302
+          "start": 1002,
+          "end": 1417
         },
         {
           "anchor": "options",
-          "start": 1322,
-          "end": 1733
+          "start": 1437,
+          "end": 1949
         }
       ],
       "languages": [
         "powershell",
         "cmake"
       ],
-      "code": "py -3.11 -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install numpy\ncmake --preset windows-x64\ncmake --build --preset windows-x64\nctest --preset windows-x64\nadd_subdirectory(CyNAM)\ntarget_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
+      "code": "py -3.11 -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install numpy torch\ncmake --preset windows-x64\ncmake --build --preset windows-x64\nctest --preset windows-x64\nadd_subdirectory(CyNAM)\ntarget_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
       "assets": [],
-      "links": [],
+      "links": [
+        "#/en/create/train",
+        "#/en/play/chord"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "create",
+      "title": "Create an instrument",
+      "description": "Turn a folder of recorded notes into a .cynam model and read its report.",
+      "section": "Getting started",
+      "parent": "overview",
+      "order": 3,
+      "revision": "2",
+      "previous": "build",
+      "next": "play",
+      "locale": "en",
+      "html": "<h2 id=\"notes\">Prepare the notes<a class=\"heading-anchor\" href=\"#/en/create/notes\" aria-label=\"Link to Prepare the notes\">#</a></h2><p>Put the WAV files of one instrument and one way of playing in a folder, one note per file. Name each file after its note and how hard it was played, for example <code>Clarinet_A#3_v2.wav</code> or <code>piano-60-ff.wav</code>. A few notes per octave and two or three velocities are enough to begin.</p>\n<p>If the names say something else, add a table called <code>notes.csv</code> to the folder. Notes are names or MIDI numbers, where C4 is 60. Velocities go from 0 to 1.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>csv</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-csv\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">file,note,velocity</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">first take.wav,C4,0.5</span><span class=\"code-line\" id=\"L3\" data-line=\"3\">second take.wav,64.2,0.9</span></code></pre></div><p>The tool listens to each pitch. It moves the octave of the names when the whole folder is shifted, takes a note that is slightly off at the pitch it hears and leaves out a file whose sound does not match its name. Every such decision is written in the report.</p>\n<h2 id=\"train\">Train<a class=\"heading-anchor\" href=\"#/en/create/train\" aria-label=\"Link to Train\">#</a></h2><p>Training runs on the CPU and needs NumPy and PyTorch in the <a href=\"#/en/build/windows\">project environment</a>. The example assumes CC0 recordings in <code>notes/clarinet</code> under the project root. Supply the actual folder and licence of your recordings.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">.\\.venv\\Scripts\\python.exe python/cynam train &quot;notes/clarinet&quot; build/clarinet.cynam --name &quot;Clarinet&quot; --licence CC0-1.0 --wav build/listen</span></code></pre></div><p>This writes three files next to each other. <code>clarinet.cynam</code> is the instrument, <code>clarinet.report.md</code> its report and <code>clarinet.report.json</code> the same values for another program. With <code>--wav</code>, a folder receives each recording followed by the model playing the same note.</p>\n<table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Use</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>--licence</code></td>\n<td>Required. The licence of the sounds, kept in the model.</td>\n</tr>\n<tr>\n<td><code>--name</code>, <code>--origin</code></td>\n<td>What the instrument is called and where its sounds come from.</td>\n</tr>\n<tr>\n<td><code>--kind held</code> or <code>dying</code></td>\n<td>Whether a note lasts as long as its key is down. The tool decides when this is omitted.</td>\n</tr>\n<tr>\n<td><code>--seed</code></td>\n<td>Select the initial random state. To reproduce a file, keep the same notes, options, thread count, machine and software versions.</td>\n</tr>\n<tr>\n<td><code>--hidden</code>, <code>--steps</code>, <code>--refine</code></td>\n<td>The widths of the layers and how long both stages of training last.</td>\n</tr>\n</tbody></table>\n<h2 id=\"report\">Read the report<a class=\"heading-anchor\" href=\"#/en/create/report\" aria-label=\"Link to Read the report\">#</a></h2><p>About one pitch in six is kept aside. The network never learns from those control notes. The report compares them with the notes it learnt, and with the nearest learnt recording moved to the same pitch, as a simple sampler would play it.</p>\n<table>\n<thead>\n<tr>\n<th>Verdict</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ok</code></td>\n<td>The control notes are played about as well as the learnt ones allow.</td>\n</tr>\n<tr>\n<td><code>examples only</code></td>\n<td>The network learnt its examples by heart. Try another seed, more notes or a smaller network.</td>\n</tr>\n<tr>\n<td><code>poor</code></td>\n<td>Even the learnt notes are far from the recordings. This sound may not suit the method.</td>\n</tr>\n<tr>\n<td><code>unknown</code></td>\n<td>Too few pitches to keep any aside.</td>\n</tr>\n</tbody></table>\n<p>The distances are in dB by third of an octave. They measure likeness and do not replace listening. Play the files written by <code>--wav</code> before keeping a model.</p>\n<h2 id=\"render\">Try one note, or other recordings<a class=\"heading-anchor\" href=\"#/en/create/render\" aria-label=\"Link to Try one note, or other recordings\">#</a></h2><div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\">.\\.venv\\Scripts\\python.exe python/cynam render build/clarinet.cynam build/note.wav --note D4 --velocity 0.7 --held 2</span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\">.\\.venv\\Scripts\\python.exe python/cynam evaluate build/clarinet.cynam &quot;notes/clarinet&quot; --report build/again.md</span></code></pre></div><p><code>render</code> plays one note with the Python reference player and raises the key after <code>--held</code> seconds. <code>evaluate</code> measures a model against a folder of recordings. Both work without PyTorch. Then <a href=\"#/en/play\">play the model in C++</a>.</p>\n",
+      "text": "Prepare the notes # Put the WAV files of one instrument and one way of playing in a folder, one note per file. Name each file after its note and how hard it was played, for example Clarinet_A#3_v2.wav or piano-60-ff.wav . A few notes per octave and two or three velocities are enough to begin. If the names say something else, add a table called notes.csv to the folder. Notes are names or MIDI numbers, where C4 is 60. Velocities go from 0 to 1. csv Copy file,note,velocity first take.wav,C4,0.5 second take.wav,64.2,0.9 The tool listens to each pitch. It moves the octave of the names when the whole folder is shifted, takes a note that is slightly off at the pitch it hears and leaves out a file whose sound does not match its name. Every such decision is written in the report. Train # Training runs on the CPU and needs NumPy and PyTorch in the project environment . The example assumes CC0 recordings in notes/clarinet under the project root. Supply the actual folder and licence of your recordings. powershell Copy .\\.venv\\Scripts\\python.exe python/cynam train \"notes/clarinet\" build/clarinet.cynam --name \"Clarinet\" --licence CC0-1.0 --wav build/listen This writes three files next to each other. clarinet.cynam is the instrument, clarinet.report.md its report and clarinet.report.json the same values for another program. With --wav , a folder receives each recording followed by the model playing the same note. Option Use --licence Required. The licence of the sounds, kept in the model. --name , --origin What the instrument is called and where its sounds come from. --kind held or dying Whether a note lasts as long as its key is down. The tool decides when this is omitted. --seed Select the initial random state. To reproduce a file, keep the same notes, options, thread count, machine and software versions. --hidden , --steps , --refine The widths of the layers and how long both stages of training last. Read the report # About one pitch in six is kept aside. The network never learns from those control notes. The report compares them with the notes it learnt, and with the nearest learnt recording moved to the same pitch, as a simple sampler would play it. Verdict Meaning ok The control notes are played about as well as the learnt ones allow. examples only The network learnt its examples by heart. Try another seed, more notes or a smaller network. poor Even the learnt notes are far from the recordings. This sound may not suit the method. unknown Too few pitches to keep any aside. The distances are in dB by third of an octave. They measure likeness and do not replace listening. Play the files written by --wav before keeping a model. Try one note, or other recordings # powershell Copy .\\.venv\\Scripts\\python.exe python/cynam render build/clarinet.cynam build/note.wav --note D4 --velocity 0.7 --held 2 .\\.venv\\Scripts\\python.exe python/cynam evaluate build/clarinet.cynam \"notes/clarinet\" --report build/again.md render plays one note with the Python reference player and raises the key after --held seconds. evaluate measures a model against a folder of recordings. Both work without PyTorch. Then play the model in C++ . file,note,velocity first take.wav,C4,0.5 second take.wav,64.2,0.9 .\\.venv\\Scripts\\python.exe python/cynam train \"notes/clarinet\" build/clarinet.cynam --name \"Clarinet\" --licence CC0-1.0 --wav build/listen .\\.venv\\Scripts\\python.exe python/cynam render build/clarinet.cynam build/note.wav --note D4 --velocity 0.7 --held 2 .\\.venv\\Scripts\\python.exe python/cynam evaluate build/clarinet.cynam \"notes/clarinet\" --report build/again.md",
+      "headings": [
+        {
+          "id": "notes",
+          "text": "Prepare the notes",
+          "level": 2
+        },
+        {
+          "id": "train",
+          "text": "Train",
+          "level": 2
+        },
+        {
+          "id": "report",
+          "text": "Read the report",
+          "level": 2
+        },
+        {
+          "id": "render",
+          "text": "Try one note, or other recordings",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "code-2-L1",
+        "code-3-L1",
+        "code-3-L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "notes",
+          "start": 20,
+          "end": 781
+        },
+        {
+          "anchor": "train",
+          "start": 790,
+          "end": 1921
+        },
+        {
+          "anchor": "report",
+          "start": 1940,
+          "end": 2662
+        },
+        {
+          "anchor": "render",
+          "start": 2699,
+          "end": 3152
+        }
+      ],
+      "languages": [
+        "csv",
+        "powershell"
+      ],
+      "code": "file,note,velocity\nfirst take.wav,C4,0.5\nsecond take.wav,64.2,0.9\n.\\.venv\\Scripts\\python.exe python/cynam train \"notes/clarinet\" build/clarinet.cynam --name \"Clarinet\" --licence CC0-1.0 --wav build/listen\n.\\.venv\\Scripts\\python.exe python/cynam render build/clarinet.cynam build/note.wav --note D4 --velocity 0.7 --held 2\n.\\.venv\\Scripts\\python.exe python/cynam evaluate build/clarinet.cynam \"notes/clarinet\" --report build/again.md",
+      "assets": [],
+      "links": [
+        "#/en/build/windows",
+        "#/en/play"
+      ],
       "kind": "guide"
     },
     {
@@ -85,17 +165,22 @@
       "title": "Diagnose a failure",
       "description": "Identify the failing step and keep the last valid network available.",
       "section": "Reference",
-      "order": 5,
-      "revision": "1",
+      "order": 7,
+      "revision": "2",
       "previous": "run",
       "next": "trial",
       "locale": "en",
-      "html": "<h2 id=\"load\">The loader refused a file<a class=\"heading-anchor\" href=\"#/en/errors/load\" aria-label=\"Link to The loader refused a file\">#</a></h2><p><code>cynam::loadNetwork</code> returns a <code>cynam::Status</code>. It replaces the output pointer only on success. A rejected file leaves the previous network available.</p>\n<table>\n<thead>\n<tr>\n<th>Status</th>\n<th>What to check</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ok</code></td>\n<td>The buffer is valid and matches the expected shape. Prepare the runner.</td>\n</tr>\n<tr>\n<td><code>unsupported_format</code></td>\n<td>Check the CYDN signature and version 1. A training checkpoint uses a different format.</td>\n</tr>\n<tr>\n<td><code>invalid_argument</code></td>\n<td>Check the byte count, checksum and layer data. Re-export from the original weights and read the complete file in binary mode.</td>\n</tr>\n<tr>\n<td><code>channel_mismatch</code></td>\n<td>Compare the expected inputs and outputs with the first and last layer. The example uses <code>{2, 1}</code>.</td>\n</tr>\n</tbody></table>\n<p>A very short file may fail before the loader can identify its format. Check the file size first. CyDSP 0.7.0 allows at most 256 layers, 4,096 values per layer and 67,108,864 parameters.</p>\n<h2 id=\"values\">The values differ<a class=\"heading-anchor\" href=\"#/en/errors/values\" aria-label=\"Link to The values differ\">#</a></h2><p>Check <a href=\"#/en/export/layers\">matrix orientation</a> in Python and <a href=\"#/en/run/blocks\">channel order</a> in C++. Compare one frame before comparing a complete block. If <code>prepare</code> fails with <code>unsupported_backend</code> after a manual selection, omit the backend argument to allow automatic selection.</p>\n<h2 id=\"numpy\">CTest lists one test<a class=\"heading-anchor\" href=\"#/en/errors/numpy\" aria-label=\"Link to CTest lists one test\">#</a></h2><p>The native reference is always available when tests are enabled. Verify that <code>.\\.venv\\Scripts\\python.exe -c &quot;import numpy&quot;</code> succeeds. Reconfigure with <code>cmake --preset windows-x64 -DCYNAM_PYTHON=&quot;$PWD/.venv/Scripts/python.exe&quot;</code>, then rebuild and run CTest. With NumPy available, CTest lists three tests.</p>\n",
-      "text": "The loader refused a file # cynam::loadNetwork returns a cynam::Status . It replaces the output pointer only on success. A rejected file leaves the previous network available. Status What to check ok The buffer is valid and matches the expected shape. Prepare the runner. unsupported_format Check the CYDN signature and version 1. A training checkpoint uses a different format. invalid_argument Check the byte count, checksum and layer data. Re-export from the original weights and read the complete file in binary mode. channel_mismatch Compare the expected inputs and outputs with the first and last layer. The example uses {2, 1} . A very short file may fail before the loader can identify its format. Check the file size first. CyDSP 0.7.0 allows at most 256 layers, 4,096 values per layer and 67,108,864 parameters. The values differ # Check matrix orientation in Python and channel order in C++. Compare one frame before comparing a complete block. If prepare fails with unsupported_backend after a manual selection, omit the backend argument to allow automatic selection. CTest lists one test # The native reference is always available when tests are enabled. Verify that .\\.venv\\Scripts\\python.exe -c \"import numpy\" succeeds. Reconfigure with cmake --preset windows-x64 -DCYNAM_PYTHON=\"$PWD/.venv/Scripts/python.exe\" , then rebuild and run CTest. With NumPy available, CTest lists three tests.",
+      "html": "<h2 id=\"load\">The loader refused a file<a class=\"heading-anchor\" href=\"#/en/errors/load\" aria-label=\"Link to The loader refused a file\">#</a></h2><p><code>cynam::Model::load</code> and <code>cynam::loadNetwork</code> return a <code>cynam::Status</code>. They replace the output pointer only on success. A rejected file leaves the previous model or network available.</p>\n<table>\n<thead>\n<tr>\n<th>Status</th>\n<th>What to check</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ok</code></td>\n<td>The buffer is valid. Give the model to an instrument, or prepare a runner.</td>\n</tr>\n<tr>\n<td><code>unsupported_format</code></td>\n<td>Check the signature, <code>CYNM</code> for a model and <code>CYDN</code> for a network, and version 1. A training checkpoint and a <code>.nam</code> file use other formats.</td>\n</tr>\n<tr>\n<td><code>invalid_argument</code></td>\n<td>The file is cut, damaged or false. Check its byte count and read it whole, in binary mode. Copy or write it again from its source.</td>\n</tr>\n<tr>\n<td><code>channel_mismatch</code></td>\n<td>For a model, its network does not have the inputs and outputs that the file describes. For a network, compare the expected shape with the first and last layer. The mixer uses <code>{2, 1}</code>.</td>\n</tr>\n</tbody></table>\n<p>A very short file may fail before the loader can identify its format. Check the file size first. CyDSP 0.7.0 allows at most 256 layers, 4,096 values per layer and 67,108,864 parameters.</p>\n<h2 id=\"model\">The model plays badly<a class=\"heading-anchor\" href=\"#/en/errors/model\" aria-label=\"Link to The model plays badly\">#</a></h2><p>Open its <a href=\"#/en/create/report\">report</a> first. A verdict of <code>examples only</code> or <code>poor</code> comes from the training, not from the player. The remarks name the recordings that were left out or taken at another pitch. If the report is good and your application sounds different, render the same note with <code>python/cynam render</code> and compare.</p>\n<p>If <code>process</code> returns <code>invalid_argument</code>, an event has a frame outside the block, comes out of order or holds a note or velocity out of range. The output block is left as it was, so clear it yourself, and no note changes.</p>\n<h2 id=\"values\">The values differ<a class=\"heading-anchor\" href=\"#/en/errors/values\" aria-label=\"Link to The values differ\">#</a></h2><p>Check <a href=\"#/en/export/layers\">matrix orientation</a> in Python and <a href=\"#/en/run/blocks\">channel order</a> in C++. Compare one frame before comparing a complete block. If <code>prepare</code> fails with <code>unsupported_backend</code> after a manual selection, omit the backend argument to allow automatic selection.</p>\n<h2 id=\"numpy\">CTest lists two tests<a class=\"heading-anchor\" href=\"#/en/errors/numpy\" aria-label=\"Link to CTest lists two tests\">#</a></h2><p>The two native references are always available when tests are enabled. Verify that <code>.\\.venv\\Scripts\\python.exe -c &quot;import numpy&quot;</code> succeeds. Reconfigure with <code>cmake --preset windows-x64 -DCYNAM_PYTHON=&quot;$PWD/.venv/Scripts/python.exe&quot;</code>, then rebuild and run CTest. With NumPy available, CTest lists seven tests. With PyTorch as well, it lists eleven and takes about a minute.</p>\n",
+      "text": "The loader refused a file # cynam::Model::load and cynam::loadNetwork return a cynam::Status . They replace the output pointer only on success. A rejected file leaves the previous model or network available. Status What to check ok The buffer is valid. Give the model to an instrument, or prepare a runner. unsupported_format Check the signature, CYNM for a model and CYDN for a network, and version 1. A training checkpoint and a .nam file use other formats. invalid_argument The file is cut, damaged or false. Check its byte count and read it whole, in binary mode. Copy or write it again from its source. channel_mismatch For a model, its network does not have the inputs and outputs that the file describes. For a network, compare the expected shape with the first and last layer. The mixer uses {2, 1} . A very short file may fail before the loader can identify its format. Check the file size first. CyDSP 0.7.0 allows at most 256 layers, 4,096 values per layer and 67,108,864 parameters. The model plays badly # Open its report first. A verdict of examples only or poor comes from the training, not from the player. The remarks name the recordings that were left out or taken at another pitch. If the report is good and your application sounds different, render the same note with python/cynam render and compare. If process returns invalid_argument , an event has a frame outside the block, comes out of order or holds a note or velocity out of range. The output block is left as it was, so clear it yourself, and no note changes. The values differ # Check matrix orientation in Python and channel order in C++. Compare one frame before comparing a complete block. If prepare fails with unsupported_backend after a manual selection, omit the backend argument to allow automatic selection. CTest lists two tests # The two native references are always available when tests are enabled. Verify that .\\.venv\\Scripts\\python.exe -c \"import numpy\" succeeds. Reconfigure with cmake --preset windows-x64 -DCYNAM_PYTHON=\"$PWD/.venv/Scripts/python.exe\" , then rebuild and run CTest. With NumPy available, CTest lists seven tests. With PyTorch as well, it lists eleven and takes about a minute.",
       "headings": [
         {
           "id": "load",
           "text": "The loader refused a file",
+          "level": 2
+        },
+        {
+          "id": "model",
+          "text": "The model plays badly",
           "level": 2
         },
         {
@@ -105,7 +190,7 @@
         },
         {
           "id": "numpy",
-          "text": "CTest lists one test",
+          "text": "CTest lists two tests",
           "level": 2
         }
       ],
@@ -114,23 +199,29 @@
         {
           "anchor": "load",
           "start": 28,
-          "end": 820
+          "end": 994
+        },
+        {
+          "anchor": "model",
+          "start": 1019,
+          "end": 1538
         },
         {
           "anchor": "values",
-          "start": 841,
-          "end": 1078
+          "start": 1559,
+          "end": 1796
         },
         {
           "anchor": "numpy",
-          "start": 1102,
-          "end": 1401
+          "start": 1821,
+          "end": 2190
         }
       ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [
+        "#/en/create/report",
         "#/en/export/layers",
         "#/en/run/blocks"
       ],
@@ -142,9 +233,9 @@
       "description": "Set the layer dimensions, check the reference values and pack a CYDN file.",
       "section": "Getting started",
       "parent": "overview",
-      "order": 3,
-      "revision": "1",
-      "previous": "build",
+      "order": 5,
+      "revision": "2",
+      "previous": "play",
       "next": "run",
       "locale": "en",
       "html": "<h2 id=\"write\">Write the mixer<a class=\"heading-anchor\" href=\"#/en/export/write\" aria-label=\"Link to Write the mixer\">#</a></h2><p>From the CyNAM root, set <code>$env:PYTHONPATH = (Resolve-Path .\\python).Path</code> in PowerShell. Run <code>.\\.venv\\Scripts\\python.exe</code> and enter the following code.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>python</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-python\"><span class=\"code-line\" id=\"L1\" data-line=\"1\"><span class=\"token keyword\">from</span> pathlib <span class=\"token keyword\">import</span> Path</span><span class=\"code-line\" id=\"L2\" data-line=\"2\"><span class=\"token keyword\">import</span> numpy <span class=\"token keyword\">as</span> np</span><span class=\"code-line\" id=\"L3\" data-line=\"3\"><span class=\"token keyword\">from</span> cynam<span class=\"token punctuation\">.</span>dense <span class=\"token keyword\">import</span> evaluate<span class=\"token punctuation\">,</span> multiplications<span class=\"token punctuation\">,</span> pack</span><span class=\"code-line\" id=\"L4\" data-line=\"4\"> </span><span class=\"code-line\" id=\"L5\" data-line=\"5\">weights <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token punctuation\">[</span><span class=\"token number\">0.5</span><span class=\"token punctuation\">,</span> <span class=\"token operator\">-</span><span class=\"token number\">0.25</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L6\" data-line=\"6\">bias <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token number\">0.125</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L7\" data-line=\"7\">layers <span class=\"token operator\">=</span> <span class=\"token punctuation\">[</span><span class=\"token punctuation\">(</span>weights<span class=\"token punctuation\">,</span> bias<span class=\"token punctuation\">,</span> <span class=\"token string\">\"linear\"</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">]</span></span><span class=\"code-line\" id=\"L8\" data-line=\"8\">frames <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token punctuation\">[</span><span class=\"token number\">1.0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">0.5</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> <span class=\"token punctuation\">[</span><span class=\"token number\">0.0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1.0</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L9\" data-line=\"9\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span>evaluate<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">,</span> frames<span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>ravel<span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>tolist<span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L10\" data-line=\"10\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span>multiplications<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L11\" data-line=\"11\">payload <span class=\"token operator\">=</span> pack<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L12\" data-line=\"12\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span><span class=\"token builtin\">len</span><span class=\"token punctuation\">(</span>payload<span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L13\" data-line=\"13\">Path<span class=\"token punctuation\">(</span><span class=\"token string\">\"build/mixer.cydn\"</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>write_bytes<span class=\"token punctuation\">(</span>payload<span class=\"token punctuation\">)</span></span></code></pre></div><p>After the <a href=\"#/en/build/windows\">build</a>, the <code>build</code> folder already exists. The three printed results are <code>[0.5, -0.125]</code>, <code>2</code> and <code>44</code>. Use the resulting file in the <a href=\"#/en/run/example\">C++ example</a>.</p>\n<h2 id=\"layers\">Supply your own layers<a class=\"heading-anchor\" href=\"#/en/export/layers\" aria-label=\"Link to Supply your own layers\">#</a></h2><p>Each tuple has a weight matrix shaped <code>[outputs, inputs]</code>, a bias vector shaped <code>[outputs]</code> and an activation name. Use one row per output. The next matrix needs one column for each output of the previous layer.</p>\n<ul>\n<li><code>pack(layers)</code> returns bytes. Use at least one layer and finite values representable in float32. Supported names are <code>linear</code>, <code>relu</code>, <code>leakyRelu</code>, <code>tanh</code>, <code>sigmoid</code>, <code>softsign</code> and <code>silu</code>.</li>\n<li><code>evaluate(layers, frames)</code> takes one row per frame and returns one column per output. By default it computes in float64. Expect small rounding differences with a float32 runner.</li>\n<li><code>multiplications(layers)</code> counts the weights multiplied per frame. Activation costs are separate.</li>\n</ul>\n<p>A transposed two-input matrix has shape <code>(2, 1)</code> and describes two outputs. If the bias has only one entry, the exporter rejects that combination.</p>\n",
@@ -201,16 +292,21 @@
     },
     {
       "id": "overview",
-      "title": "Your first network",
-      "description": "Follow two numbers from a NumPy layer to a C++ audio callback.",
+      "title": "Overview",
+      "description": "From recorded notes to an instrument, or from a NumPy layer to a C++ audio callback.",
       "section": "Getting started",
       "order": 1,
-      "revision": "1",
+      "revision": "2",
       "next": "build",
       "locale": "en",
-      "html": "<p>CyNAM lets an audio application run a small dense network written in Python. The application reads the bytes once. Each voice then uses the same weights and its own working memory.</p>\n<h2 id=\"mixer\">A two-input mixer<a class=\"heading-anchor\" href=\"#/en/overview/mixer\" aria-label=\"Link to A two-input mixer\">#</a></h2><p>Take two input values, halve the first, subtract a quarter of the second and add a bias of 0.125. A single linear layer can do that. These two frames make it easy to check the order of the inputs.</p>\n<table>\n<thead>\n<tr>\n<th>Frame</th>\n<th align=\"right\">Input 0</th>\n<th align=\"right\">Input 1</th>\n<th align=\"right\">Output</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">0.5</td>\n<td align=\"right\">0.5</td>\n</tr>\n<tr>\n<td>1</td>\n<td align=\"right\">0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">−0.125</td>\n</tr>\n</tbody></table>\n<ol>\n<li><a href=\"#/en/build/windows\">Build the library</a> and link your application.</li>\n<li><a href=\"#/en/export/write\">Write the layer</a> as a 44-byte <code>.cydn</code> file.</li>\n<li><a href=\"#/en/run/example\">Run both frames in C++</a> and compare the results above.</li>\n</ol>\n<h2 id=\"scope\">What the file contains<a class=\"heading-anchor\" href=\"#/en/overview/scope\" aria-label=\"Link to What the file contains\">#</a></h2><p>A CYDN v1 file carries the network topology, activations, weights and biases. The host supplies the meaning of each input and output. For example, 120 output values could describe the levels of 96 partials and 24 noise bands. Turning those levels into audio requires a synthesizer.</p>\n<p>CyNAM 0.1.0 covers network export and inference. The two <a href=\"#/en/trial/methods\">sound modelling experiments</a> are separate. The instrument format <code>.cynam</code>, a general training tool and the polyphonic instrument are planned for later versions.</p>\n",
-      "text": "CyNAM lets an audio application run a small dense network written in Python. The application reads the bytes once. Each voice then uses the same weights and its own working memory. A two-input mixer # Take two input values, halve the first, subtract a quarter of the second and add a bias of 0.125. A single linear layer can do that. These two frames make it easy to check the order of the inputs. Frame Input 0 Input 1 Output 0 1 0.5 0.5 1 0 1 −0.125 Build the library and link your application. Write the layer as a 44-byte .cydn file. Run both frames in C++ and compare the results above. What the file contains # A CYDN v1 file carries the network topology, activations, weights and biases. The host supplies the meaning of each input and output. For example, 120 output values could describe the levels of 96 partials and 24 noise bands. Turning those levels into audio requires a synthesizer. CyNAM 0.1.0 covers network export and inference. The two sound modelling experiments are separate. The instrument format .cynam , a general training tool and the polyphonic instrument are planned for later versions.",
+      "html": "<p>CyNAM makes a small neural network learn the sound of an instrument, then plays it live on many notes in C++. It also runs any small dense network written in Python.</p>\n<h2 id=\"instrument\">From recordings to an instrument<a class=\"heading-anchor\" href=\"#/en/overview/instrument\" aria-label=\"Link to From recordings to an instrument\">#</a></h2><ol>\n<li><a href=\"#/en/build/windows\">Build the library</a> and prepare the Python environment.</li>\n<li><a href=\"#/en/create/train\">Train on a folder of notes</a>. One command writes a <code>.cynam</code> model and a report that says how well it plays notes it never heard.</li>\n<li><a href=\"#/en/play/prepare\">Play the model in C++</a> with polyphony, a sustain pedal and a continuous pitch for each note.</li>\n</ol>\n<p>For each moment of a note, the network gives the levels of 96 partials and 24 noise bands. The instrument turns them into sound. This suits instruments with a pitch. Drums and effects such as amplifiers are outside its scope.</p>\n<h2 id=\"mixer\">A two-input mixer<a class=\"heading-anchor\" href=\"#/en/overview/mixer\" aria-label=\"Link to A two-input mixer\">#</a></h2><p>To run a network of your own instead, begin with this one. Take two input values, halve the first, subtract a quarter of the second and add a bias of 0.125. A single linear layer can do that. These two frames make it easy to check the order of the inputs.</p>\n<table>\n<thead>\n<tr>\n<th>Frame</th>\n<th align=\"right\">Input 0</th>\n<th align=\"right\">Input 1</th>\n<th align=\"right\">Output</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">0.5</td>\n<td align=\"right\">0.5</td>\n</tr>\n<tr>\n<td>1</td>\n<td align=\"right\">0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">−0.125</td>\n</tr>\n</tbody></table>\n<ol>\n<li><a href=\"#/en/build/host\">Link the library</a> to your application.</li>\n<li><a href=\"#/en/export/write\">Write the layer</a> as a 44-byte <code>.cydn</code> file.</li>\n<li><a href=\"#/en/run/example\">Run both frames in C++</a> and compare the results above.</li>\n</ol>\n<h2 id=\"scope\">What the files contain<a class=\"heading-anchor\" href=\"#/en/overview/scope\" aria-label=\"Link to What the files contain\">#</a></h2><p>A CYDN v1 file carries the network topology, activations, weights and biases. The host supplies the meaning of each input and output.</p>\n<p>A <code>.cynam</code> v1 file carries such a network with that meaning, the range of notes learnt and the name, origin and licence of the sounds. <code>docs/Format.md</code> describes every byte. These files are not those of Neural Amp Modeler, whose extension is <code>.nam</code>.</p>\n",
+      "text": "CyNAM makes a small neural network learn the sound of an instrument, then plays it live on many notes in C++. It also runs any small dense network written in Python. From recordings to an instrument # Build the library and prepare the Python environment. Train on a folder of notes . One command writes a .cynam model and a report that says how well it plays notes it never heard. Play the model in C++ with polyphony, a sustain pedal and a continuous pitch for each note. For each moment of a note, the network gives the levels of 96 partials and 24 noise bands. The instrument turns them into sound. This suits instruments with a pitch. Drums and effects such as amplifiers are outside its scope. A two-input mixer # To run a network of your own instead, begin with this one. Take two input values, halve the first, subtract a quarter of the second and add a bias of 0.125. A single linear layer can do that. These two frames make it easy to check the order of the inputs. Frame Input 0 Input 1 Output 0 1 0.5 0.5 1 0 1 −0.125 Link the library to your application. Write the layer as a 44-byte .cydn file. Run both frames in C++ and compare the results above. What the files contain # A CYDN v1 file carries the network topology, activations, weights and biases. The host supplies the meaning of each input and output. A .cynam v1 file carries such a network with that meaning, the range of notes learnt and the name, origin and licence of the sounds. docs/Format.md describes every byte. These files are not those of Neural Amp Modeler, whose extension is .nam .",
       "headings": [
+        {
+          "id": "instrument",
+          "text": "From recordings to an instrument",
+          "level": 2
+        },
         {
           "id": "mixer",
           "text": "A two-input mixer",
@@ -218,21 +314,26 @@
         },
         {
           "id": "scope",
-          "text": "What the file contains",
+          "text": "What the files contain",
           "level": 2
         }
       ],
       "anchors": [],
       "searchSections": [
         {
-          "anchor": "mixer",
+          "anchor": "instrument",
           "start": 201,
-          "end": 591
+          "end": 698
+        },
+        {
+          "anchor": "mixer",
+          "start": 719,
+          "end": 1161
         },
         {
           "anchor": "scope",
-          "start": 617,
-          "end": 1114
+          "start": 1187,
+          "end": 1565
         }
       ],
       "languages": [],
@@ -240,9 +341,111 @@
       "assets": [],
       "links": [
         "#/en/build/windows",
+        "#/en/create/train",
+        "#/en/play/prepare",
+        "#/en/build/host",
         "#/en/export/write",
-        "#/en/run/example",
-        "#/en/trial/methods"
+        "#/en/run/example"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "play",
+      "title": "Play it in C++",
+      "description": "Load a .cynam model, send notes to the instrument and replace the model while it plays.",
+      "section": "Getting started",
+      "parent": "overview",
+      "order": 4,
+      "revision": "2",
+      "previous": "create",
+      "next": "export",
+      "locale": "en",
+      "html": "<h2 id=\"chord\">Hear a chord<a class=\"heading-anchor\" href=\"#/en/play/chord\" aria-label=\"Link to Hear a chord\">#</a></h2><p>The <a href=\"#/en/build/windows\">build</a> includes a small program that plays three notes of a model into a WAV file. The repository holds a clarinet, a flute and a piano to try.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">.\\build\\windows-x64\\Release\\play_model.exe examples/clarinet.cynam build/chord.wav</span></code></pre></div><p>Its source, <code>examples/PlayModel.cpp</code>, shows every step an application takes.</p>\n<h2 id=\"prepare\">Load and prepare<a class=\"heading-anchor\" href=\"#/en/play/prepare\" aria-label=\"Link to Load and prepare\">#</a></h2><p>Do this on a control thread. The application reads the file. <code>Model::load</code> checks the bytes and leaves its result untouched when it <a href=\"#/en/errors/load\">refuses them</a>.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;cynam/CyNAM.h></span></span></span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\"> </span><span class=\"code-line\" id=\"code-2-L3\" data-line=\"3\"><span class=\"token keyword\">bool</span> <span class=\"token function\">open</span><span class=\"token punctuation\">(</span>std<span class=\"token double-colon punctuation\">::</span>span<span class=\"token operator\">&lt;</span><span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>byte<span class=\"token operator\">></span> bytes<span class=\"token punctuation\">,</span> <span class=\"token keyword\">double</span> sampleRate<span class=\"token punctuation\">,</span> cynam<span class=\"token double-colon punctuation\">::</span>Instrument<span class=\"token operator\">&amp;</span> instrument<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"code-2-L4\" data-line=\"4\">    std<span class=\"token double-colon punctuation\">::</span>shared_ptr<span class=\"token operator\">&lt;</span><span class=\"token keyword\">const</span> cynam<span class=\"token double-colon punctuation\">::</span>Model<span class=\"token operator\">></span> model<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-2-L5\" data-line=\"5\">    <span class=\"token keyword\">return</span> cynam<span class=\"token double-colon punctuation\">::</span><span class=\"token class-name\">Model</span><span class=\"token double-colon punctuation\">::</span><span class=\"token function\">load</span><span class=\"token punctuation\">(</span>bytes<span class=\"token punctuation\">,</span> model<span class=\"token punctuation\">)</span> <span class=\"token operator\">==</span> cynam<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token double-colon punctuation\">::</span>ok <span class=\"token operator\">&amp;&amp;</span></span><span class=\"code-line\" id=\"code-2-L6\" data-line=\"6\">           instrument<span class=\"token punctuation\">.</span><span class=\"token function\">prepare</span><span class=\"token punctuation\">(</span>sampleRate<span class=\"token punctuation\">,</span> <span class=\"token punctuation\">{</span><span class=\"token punctuation\">.</span>polyphony <span class=\"token operator\">=</span> <span class=\"token number\">16</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">)</span> <span class=\"token operator\">==</span> cynam<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token double-colon punctuation\">::</span>ok <span class=\"token operator\">&amp;&amp;</span></span><span class=\"code-line\" id=\"code-2-L7\" data-line=\"7\">           instrument<span class=\"token punctuation\">.</span><span class=\"token function\">setModel</span><span class=\"token punctuation\">(</span>model<span class=\"token punctuation\">)</span> <span class=\"token operator\">==</span> cynam<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token double-colon punctuation\">::</span>ok<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-2-L8\" data-line=\"8\"><span class=\"token punctuation\">}</span></span></code></pre></div><p>A model never changes. Several instruments can share it. <code>model-&gt;info()</code> gives its name, origin, licence and range of notes.</p>\n<h2 id=\"notes\">Send the notes<a class=\"heading-anchor\" href=\"#/en/play/notes\" aria-label=\"Link to Send the notes\">#</a></h2><p>In the audio callback, pass the output block and what happens in it. Each event has its frame within the block, in rising order.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;array></span></span></span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;cynam/CyNAM.h></span></span></span><span class=\"code-line\" id=\"code-3-L3\" data-line=\"3\"> </span><span class=\"code-line\" id=\"code-3-L4\" data-line=\"4\"><span class=\"token keyword\">void</span> <span class=\"token function\">callback</span><span class=\"token punctuation\">(</span>cynam<span class=\"token double-colon punctuation\">::</span>Instrument<span class=\"token operator\">&amp;</span> instrument<span class=\"token punctuation\">,</span> <span class=\"token keyword\">float</span><span class=\"token operator\">*</span> <span class=\"token keyword\">const</span><span class=\"token operator\">*</span> channels<span class=\"token punctuation\">,</span> std<span class=\"token double-colon punctuation\">::</span>size_t frames<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"code-3-L5\" data-line=\"5\">    <span class=\"token keyword\">using</span> cynam<span class=\"token double-colon punctuation\">::</span>NoteEvent<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-3-L6\" data-line=\"6\">    <span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>array events<span class=\"token punctuation\">{</span><span class=\"token class-name\">NoteEvent</span><span class=\"token double-colon punctuation\">::</span><span class=\"token function\">on</span><span class=\"token punctuation\">(</span><span class=\"token number\">0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">60</span><span class=\"token punctuation\">,</span> <span class=\"token number\">60.0f</span><span class=\"token punctuation\">,</span> <span class=\"token number\">0.8f</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">,</span></span><span class=\"code-line\" id=\"code-3-L7\" data-line=\"7\">                            <span class=\"token class-name\">NoteEvent</span><span class=\"token double-colon punctuation\">::</span><span class=\"token function\">toPitch</span><span class=\"token punctuation\">(</span>frames <span class=\"token operator\">/</span> <span class=\"token number\">2</span><span class=\"token punctuation\">,</span> <span class=\"token number\">60</span><span class=\"token punctuation\">,</span> <span class=\"token number\">60.5f</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-3-L8\" data-line=\"8\">    <span class=\"token keyword\">const</span> <span class=\"token keyword\">auto</span> status <span class=\"token operator\">=</span> instrument<span class=\"token punctuation\">.</span><span class=\"token function\">process</span><span class=\"token punctuation\">(</span>cydsp<span class=\"token double-colon punctuation\">::</span><span class=\"token generic-function\"><span class=\"token function\">AudioBlock</span><span class=\"token generic class-name\"><span class=\"token operator\">&lt;</span><span class=\"token keyword\">float</span><span class=\"token operator\">></span></span></span><span class=\"token punctuation\">(</span>channels<span class=\"token punctuation\">,</span> <span class=\"token number\">2</span><span class=\"token punctuation\">,</span> frames<span class=\"token punctuation\">)</span><span class=\"token punctuation\">,</span> events<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-3-L9\" data-line=\"9\">    <span class=\"token comment\">// On failure the output is unchanged. The host can clear it here.</span></span><span class=\"code-line\" id=\"code-3-L10\" data-line=\"10\"><span class=\"token punctuation\">}</span></span></code></pre></div><table>\n<thead>\n<tr>\n<th>Event</th>\n<th>Effect</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>on(frame, id, note, velocity)</code></td>\n<td>Starts a note. The identifier is the key number or any other number.</td>\n</tr>\n<tr>\n<td><code>off(frame, id)</code></td>\n<td>Raises the key. The note is released, or waits for the pedal.</td>\n</tr>\n<tr>\n<td><code>toPitch(frame, id, note)</code></td>\n<td>Moves one note to another pitch, fractions included, without a click.</td>\n</tr>\n<tr>\n<td><code>toPedal(frame, down)</code></td>\n<td>Presses or raises the sustain pedal.</td>\n</tr>\n</tbody></table>\n<p><code>allNotesOff</code> releases every key and respects the sustain pedal. <code>allSoundOff</code> fades the sound out over 5 ms, even with the pedal down.</p>\n<p>At the polyphony limit, a new note replaces the oldest released voice first. If every voice is still held, the oldest voice fades out. Block size does not affect the sound.</p>\n<h2 id=\"quality\">Lighten the load<a class=\"heading-anchor\" href=\"#/en/play/quality\" aria-label=\"Link to Lighten the load\">#</a></h2><p><code>setSettings</code> may be called on the audio thread, between two blocks.</p>\n<table>\n<thead>\n<tr>\n<th>Setting</th>\n<th>Effect</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>controlFrames</code></td>\n<td>Frames between network evaluations. Use a multiple of 32 from 32 to 512. The default is 64. Longer intervals cost less and soften fast attacks.</td>\n</tr>\n<tr>\n<td><code>partials</code></td>\n<td>The highest number of partials played. Fewer cost less and darken the low notes.</td>\n</tr>\n<tr>\n<td><code>gainDb</code>, <code>velocityDb</code></td>\n<td>The level, and how much softer notes get below the softest velocity learnt.</td>\n</tr>\n<tr>\n<td><code>releaseSeconds</code></td>\n<td>How long a note takes to fade when the model did not learn its release.</td>\n</tr>\n</tbody></table>\n<h2 id=\"replace\">Replace the model while it plays<a class=\"heading-anchor\" href=\"#/en/play/replace\" aria-label=\"Link to Replace the model while it plays\">#</a></h2><p>Call <code>setModel</code> on the control thread. When the instrument can start the transition, active notes crossfade over 20 ms. If another transition is in progress, the latest request waits. Call <code>freeUnused</code> on the control thread to release retired models. The next <code>setModel</code> also performs this cleanup.</p>\n",
+      "text": "Hear a chord # The build includes a small program that plays three notes of a model into a WAV file. The repository holds a clarinet, a flute and a piano to try. powershell Copy .\\build\\windows-x64\\Release\\play_model.exe examples/clarinet.cynam build/chord.wav Its source, examples/PlayModel.cpp , shows every step an application takes. Load and prepare # Do this on a control thread. The application reads the file. Model::load checks the bytes and leaves its result untouched when it refuses them . cpp Copy # include <cynam/CyNAM.h> bool open ( std :: span < const std :: byte > bytes , double sampleRate , cynam :: Instrument & instrument ) { std :: shared_ptr < const cynam :: Model > model ; return cynam :: Model :: load ( bytes , model ) == cynam :: Status :: ok && instrument . prepare ( sampleRate , { . polyphony = 16 } ) == cynam :: Status :: ok && instrument . setModel ( model ) == cynam :: Status :: ok ; } A model never changes. Several instruments can share it. model->info() gives its name, origin, licence and range of notes. Send the notes # In the audio callback, pass the output block and what happens in it. Each event has its frame within the block, in rising order. cpp Copy # include <array> # include <cynam/CyNAM.h> void callback ( cynam :: Instrument & instrument , float * const * channels , std :: size_t frames ) { using cynam :: NoteEvent ; const std :: array events { NoteEvent :: on ( 0 , 60 , 60.0f , 0.8f ) , NoteEvent :: toPitch ( frames / 2 , 60 , 60.5f ) } ; const auto status = instrument . process ( cydsp :: AudioBlock < float > ( channels , 2 , frames ) , events ) ; // On failure the output is unchanged. The host can clear it here. } Event Effect on(frame, id, note, velocity) Starts a note. The identifier is the key number or any other number. off(frame, id) Raises the key. The note is released, or waits for the pedal. toPitch(frame, id, note) Moves one note to another pitch, fractions included, without a click. toPedal(frame, down) Presses or raises the sustain pedal. allNotesOff releases every key and respects the sustain pedal. allSoundOff fades the sound out over 5 ms, even with the pedal down. At the polyphony limit, a new note replaces the oldest released voice first. If every voice is still held, the oldest voice fades out. Block size does not affect the sound. Lighten the load # setSettings may be called on the audio thread, between two blocks. Setting Effect controlFrames Frames between network evaluations. Use a multiple of 32 from 32 to 512. The default is 64. Longer intervals cost less and soften fast attacks. partials The highest number of partials played. Fewer cost less and darken the low notes. gainDb , velocityDb The level, and how much softer notes get below the softest velocity learnt. releaseSeconds How long a note takes to fade when the model did not learn its release. Replace the model while it plays # Call setModel on the control thread. When the instrument can start the transition, active notes crossfade over 20 ms. If another transition is in progress, the latest request waits. Call freeUnused on the control thread to release retired models. The next setModel also performs this cleanup. .\\build\\windows-x64\\Release\\play_model.exe examples/clarinet.cynam build/chord.wav #include <cynam/CyNAM.h> bool open(std::span<const std::byte> bytes, double sampleRate, cynam::Instrument& instrument) { std::shared_ptr<const cynam::Model> model; return cynam::Model::load(bytes, model) == cynam::Status::ok && instrument.prepare(sampleRate, {.polyphony = 16}) == cynam::Status::ok && instrument.setModel(model) == cynam::Status::ok; } #include <array> #include <cynam/CyNAM.h> void callback(cynam::Instrument& instrument, float* const* channels, std::size_t frames) { using cynam::NoteEvent; const std::array events{NoteEvent::on(0, 60, 60.0f, 0.8f), NoteEvent::toPitch(frames / 2, 60, 60.5f)}; const auto status = instrument.process(cydsp::AudioBlock<float>(channels, 2, frames), events); // On failure the output is unchanged. The host can clear it here. }",
+      "headings": [
+        {
+          "id": "chord",
+          "text": "Hear a chord",
+          "level": 2
+        },
+        {
+          "id": "prepare",
+          "text": "Load and prepare",
+          "level": 2
+        },
+        {
+          "id": "notes",
+          "text": "Send the notes",
+          "level": 2
+        },
+        {
+          "id": "quality",
+          "text": "Lighten the load",
+          "level": 2
+        },
+        {
+          "id": "replace",
+          "text": "Replace the model while it plays",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "code-2-L6",
+        "code-2-L7",
+        "code-2-L8",
+        "code-3-L1",
+        "code-3-L2",
+        "code-3-L3",
+        "code-3-L4",
+        "code-3-L5",
+        "code-3-L6",
+        "code-3-L7",
+        "code-3-L8",
+        "code-3-L9",
+        "code-3-L10"
+      ],
+      "searchSections": [
+        {
+          "anchor": "chord",
+          "start": 15,
+          "end": 336
+        },
+        {
+          "anchor": "prepare",
+          "start": 356,
+          "end": 1044
+        },
+        {
+          "anchor": "notes",
+          "start": 1062,
+          "end": 2326
+        },
+        {
+          "anchor": "quality",
+          "start": 2346,
+          "end": 2858
+        },
+        {
+          "anchor": "replace",
+          "start": 2894,
+          "end": 3186
+        }
+      ],
+      "languages": [
+        "powershell",
+        "cpp"
+      ],
+      "code": ".\\build\\windows-x64\\Release\\play_model.exe examples/clarinet.cynam build/chord.wav\n#include <cynam/CyNAM.h>\n\nbool open(std::span<const std::byte> bytes, double sampleRate, cynam::Instrument& instrument) {\n    std::shared_ptr<const cynam::Model> model;\n    return cynam::Model::load(bytes, model) == cynam::Status::ok &&\n           instrument.prepare(sampleRate, {.polyphony = 16}) == cynam::Status::ok &&\n           instrument.setModel(model) == cynam::Status::ok;\n}\n#include <array>\n#include <cynam/CyNAM.h>\n\nvoid callback(cynam::Instrument& instrument, float* const* channels, std::size_t frames) {\n    using cynam::NoteEvent;\n    const std::array events{NoteEvent::on(0, 60, 60.0f, 0.8f),\n                            NoteEvent::toPitch(frames / 2, 60, 60.5f)};\n    const auto status = instrument.process(cydsp::AudioBlock<float>(channels, 2, frames), events);\n    // On failure the output is unchanged. The host can clear it here.\n}",
+      "assets": [],
+      "links": [
+        "#/en/build/windows",
+        "#/en/errors/load"
       ],
       "kind": "guide"
     },
@@ -252,8 +455,8 @@
       "description": "Load a byte span, prepare a runner and process individual frames or audio blocks.",
       "section": "Getting started",
       "parent": "overview",
-      "order": 4,
-      "revision": "1",
+      "order": 6,
+      "revision": "2",
       "previous": "export",
       "next": "errors",
       "locale": "en",
@@ -329,12 +532,12 @@
       "title": "Explore the sound experiments",
       "description": "Compare samples and partials using the included clarinet, flute and piano measurements.",
       "section": "Reference",
-      "order": 6,
-      "revision": "1",
+      "order": 8,
+      "revision": "2",
       "previous": "errors",
       "locale": "en",
-      "html": "<h2 id=\"methods\">What do A and B predict?<a class=\"heading-anchor\" href=\"#/en/trial/methods\" aria-label=\"Link to What do A and B predict?\">#</a></h2><p>Both experiments use a note, velocity and elapsed time. They differ in what the network produces.</p>\n<table>\n<thead>\n<tr>\n<th>Method</th>\n<th>Output</th>\n<th>What the host still needs</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>One audio sample per evaluation</td>\n<td>Oscillator and noise inputs at the audio rate.</td>\n</tr>\n<tr>\n<td>B</td>\n<td>Levels for 96 partials and 24 noise bands</td>\n<td>A bank of oscillators and noise filters that interpolates the levels.</td>\n</tr>\n</tbody></table>\n<p>The <code>.cydn</code> files in <code>trial/results/</code> contain only the networks. Neither experiment defines a complete instrument file. The choice of method remains open.</p>\n<h2 id=\"compare\">Read the measurements<a class=\"heading-anchor\" href=\"#/en/trial/compare\" aria-label=\"Link to Read the measurements\">#</a></h2><p>Open <code>trial/results/measures-clarinet.json</code>. Under <code>networks</code>, check <code>inputs</code>, <code>outputs</code> and <code>bytes</code> before loading one of the files. Under <code>rows</code>, compare entries with the same <code>note</code> and <code>split</code>. A smaller <code>band</code> value means a closer match to the recording in third-octave bands, measured in dB.</p>\n<p>Select <code>pitch</code> for a held-out pitch or <code>velocity</code> for a held-out playing intensity. Compare <code>A</code> and <code>B</code> with <code>harmonic</code>, the classical baseline. Check the other training runs (<code>A2</code>, <code>B2</code> and <code>B3</code>) before interpreting a small difference.</p>\n<p>With NumPy and PyTorch in the project environment, run <code>.\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet</code> for a text summary. Reading the existing measurements requires no sound bank. Training and listening examples use local VSCO and VCSL recordings.</p>\n",
-      "text": "What do A and B predict? # Both experiments use a note, velocity and elapsed time. They differ in what the network produces. Method Output What the host still needs A One audio sample per evaluation Oscillator and noise inputs at the audio rate. B Levels for 96 partials and 24 noise bands A bank of oscillators and noise filters that interpolates the levels. The .cydn files in trial/results/ contain only the networks. Neither experiment defines a complete instrument file. The choice of method remains open. Read the measurements # Open trial/results/measures-clarinet.json . Under networks , check inputs , outputs and bytes before loading one of the files. Under rows , compare entries with the same note and split . A smaller band value means a closer match to the recording in third-octave bands, measured in dB. Select pitch for a held-out pitch or velocity for a held-out playing intensity. Compare A and B with harmonic , the classical baseline. Check the other training runs ( A2 , B2 and B3 ) before interpreting a small difference. With NumPy and PyTorch in the project environment, run .\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet for a text summary. Reading the existing measurements requires no sound bank. Training and listening examples use local VSCO and VCSL recordings.",
+      "html": "<h2 id=\"methods\">What do A and B predict?<a class=\"heading-anchor\" href=\"#/en/trial/methods\" aria-label=\"Link to What do A and B predict?\">#</a></h2><p>Both experiments use a note, velocity and elapsed time. They differ in what the network produces.</p>\n<table>\n<thead>\n<tr>\n<th>Method</th>\n<th>Output</th>\n<th>What the host still needs</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>One audio sample per evaluation</td>\n<td>Oscillator and noise inputs at the audio rate.</td>\n</tr>\n<tr>\n<td>B</td>\n<td>Levels for 96 partials and 24 noise bands</td>\n<td>A bank of oscillators and noise filters that interpolates the levels.</td>\n</tr>\n</tbody></table>\n<p>The <code>.cydn</code> files in <code>trial/results/</code> contain only the networks. Method B was chosen on 27 December 2026. It became the <code>.cynam</code> format and the <a href=\"#/en/play\">instrument</a>. These scripts and measurements remain as the record of the experiment.</p>\n<h2 id=\"compare\">Read the measurements<a class=\"heading-anchor\" href=\"#/en/trial/compare\" aria-label=\"Link to Read the measurements\">#</a></h2><p>Open <code>trial/results/measures-clarinet.json</code>. Under <code>networks</code>, check <code>inputs</code>, <code>outputs</code> and <code>bytes</code> before loading one of the files. Under <code>rows</code>, compare entries with the same <code>note</code> and <code>split</code>. A smaller <code>band</code> value means a closer match to the recording in third-octave bands, measured in dB.</p>\n<p>Select <code>pitch</code> for a held-out pitch or <code>velocity</code> for a held-out playing intensity. Compare <code>A</code> and <code>B</code> with <code>harmonic</code>, the classical baseline. Check the other training runs (<code>A2</code>, <code>B2</code> and <code>B3</code>) before interpreting a small difference.</p>\n<p>With NumPy and PyTorch in the project environment, run <code>.\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet</code> for a text summary. Reading the existing measurements requires no sound bank. Training and listening examples use local VSCO and VCSL recordings.</p>\n",
+      "text": "What do A and B predict? # Both experiments use a note, velocity and elapsed time. They differ in what the network produces. Method Output What the host still needs A One audio sample per evaluation Oscillator and noise inputs at the audio rate. B Levels for 96 partials and 24 noise bands A bank of oscillators and noise filters that interpolates the levels. The .cydn files in trial/results/ contain only the networks. Method B was chosen on 27 December 2026. It became the .cynam format and the instrument . These scripts and measurements remain as the record of the experiment. Read the measurements # Open trial/results/measures-clarinet.json . Under networks , check inputs , outputs and bytes before loading one of the files. Under rows , compare entries with the same note and split . A smaller band value means a closer match to the recording in third-octave bands, measured in dB. Select pitch for a held-out pitch or velocity for a held-out playing intensity. Compare A and B with harmonic , the classical baseline. Check the other training runs ( A2 , B2 and B3 ) before interpreting a small difference. With NumPy and PyTorch in the project environment, run .\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet for a text summary. Reading the existing measurements requires no sound bank. Training and listening examples use local VSCO and VCSL recordings.",
       "headings": [
         {
           "id": "methods",
@@ -352,18 +555,20 @@
         {
           "anchor": "methods",
           "start": 27,
-          "end": 510
+          "end": 581
         },
         {
           "anchor": "compare",
-          "start": 535,
-          "end": 1307
+          "start": 606,
+          "end": 1378
         }
       ],
       "languages": [],
       "code": "",
       "assets": [],
-      "links": [],
+      "links": [
+        "#/en/play"
+      ],
       "kind": "guide"
     },
     {
@@ -373,12 +578,12 @@
       "section": "Premiers pas",
       "parent": "overview",
       "order": 2,
-      "sourceRevision": "1",
+      "sourceRevision": "2",
       "previous": "overview",
-      "next": "export",
+      "next": "create",
       "locale": "fr",
-      "html": "<h2 id=\"windows\">Windows x64<a class=\"heading-anchor\" href=\"#/fr/build/windows\" aria-label=\"Lien vers Windows x64\">#</a></h2><p>Utilisez CMake 3.24 ou plus récent et Visual Studio 2022 avec les outils de développement de bureau en C++. Placez les dossiers sources de CyNAM et de CyDSP 0.7.0 côte à côte. Si vous avez besoin de l’exporteur, créez une fois l’environnement Python 3.11 dans un PowerShell développeur à la racine de CyNAM.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">py -3.11 -m venv .venv</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.\\.venv\\Scripts\\python.exe -m pip install numpy</span></code></pre></div><p>Lancez la configuration après l’installation de NumPy pour que CMake le détecte et active les tests Python facultatifs. La bibliothèque C++ fonctionne sans Python.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">cmake --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">cmake --build --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L3\" data-line=\"3\">ctest --preset windows-x64</span></code></pre></div><p>La bibliothèque Release se trouve dans <code>build/windows-x64/Release/</code>. Pour indiquer un autre dossier de sources, ajoutez <code>-DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP</code> à la première commande. Pour utiliser un paquet CyDSP installé, passez <code>-DCYNAM_CYDSP_SOURCE_DIR=</code> et réglez <code>CMAKE_PREFIX_PATH</code> sur son préfixe d’installation.</p>\n<h2 id=\"host\">Lier une application hôte<a class=\"heading-anchor\" href=\"#/fr/build/host\" aria-label=\"Lien vers Lier une application hôte\">#</a></h2><p>Dans un projet CMake qui contient le dossier CyNAM et une cible existante nommée <code>instrument</code>, ajoutez ces deux lignes.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cmake</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cmake\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\"><span class=\"token keyword\">add_subdirectory</span><span class=\"token punctuation\">(</span>CyNAM<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\"><span class=\"token keyword\">target_link_libraries</span><span class=\"token punctuation\">(</span>instrument <span class=\"token namespace\">PRIVATE</span> <span class=\"token inserted class-name\">CyNAM::CyNAM</span><span class=\"token punctuation\">)</span></span></code></pre></div><p>Pour des bibliothèques installées, remplacez <code>add_subdirectory(CyNAM)</code> par <code>find_package(CyNAM 0.1 CONFIG REQUIRED)</code>. Réglez <code>CMAKE_PREFIX_PATH</code> pour que CMake trouve CyNAM et CyDSP. La cible impose C++20 et assure la liaison avec CyDSP.</p>\n<h2 id=\"options\">Options de compilation<a class=\"heading-anchor\" href=\"#/fr/build/options\" aria-label=\"Lien vers Options de compilation\">#</a></h2><table>\n<thead>\n<tr>\n<th>Option CMake</th>\n<th>Effet</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>CYNAM_BUILD_TESTS</code></td>\n<td>Active les tests natifs et, si NumPy est disponible, le passage de Python au C++.</td>\n</tr>\n<tr>\n<td><code>CYNAM_BUILD_MEASUREMENTS</code></td>\n<td>Compile <code>cynam_cost</code> pour mesurer le coût d’une voix. Le préréglage Windows active cette option.</td>\n</tr>\n<tr>\n<td><code>CYNAM_INSTALL</code></td>\n<td>Installe les en-têtes, la bibliothèque statique, sa licence, le paquet CMake et ce manuel.</td>\n</tr>\n</tbody></table>\n<p>Par défaut, les tests et l’installation sont activés quand CyNAM est le projet principal et désactivés quand il est ajouté en sous-dossier.</p>\n",
-      "text": "Windows x64 # Utilisez CMake 3.24 ou plus récent et Visual Studio 2022 avec les outils de développement de bureau en C++. Placez les dossiers sources de CyNAM et de CyDSP 0.7.0 côte à côte. Si vous avez besoin de l’exporteur, créez une fois l’environnement Python 3.11 dans un PowerShell développeur à la racine de CyNAM. powershell Copier py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy Lancez la configuration après l’installation de NumPy pour que CMake le détecte et active les tests Python facultatifs. La bibliothèque C++ fonctionne sans Python. powershell Copier cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 La bibliothèque Release se trouve dans build/windows-x64/Release/ . Pour indiquer un autre dossier de sources, ajoutez -DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP à la première commande. Pour utiliser un paquet CyDSP installé, passez -DCYNAM_CYDSP_SOURCE_DIR= et réglez CMAKE_PREFIX_PATH sur son préfixe d’installation. Lier une application hôte # Dans un projet CMake qui contient le dossier CyNAM et une cible existante nommée instrument , ajoutez ces deux lignes. cmake Copier add_subdirectory ( CyNAM ) target_link_libraries ( instrument PRIVATE CyNAM::CyNAM ) Pour des bibliothèques installées, remplacez add_subdirectory(CyNAM) par find_package(CyNAM 0.1 CONFIG REQUIRED) . Réglez CMAKE_PREFIX_PATH pour que CMake trouve CyNAM et CyDSP. La cible impose C++20 et assure la liaison avec CyDSP. Options de compilation # Option CMake Effet CYNAM_BUILD_TESTS Active les tests natifs et, si NumPy est disponible, le passage de Python au C++. CYNAM_BUILD_MEASUREMENTS Compile cynam_cost pour mesurer le coût d’une voix. Le préréglage Windows active cette option. CYNAM_INSTALL Installe les en-têtes, la bibliothèque statique, sa licence, le paquet CMake et ce manuel. Par défaut, les tests et l’installation sont activés quand CyNAM est le projet principal et désactivés quand il est ajouté en sous-dossier. py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 add_subdirectory(CyNAM) target_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
+      "html": "<h2 id=\"windows\">Windows x64<a class=\"heading-anchor\" href=\"#/fr/build/windows\" aria-label=\"Lien vers Windows x64\">#</a></h2><p>Utilisez CMake 3.24 ou plus récent et Visual Studio 2022 avec les outils de développement de bureau en C++. Placez les dossiers sources de CyNAM et de CyDSP 0.7.0 côte à côte. Si vous avez besoin des outils Python, créez une fois l’environnement Python 3.11 dans un PowerShell développeur à la racine de CyNAM.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">py -3.11 -m venv .venv</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">.\\.venv\\Scripts\\python.exe -m pip install numpy torch</span></code></pre></div><p>PyTorch sert uniquement à <a href=\"#/fr/create/train\">entraîner un modèle</a>. Sans lui, NumPy suffit pour jouer une note, évaluer et exporter. Lancez la configuration après leur installation pour que CMake les détecte et active les tests Python facultatifs. La bibliothèque C++ fonctionne sans Python.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">cmake --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\">cmake --build --preset windows-x64</span><span class=\"code-line\" id=\"code-2-L3\" data-line=\"3\">ctest --preset windows-x64</span></code></pre></div><p>La bibliothèque Release se trouve dans <code>build/windows-x64/Release/</code>. Pour indiquer un autre dossier de sources, ajoutez <code>-DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP</code> à la première commande. Pour utiliser un paquet CyDSP installé, passez <code>-DCYNAM_CYDSP_SOURCE_DIR=</code> et réglez <code>CMAKE_PREFIX_PATH</code> sur son préfixe d’installation.</p>\n<h2 id=\"host\">Lier une application hôte<a class=\"heading-anchor\" href=\"#/fr/build/host\" aria-label=\"Lien vers Lier une application hôte\">#</a></h2><p>Dans un projet CMake qui contient le dossier CyNAM et une cible existante nommée <code>instrument</code>, ajoutez ces deux lignes.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cmake</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cmake\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\"><span class=\"token keyword\">add_subdirectory</span><span class=\"token punctuation\">(</span>CyNAM<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\"><span class=\"token keyword\">target_link_libraries</span><span class=\"token punctuation\">(</span>instrument <span class=\"token namespace\">PRIVATE</span> <span class=\"token inserted class-name\">CyNAM::CyNAM</span><span class=\"token punctuation\">)</span></span></code></pre></div><p>Pour des bibliothèques installées, remplacez <code>add_subdirectory(CyNAM)</code> par <code>find_package(CyNAM 0.1 CONFIG REQUIRED)</code>. Réglez <code>CMAKE_PREFIX_PATH</code> pour que CMake trouve CyNAM et CyDSP. La cible impose C++20 et assure la liaison avec CyDSP.</p>\n<h2 id=\"options\">Options de compilation<a class=\"heading-anchor\" href=\"#/fr/build/options\" aria-label=\"Lien vers Options de compilation\">#</a></h2><table>\n<thead>\n<tr>\n<th>Option CMake</th>\n<th>Effet</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>CYNAM_BUILD_TESTS</code></td>\n<td>Active les tests natifs et, selon leur présence, ceux qui demandent NumPy et PyTorch.</td>\n</tr>\n<tr>\n<td><code>CYNAM_BUILD_EXAMPLES</code></td>\n<td>Compile <code>play_model</code>, qui <a href=\"#/fr/play/chord\">joue un accord</a> dans un fichier WAV.</td>\n</tr>\n<tr>\n<td><code>CYNAM_BUILD_MEASUREMENTS</code></td>\n<td>Compile <code>cynam_cost</code> pour mesurer le coût d’une voix. Le préréglage Windows active cette option.</td>\n</tr>\n<tr>\n<td><code>CYNAM_INSTALL</code></td>\n<td>Installe les en-têtes, la bibliothèque statique, sa licence, le paquet CMake et ce manuel.</td>\n</tr>\n</tbody></table>\n<p>Par défaut, les tests, les exemples et l’installation sont activés quand CyNAM est le projet principal et désactivés quand il est ajouté en sous-dossier.</p>\n",
+      "text": "Windows x64 # Utilisez CMake 3.24 ou plus récent et Visual Studio 2022 avec les outils de développement de bureau en C++. Placez les dossiers sources de CyNAM et de CyDSP 0.7.0 côte à côte. Si vous avez besoin des outils Python, créez une fois l’environnement Python 3.11 dans un PowerShell développeur à la racine de CyNAM. powershell Copier py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy torch PyTorch sert uniquement à entraîner un modèle . Sans lui, NumPy suffit pour jouer une note, évaluer et exporter. Lancez la configuration après leur installation pour que CMake les détecte et active les tests Python facultatifs. La bibliothèque C++ fonctionne sans Python. powershell Copier cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 La bibliothèque Release se trouve dans build/windows-x64/Release/ . Pour indiquer un autre dossier de sources, ajoutez -DCYNAM_CYDSP_SOURCE_DIR=../vendor/CyDSP à la première commande. Pour utiliser un paquet CyDSP installé, passez -DCYNAM_CYDSP_SOURCE_DIR= et réglez CMAKE_PREFIX_PATH sur son préfixe d’installation. Lier une application hôte # Dans un projet CMake qui contient le dossier CyNAM et une cible existante nommée instrument , ajoutez ces deux lignes. cmake Copier add_subdirectory ( CyNAM ) target_link_libraries ( instrument PRIVATE CyNAM::CyNAM ) Pour des bibliothèques installées, remplacez add_subdirectory(CyNAM) par find_package(CyNAM 0.1 CONFIG REQUIRED) . Réglez CMAKE_PREFIX_PATH pour que CMake trouve CyNAM et CyDSP. La cible impose C++20 et assure la liaison avec CyDSP. Options de compilation # Option CMake Effet CYNAM_BUILD_TESTS Active les tests natifs et, selon leur présence, ceux qui demandent NumPy et PyTorch. CYNAM_BUILD_EXAMPLES Compile play_model , qui joue un accord dans un fichier WAV. CYNAM_BUILD_MEASUREMENTS Compile cynam_cost pour mesurer le coût d’une voix. Le préréglage Windows active cette option. CYNAM_INSTALL Installe les en-têtes, la bibliothèque statique, sa licence, le paquet CMake et ce manuel. Par défaut, les tests, les exemples et l’installation sont activés quand CyNAM est le projet principal et désactivés quand il est ajouté en sous-dossier. py -3.11 -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install numpy torch cmake --preset windows-x64 cmake --build --preset windows-x64 ctest --preset windows-x64 add_subdirectory(CyNAM) target_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
       "headings": [
         {
           "id": "windows",
@@ -409,45 +614,131 @@
         {
           "anchor": "windows",
           "start": 14,
-          "end": 998
+          "end": 1115
         },
         {
           "anchor": "host",
-          "start": 1027,
-          "end": 1476
+          "start": 1144,
+          "end": 1593
         },
         {
           "anchor": "options",
-          "start": 1502,
-          "end": 1985
+          "start": 1619,
+          "end": 2202
         }
       ],
       "languages": [
         "powershell",
         "cmake"
       ],
-      "code": "py -3.11 -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install numpy\ncmake --preset windows-x64\ncmake --build --preset windows-x64\nctest --preset windows-x64\nadd_subdirectory(CyNAM)\ntarget_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
+      "code": "py -3.11 -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install numpy torch\ncmake --preset windows-x64\ncmake --build --preset windows-x64\nctest --preset windows-x64\nadd_subdirectory(CyNAM)\ntarget_link_libraries(instrument PRIVATE CyNAM::CyNAM)",
       "assets": [],
-      "links": [],
+      "links": [
+        "#/fr/create/train",
+        "#/fr/play/chord"
+      ],
       "kind": "guide",
-      "revision": "31eb2f00be53"
+      "revision": "5b5d7d2068a0"
+    },
+    {
+      "id": "create",
+      "title": "Créer un instrument",
+      "description": "Transformez un dossier de notes enregistrées en modèle .cynam et lisez son rapport.",
+      "section": "Premiers pas",
+      "parent": "overview",
+      "order": 3,
+      "sourceRevision": "2",
+      "previous": "build",
+      "next": "play",
+      "locale": "fr",
+      "html": "<h2 id=\"notes\">Préparer les notes<a class=\"heading-anchor\" href=\"#/fr/create/notes\" aria-label=\"Lien vers Préparer les notes\">#</a></h2><p>Placez dans un dossier les fichiers WAV d’un seul instrument et d’un seul mode de jeu, une note par fichier. Nommez chaque fichier d’après sa note et la force du jeu, par exemple <code>Clarinet_A#3_v2.wav</code> ou <code>piano-60-ff.wav</code>. Quelques notes par octave et deux ou trois vélocités suffisent pour commencer.</p>\n<p>Si les noms disent autre chose, ajoutez au dossier un tableau nommé <code>notes.csv</code>. Les notes sont des noms anglais ou des numéros MIDI, où C4 vaut 60. Les vélocités vont de 0 à 1.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>csv</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-csv\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">file,note,velocity</span><span class=\"code-line\" id=\"L2\" data-line=\"2\">first take.wav,C4,0.5</span><span class=\"code-line\" id=\"L3\" data-line=\"3\">second take.wav,64.2,0.9</span></code></pre></div><p>L’outil écoute chaque hauteur. Il déplace l’octave des noms quand tout le dossier est décalé, prend une note un peu fausse à la hauteur entendue et écarte un fichier dont le son ne correspond pas au nom. Le rapport cite chacune de ces décisions.</p>\n<h2 id=\"train\">Entraîner<a class=\"heading-anchor\" href=\"#/fr/create/train\" aria-label=\"Lien vers Entraîner\">#</a></h2><p>L’entraînement s’exécute sur le processeur et requiert NumPy et PyTorch dans <a href=\"#/fr/build/windows\">l’environnement du projet</a>. L’exemple utilise des enregistrements CC0 dans le dossier <code>notes/clarinet</code> à la racine du projet. Indiquez le dossier et la licence de vos propres enregistrements.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\">.\\.venv\\Scripts\\python.exe python/cynam train &quot;notes/clarinet&quot; build/clarinet.cynam --name &quot;Clarinette&quot; --licence CC0-1.0 --wav build/listen</span></code></pre></div><p>La commande écrit trois fichiers côte à côte. <code>clarinet.cynam</code> est l’instrument, <code>clarinet.report.md</code> son rapport et <code>clarinet.report.json</code> les mêmes valeurs pour un autre programme. Avec <code>--wav</code>, un dossier reçoit chaque enregistrement suivi de la même note jouée par le modèle.</p>\n<table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Usage</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>--licence</code></td>\n<td>Obligatoire. La licence des sons, conservée dans le modèle.</td>\n</tr>\n<tr>\n<td><code>--name</code>, <code>--origin</code></td>\n<td>Le nom de l’instrument et la source de ses sons.</td>\n</tr>\n<tr>\n<td><code>--kind held</code> ou <code>dying</code></td>\n<td>Indique si une note dure tant que sa touche est baissée. Sans cette option, l’outil décide.</td>\n</tr>\n<tr>\n<td><code>--seed</code></td>\n<td>Choisit la graine aléatoire. Pour reproduire un fichier, conservez les mêmes notes, réglages, nombre de threads, machine et versions des logiciels.</td>\n</tr>\n<tr>\n<td><code>--hidden</code>, <code>--steps</code>, <code>--refine</code></td>\n<td>La largeur des couches et la durée des deux phases d’entraînement.</td>\n</tr>\n</tbody></table>\n<h2 id=\"report\">Lire le rapport<a class=\"heading-anchor\" href=\"#/fr/create/report\" aria-label=\"Lien vers Lire le rapport\">#</a></h2><p>Environ une hauteur sur six est gardée à part. Le réseau n’apprend jamais ces notes de contrôle. Le rapport les compare aux notes apprises et à l’enregistrement appris le plus proche, amené à la même hauteur comme le ferait un échantillonneur simple.</p>\n<table>\n<thead>\n<tr>\n<th>Verdict</th>\n<th>Sens</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ok</code></td>\n<td>Les notes de contrôle sont jouées à peu près aussi bien que les notes apprises le permettent.</td>\n</tr>\n<tr>\n<td><code>examples only</code></td>\n<td>Le réseau a appris ses exemples par cœur. Essayez une autre graine, plus de notes ou un réseau plus petit.</td>\n</tr>\n<tr>\n<td><code>poor</code></td>\n<td>Même les notes apprises sont loin des enregistrements. Ce son ne convient peut-être pas à la méthode.</td>\n</tr>\n<tr>\n<td><code>unknown</code></td>\n<td>Trop peu de hauteurs pour en garder à part.</td>\n</tr>\n</tbody></table>\n<p>Les distances sont en dB par tiers d’octave. Elles mesurent une ressemblance et ne remplacent pas l’écoute. Écoutez les fichiers écrits par <code>--wav</code> avant de garder un modèle.</p>\n<h2 id=\"render\">Essayer une note ou d’autres enregistrements<a class=\"heading-anchor\" href=\"#/fr/create/render\" aria-label=\"Lien vers Essayer une note ou d’autres enregistrements\">#</a></h2><div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\">.\\.venv\\Scripts\\python.exe python/cynam render build/clarinet.cynam build/note.wav --note D4 --velocity 0.7 --held 2</span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\">.\\.venv\\Scripts\\python.exe python/cynam evaluate build/clarinet.cynam &quot;notes/clarinet&quot; --report build/again.md</span></code></pre></div><p><code>render</code> joue une note avec le lecteur Python de référence et relève la touche après <code>--held</code> secondes. <code>evaluate</code> mesure un modèle face à un dossier d’enregistrements. Les deux fonctionnent sans PyTorch. Ensuite, <a href=\"#/fr/play\">jouez le modèle en C++</a>.</p>\n",
+      "text": "Préparer les notes # Placez dans un dossier les fichiers WAV d’un seul instrument et d’un seul mode de jeu, une note par fichier. Nommez chaque fichier d’après sa note et la force du jeu, par exemple Clarinet_A#3_v2.wav ou piano-60-ff.wav . Quelques notes par octave et deux ou trois vélocités suffisent pour commencer. Si les noms disent autre chose, ajoutez au dossier un tableau nommé notes.csv . Les notes sont des noms anglais ou des numéros MIDI, où C4 vaut 60. Les vélocités vont de 0 à 1. csv Copier file,note,velocity first take.wav,C4,0.5 second take.wav,64.2,0.9 L’outil écoute chaque hauteur. Il déplace l’octave des noms quand tout le dossier est décalé, prend une note un peu fausse à la hauteur entendue et écarte un fichier dont le son ne correspond pas au nom. Le rapport cite chacune de ces décisions. Entraîner # L’entraînement s’exécute sur le processeur et requiert NumPy et PyTorch dans l’environnement du projet . L’exemple utilise des enregistrements CC0 dans le dossier notes/clarinet à la racine du projet. Indiquez le dossier et la licence de vos propres enregistrements. powershell Copier .\\.venv\\Scripts\\python.exe python/cynam train \"notes/clarinet\" build/clarinet.cynam --name \"Clarinette\" --licence CC0-1.0 --wav build/listen La commande écrit trois fichiers côte à côte. clarinet.cynam est l’instrument, clarinet.report.md son rapport et clarinet.report.json les mêmes valeurs pour un autre programme. Avec --wav , un dossier reçoit chaque enregistrement suivi de la même note jouée par le modèle. Option Usage --licence Obligatoire. La licence des sons, conservée dans le modèle. --name , --origin Le nom de l’instrument et la source de ses sons. --kind held ou dying Indique si une note dure tant que sa touche est baissée. Sans cette option, l’outil décide. --seed Choisit la graine aléatoire. Pour reproduire un fichier, conservez les mêmes notes, réglages, nombre de threads, machine et versions des logiciels. --hidden , --steps , --refine La largeur des couches et la durée des deux phases d’entraînement. Lire le rapport # Environ une hauteur sur six est gardée à part. Le réseau n’apprend jamais ces notes de contrôle. Le rapport les compare aux notes apprises et à l’enregistrement appris le plus proche, amené à la même hauteur comme le ferait un échantillonneur simple. Verdict Sens ok Les notes de contrôle sont jouées à peu près aussi bien que les notes apprises le permettent. examples only Le réseau a appris ses exemples par cœur. Essayez une autre graine, plus de notes ou un réseau plus petit. poor Même les notes apprises sont loin des enregistrements. Ce son ne convient peut-être pas à la méthode. unknown Trop peu de hauteurs pour en garder à part. Les distances sont en dB par tiers d’octave. Elles mesurent une ressemblance et ne remplacent pas l’écoute. Écoutez les fichiers écrits par --wav avant de garder un modèle. Essayer une note ou d’autres enregistrements # powershell Copier .\\.venv\\Scripts\\python.exe python/cynam render build/clarinet.cynam build/note.wav --note D4 --velocity 0.7 --held 2 .\\.venv\\Scripts\\python.exe python/cynam evaluate build/clarinet.cynam \"notes/clarinet\" --report build/again.md render joue une note avec le lecteur Python de référence et relève la touche après --held secondes. evaluate mesure un modèle face à un dossier d’enregistrements. Les deux fonctionnent sans PyTorch. Ensuite, jouez le modèle en C++ . file,note,velocity first take.wav,C4,0.5 second take.wav,64.2,0.9 .\\.venv\\Scripts\\python.exe python/cynam train \"notes/clarinet\" build/clarinet.cynam --name \"Clarinette\" --licence CC0-1.0 --wav build/listen .\\.venv\\Scripts\\python.exe python/cynam render build/clarinet.cynam build/note.wav --note D4 --velocity 0.7 --held 2 .\\.venv\\Scripts\\python.exe python/cynam evaluate build/clarinet.cynam \"notes/clarinet\" --report build/again.md",
+      "headings": [
+        {
+          "id": "notes",
+          "text": "Préparer les notes",
+          "level": 2
+        },
+        {
+          "id": "train",
+          "text": "Entraîner",
+          "level": 2
+        },
+        {
+          "id": "report",
+          "text": "Lire le rapport",
+          "level": 2
+        },
+        {
+          "id": "render",
+          "text": "Essayer une note ou d’autres enregistrements",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "code-2-L1",
+        "code-3-L1",
+        "code-3-L2"
+      ],
+      "searchSections": [
+        {
+          "anchor": "notes",
+          "start": 21,
+          "end": 819
+        },
+        {
+          "anchor": "train",
+          "start": 832,
+          "end": 2045
+        },
+        {
+          "anchor": "report",
+          "start": 2064,
+          "end": 2877
+        },
+        {
+          "anchor": "render",
+          "start": 2925,
+          "end": 3403
+        }
+      ],
+      "languages": [
+        "csv",
+        "powershell"
+      ],
+      "code": "file,note,velocity\nfirst take.wav,C4,0.5\nsecond take.wav,64.2,0.9\n.\\.venv\\Scripts\\python.exe python/cynam train \"notes/clarinet\" build/clarinet.cynam --name \"Clarinette\" --licence CC0-1.0 --wav build/listen\n.\\.venv\\Scripts\\python.exe python/cynam render build/clarinet.cynam build/note.wav --note D4 --velocity 0.7 --held 2\n.\\.venv\\Scripts\\python.exe python/cynam evaluate build/clarinet.cynam \"notes/clarinet\" --report build/again.md",
+      "assets": [],
+      "links": [
+        "#/fr/build/windows",
+        "#/fr/play"
+      ],
+      "kind": "guide",
+      "revision": "ad465bc6aa55"
     },
     {
       "id": "errors",
       "title": "Diagnostiquer un échec",
       "description": "Identifiez l’étape en cause et gardez le dernier réseau valide disponible.",
       "section": "Référence",
-      "order": 5,
-      "sourceRevision": "1",
+      "order": 7,
+      "sourceRevision": "2",
       "previous": "run",
       "next": "trial",
       "locale": "fr",
-      "html": "<h2 id=\"load\">Le chargement échoue<a class=\"heading-anchor\" href=\"#/fr/errors/load\" aria-label=\"Lien vers Le chargement échoue\">#</a></h2><p><code>cynam::loadNetwork</code> renvoie un <code>cynam::Status</code>. La fonction remplace le pointeur de sortie uniquement en cas de succès. Le réseau précédent reste disponible si elle refuse le fichier.</p>\n<table>\n<thead>\n<tr>\n<th>Statut</th>\n<th>Points à vérifier</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ok</code></td>\n<td>Le tampon est valide et les dimensions correspondent. Préparez le calcul.</td>\n</tr>\n<tr>\n<td><code>unsupported_format</code></td>\n<td>Vérifiez la signature CYDN et la version 1. Une sauvegarde d’entraînement emploie un autre format.</td>\n</tr>\n<tr>\n<td><code>invalid_argument</code></td>\n<td>Vérifiez la taille, la somme de contrôle et les données des couches. Réexportez les poids d’origine et lisez tout le fichier en mode binaire.</td>\n</tr>\n<tr>\n<td><code>channel_mismatch</code></td>\n<td>Comparez les dimensions attendues à celles de la première et de la dernière couche. L’exemple utilise <code>{2, 1}</code>.</td>\n</tr>\n</tbody></table>\n<p>Un fichier très court peut empêcher l’identification du format. Vérifiez d’abord sa taille. CyDSP 0.7.0 accepte au plus 256 couches, 4 096 valeurs par couche et 67 108 864 paramètres.</p>\n<h2 id=\"values\">Les valeurs diffèrent<a class=\"heading-anchor\" href=\"#/fr/errors/values\" aria-label=\"Lien vers Les valeurs diffèrent\">#</a></h2><p>Vérifiez <a href=\"#/fr/export/layers\">l’orientation des matrices</a> en Python et <a href=\"#/fr/run/blocks\">l’ordre des canaux</a> en C++. Comparez une trame avant de comparer un bloc entier. Si <code>prepare</code> renvoie <code>unsupported_backend</code> après une sélection manuelle, omettez le deuxième argument pour rétablir la sélection automatique.</p>\n<h2 id=\"numpy\">CTest ne trouve qu’un test<a class=\"heading-anchor\" href=\"#/fr/errors/numpy\" aria-label=\"Lien vers CTest ne trouve qu’un test\">#</a></h2><p>La référence native est toujours disponible quand les tests sont activés. Vérifiez que <code>.\\.venv\\Scripts\\python.exe -c &quot;import numpy&quot;</code> réussit. Reconfigurez avec <code>cmake --preset windows-x64 -DCYNAM_PYTHON=&quot;$PWD/.venv/Scripts/python.exe&quot;</code>, puis recompilez et relancez CTest. Avec NumPy, CTest affiche trois tests.</p>\n",
-      "text": "Le chargement échoue # cynam::loadNetwork renvoie un cynam::Status . La fonction remplace le pointeur de sortie uniquement en cas de succès. Le réseau précédent reste disponible si elle refuse le fichier. Statut Points à vérifier ok Le tampon est valide et les dimensions correspondent. Préparez le calcul. unsupported_format Vérifiez la signature CYDN et la version 1. Une sauvegarde d’entraînement emploie un autre format. invalid_argument Vérifiez la taille, la somme de contrôle et les données des couches. Réexportez les poids d’origine et lisez tout le fichier en mode binaire. channel_mismatch Comparez les dimensions attendues à celles de la première et de la dernière couche. L’exemple utilise {2, 1} . Un fichier très court peut empêcher l’identification du format. Vérifiez d’abord sa taille. CyDSP 0.7.0 accepte au plus 256 couches, 4 096 valeurs par couche et 67 108 864 paramètres. Les valeurs diffèrent # Vérifiez l’orientation des matrices en Python et l’ordre des canaux en C++. Comparez une trame avant de comparer un bloc entier. Si prepare renvoie unsupported_backend après une sélection manuelle, omettez le deuxième argument pour rétablir la sélection automatique. CTest ne trouve qu’un test # La référence native est toujours disponible quand les tests sont activés. Vérifiez que .\\.venv\\Scripts\\python.exe -c \"import numpy\" réussit. Reconfigurez avec cmake --preset windows-x64 -DCYNAM_PYTHON=\"$PWD/.venv/Scripts/python.exe\" , puis recompilez et relancez CTest. Avec NumPy, CTest affiche trois tests.",
+      "html": "<h2 id=\"load\">Le chargement échoue<a class=\"heading-anchor\" href=\"#/fr/errors/load\" aria-label=\"Lien vers Le chargement échoue\">#</a></h2><p><code>cynam::Model::load</code> et <code>cynam::loadNetwork</code> renvoient un <code>cynam::Status</code>. Elles remplacent le pointeur de sortie uniquement en cas de succès. Le modèle ou le réseau précédent reste disponible si elles refusent le fichier.</p>\n<table>\n<thead>\n<tr>\n<th>Statut</th>\n<th>Points à vérifier</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>ok</code></td>\n<td>Le tampon est valide. Donnez le modèle à un instrument ou préparez le calcul du réseau.</td>\n</tr>\n<tr>\n<td><code>unsupported_format</code></td>\n<td>Vérifiez la signature, <code>CYNM</code> pour un modèle et <code>CYDN</code> pour un réseau, et la version 1. Une sauvegarde d’entraînement et un fichier <code>.nam</code> emploient d’autres formats.</td>\n</tr>\n<tr>\n<td><code>invalid_argument</code></td>\n<td>Le fichier est tronqué, abîmé ou faux. Vérifiez sa taille et lisez-le en entier, en mode binaire. Copiez-le ou écrivez-le de nouveau depuis sa source.</td>\n</tr>\n<tr>\n<td><code>channel_mismatch</code></td>\n<td>Pour un modèle, son réseau n’a pas les entrées et les sorties que le fichier décrit. Pour un réseau, comparez les dimensions attendues à celles de la première et de la dernière couche. Le mélangeur utilise <code>{2, 1}</code>.</td>\n</tr>\n</tbody></table>\n<p>Un fichier très court peut empêcher l’identification du format. Vérifiez d’abord sa taille. CyDSP 0.7.0 accepte au plus 256 couches, 4 096 valeurs par couche et 67 108 864 paramètres.</p>\n<h2 id=\"model\">Le modèle joue mal<a class=\"heading-anchor\" href=\"#/fr/errors/model\" aria-label=\"Lien vers Le modèle joue mal\">#</a></h2><p>Ouvrez d’abord son <a href=\"#/fr/create/report\">rapport</a>. Un verdict <code>examples only</code> ou <code>poor</code> vient de l’entraînement et non du lecteur. Les remarques citent les enregistrements écartés ou pris à une autre hauteur. Si le rapport est bon et que votre application sonne autrement, jouez la même note avec <code>python/cynam render</code> et comparez.</p>\n<p>Si <code>process</code> renvoie <code>invalid_argument</code>, un événement a une trame hors du bloc, arrive dans le désordre ou porte une note ou une vélocité hors limites. Le bloc de sortie est laissé tel quel, à vous de l’effacer, et aucune note ne change.</p>\n<h2 id=\"values\">Les valeurs diffèrent<a class=\"heading-anchor\" href=\"#/fr/errors/values\" aria-label=\"Lien vers Les valeurs diffèrent\">#</a></h2><p>Vérifiez <a href=\"#/fr/export/layers\">l’orientation des matrices</a> en Python et <a href=\"#/fr/run/blocks\">l’ordre des canaux</a> en C++. Comparez une trame avant de comparer un bloc entier. Si <code>prepare</code> renvoie <code>unsupported_backend</code> après une sélection manuelle, omettez le deuxième argument pour rétablir la sélection automatique.</p>\n<h2 id=\"numpy\">CTest ne trouve que deux tests<a class=\"heading-anchor\" href=\"#/fr/errors/numpy\" aria-label=\"Lien vers CTest ne trouve que deux tests\">#</a></h2><p>Les deux références natives sont toujours disponibles quand les tests sont activés. Vérifiez que <code>.\\.venv\\Scripts\\python.exe -c &quot;import numpy&quot;</code> réussit. Reconfigurez avec <code>cmake --preset windows-x64 -DCYNAM_PYTHON=&quot;$PWD/.venv/Scripts/python.exe&quot;</code>, puis recompilez et relancez CTest. Avec NumPy, CTest affiche sept tests. Avec PyTorch en plus, il en affiche onze et dure environ une minute.</p>\n",
+      "text": "Le chargement échoue # cynam::Model::load et cynam::loadNetwork renvoient un cynam::Status . Elles remplacent le pointeur de sortie uniquement en cas de succès. Le modèle ou le réseau précédent reste disponible si elles refusent le fichier. Statut Points à vérifier ok Le tampon est valide. Donnez le modèle à un instrument ou préparez le calcul du réseau. unsupported_format Vérifiez la signature, CYNM pour un modèle et CYDN pour un réseau, et la version 1. Une sauvegarde d’entraînement et un fichier .nam emploient d’autres formats. invalid_argument Le fichier est tronqué, abîmé ou faux. Vérifiez sa taille et lisez-le en entier, en mode binaire. Copiez-le ou écrivez-le de nouveau depuis sa source. channel_mismatch Pour un modèle, son réseau n’a pas les entrées et les sorties que le fichier décrit. Pour un réseau, comparez les dimensions attendues à celles de la première et de la dernière couche. Le mélangeur utilise {2, 1} . Un fichier très court peut empêcher l’identification du format. Vérifiez d’abord sa taille. CyDSP 0.7.0 accepte au plus 256 couches, 4 096 valeurs par couche et 67 108 864 paramètres. Le modèle joue mal # Ouvrez d’abord son rapport . Un verdict examples only ou poor vient de l’entraînement et non du lecteur. Les remarques citent les enregistrements écartés ou pris à une autre hauteur. Si le rapport est bon et que votre application sonne autrement, jouez la même note avec python/cynam render et comparez. Si process renvoie invalid_argument , un événement a une trame hors du bloc, arrive dans le désordre ou porte une note ou une vélocité hors limites. Le bloc de sortie est laissé tel quel, à vous de l’effacer, et aucune note ne change. Les valeurs diffèrent # Vérifiez l’orientation des matrices en Python et l’ordre des canaux en C++. Comparez une trame avant de comparer un bloc entier. Si prepare renvoie unsupported_backend après une sélection manuelle, omettez le deuxième argument pour rétablir la sélection automatique. CTest ne trouve que deux tests # Les deux références natives sont toujours disponibles quand les tests sont activés. Vérifiez que .\\.venv\\Scripts\\python.exe -c \"import numpy\" réussit. Reconfigurez avec cmake --preset windows-x64 -DCYNAM_PYTHON=\"$PWD/.venv/Scripts/python.exe\" , puis recompilez et relancez CTest. Avec NumPy, CTest affiche sept tests. Avec PyTorch en plus, il en affiche onze et dure environ une minute.",
       "headings": [
         {
           "id": "load",
           "text": "Le chargement échoue",
+          "level": 2
+        },
+        {
+          "id": "model",
+          "text": "Le modèle joue mal",
           "level": 2
         },
         {
@@ -457,7 +748,7 @@
         },
         {
           "id": "numpy",
-          "text": "CTest ne trouve qu’un test",
+          "text": "CTest ne trouve que deux tests",
           "level": 2
         }
       ],
@@ -466,28 +757,34 @@
         {
           "anchor": "load",
           "start": 23,
-          "end": 895
+          "end": 1120
+        },
+        {
+          "anchor": "model",
+          "start": 1142,
+          "end": 1680
         },
         {
           "anchor": "values",
-          "start": 920,
-          "end": 1186
+          "start": 1705,
+          "end": 1971
         },
         {
           "anchor": "numpy",
-          "start": 1216,
-          "end": 1524
+          "start": 2005,
+          "end": 2391
         }
       ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [
+        "#/fr/create/report",
         "#/fr/export/layers",
         "#/fr/run/blocks"
       ],
       "kind": "guide",
-      "revision": "3fe2910e1919"
+      "revision": "d3dee575bbc8"
     },
     {
       "id": "export",
@@ -495,9 +792,9 @@
       "description": "Choisissez les dimensions, vérifiez les valeurs de référence et créez un fichier CYDN.",
       "section": "Premiers pas",
       "parent": "overview",
-      "order": 3,
-      "sourceRevision": "1",
-      "previous": "build",
+      "order": 5,
+      "sourceRevision": "2",
+      "previous": "play",
       "next": "run",
       "locale": "fr",
       "html": "<h2 id=\"write\">Enregistrer le mélangeur<a class=\"heading-anchor\" href=\"#/fr/export/write\" aria-label=\"Lien vers Enregistrer le mélangeur\">#</a></h2><p>À la racine de CyNAM, saisissez <code>$env:PYTHONPATH = (Resolve-Path .\\python).Path</code> dans PowerShell. Lancez <code>.\\.venv\\Scripts\\python.exe</code> et exécutez le code suivant.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>python</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-python\"><span class=\"code-line\" id=\"L1\" data-line=\"1\"><span class=\"token keyword\">from</span> pathlib <span class=\"token keyword\">import</span> Path</span><span class=\"code-line\" id=\"L2\" data-line=\"2\"><span class=\"token keyword\">import</span> numpy <span class=\"token keyword\">as</span> np</span><span class=\"code-line\" id=\"L3\" data-line=\"3\"><span class=\"token keyword\">from</span> cynam<span class=\"token punctuation\">.</span>dense <span class=\"token keyword\">import</span> evaluate<span class=\"token punctuation\">,</span> multiplications<span class=\"token punctuation\">,</span> pack</span><span class=\"code-line\" id=\"L4\" data-line=\"4\"> </span><span class=\"code-line\" id=\"L5\" data-line=\"5\">weights <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token punctuation\">[</span><span class=\"token number\">0.5</span><span class=\"token punctuation\">,</span> <span class=\"token operator\">-</span><span class=\"token number\">0.25</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L6\" data-line=\"6\">bias <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token number\">0.125</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L7\" data-line=\"7\">layers <span class=\"token operator\">=</span> <span class=\"token punctuation\">[</span><span class=\"token punctuation\">(</span>weights<span class=\"token punctuation\">,</span> bias<span class=\"token punctuation\">,</span> <span class=\"token string\">\"linear\"</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">]</span></span><span class=\"code-line\" id=\"L8\" data-line=\"8\">frames <span class=\"token operator\">=</span> np<span class=\"token punctuation\">.</span>array<span class=\"token punctuation\">(</span><span class=\"token punctuation\">[</span><span class=\"token punctuation\">[</span><span class=\"token number\">1.0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">0.5</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> <span class=\"token punctuation\">[</span><span class=\"token number\">0.0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">1.0</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">]</span><span class=\"token punctuation\">,</span> dtype<span class=\"token operator\">=</span>np<span class=\"token punctuation\">.</span>float32<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L9\" data-line=\"9\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span>evaluate<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">,</span> frames<span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>ravel<span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>tolist<span class=\"token punctuation\">(</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L10\" data-line=\"10\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span>multiplications<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L11\" data-line=\"11\">payload <span class=\"token operator\">=</span> pack<span class=\"token punctuation\">(</span>layers<span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L12\" data-line=\"12\"><span class=\"token keyword\">print</span><span class=\"token punctuation\">(</span><span class=\"token builtin\">len</span><span class=\"token punctuation\">(</span>payload<span class=\"token punctuation\">)</span><span class=\"token punctuation\">)</span></span><span class=\"code-line\" id=\"L13\" data-line=\"13\">Path<span class=\"token punctuation\">(</span><span class=\"token string\">\"build/mixer.cydn\"</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">.</span>write_bytes<span class=\"token punctuation\">(</span>payload<span class=\"token punctuation\">)</span></span></code></pre></div><p>Après la <a href=\"#/fr/build/windows\">compilation</a>, le dossier <code>build</code> existe déjà. Les trois appels à <code>print</code> affichent <code>[0.5, -0.125]</code>, <code>2</code> et <code>44</code>. Utilisez le fichier obtenu dans <a href=\"#/fr/run/example\">l’exemple C++</a>.</p>\n<h2 id=\"layers\">Définir vos propres couches<a class=\"heading-anchor\" href=\"#/fr/export/layers\" aria-label=\"Lien vers Définir vos propres couches\">#</a></h2><p>Chaque triplet contient une matrice de poids de forme <code>[sorties, entrées]</code>, un vecteur de biais de forme <code>[sorties]</code> et le nom de la fonction d’activation. Prévoyez une ligne par sortie. La matrice suivante doit avoir une colonne par sortie de la couche précédente.</p>\n<ul>\n<li><code>pack(layers)</code> renvoie les octets du réseau. Fournissez au moins une couche et des valeurs finies représentables en float32. Les noms admis sont <code>linear</code>, <code>relu</code>, <code>leakyRelu</code>, <code>tanh</code>, <code>sigmoid</code>, <code>softsign</code> et <code>silu</code>.</li>\n<li><code>evaluate(layers, frames)</code> prend une ligne par trame et renvoie une colonne par sortie. Le calcul se fait en float64 par défaut. De petits écarts d’arrondi avec le calcul en float32 sont possibles.</li>\n<li><code>multiplications(layers)</code> compte les poids multipliés par trame. Le coût des activations s’y ajoute.</li>\n</ul>\n<p>Si vous transposez la matrice du mélangeur, sa forme devient <code>(2, 1)</code> et elle décrit deux sorties. L’exporteur la refuse si le vecteur de biais ne contient qu’une valeur.</p>\n",
@@ -555,16 +852,21 @@
     },
     {
       "id": "overview",
-      "title": "Votre premier réseau",
-      "description": "Suivez deux valeurs depuis une couche NumPy jusqu’au traitement audio en C++.",
+      "title": "Vue d’ensemble",
+      "description": "Des notes enregistrées à un instrument, ou d’une couche NumPy au traitement audio en C++.",
       "section": "Premiers pas",
       "order": 1,
-      "sourceRevision": "1",
+      "sourceRevision": "2",
       "next": "build",
       "locale": "fr",
-      "html": "<p>Avec CyNAM, une application audio peut exécuter un petit réseau dense écrit en Python. L’application lit les données une fois. Les voix partagent ensuite les poids du réseau et disposent chacune de leur propre mémoire de travail.</p>\n<h2 id=\"mixer\">Un mélangeur à deux entrées<a class=\"heading-anchor\" href=\"#/fr/overview/mixer\" aria-label=\"Lien vers Un mélangeur à deux entrées\">#</a></h2><p>Prenez la moitié de la première valeur, retranchez le quart de la seconde et ajoutez un biais de 0,125. Une seule couche linéaire suffit pour effectuer ce calcul. Ces deux trames permettent de vérifier l’ordre des entrées.</p>\n<table>\n<thead>\n<tr>\n<th>Trame</th>\n<th align=\"right\">Entrée 0</th>\n<th align=\"right\">Entrée 1</th>\n<th align=\"right\">Sortie</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">0,5</td>\n<td align=\"right\">0,5</td>\n</tr>\n<tr>\n<td>1</td>\n<td align=\"right\">0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">−0,125</td>\n</tr>\n</tbody></table>\n<ol>\n<li><a href=\"#/fr/build/windows\">Compilez la bibliothèque</a> et liez-la à votre application.</li>\n<li><a href=\"#/fr/export/write\">Enregistrez la couche</a> dans un fichier <code>.cydn</code> de 44 octets.</li>\n<li><a href=\"#/fr/run/example\">Calculez les deux trames en C++</a> et comparez les résultats avec le tableau.</li>\n</ol>\n<h2 id=\"scope\">Contenu du fichier<a class=\"heading-anchor\" href=\"#/fr/overview/scope\" aria-label=\"Lien vers Contenu du fichier\">#</a></h2><p>Un fichier CYDN v1 contient la structure du réseau, ses fonctions d’activation, ses poids et ses biais. L’application détermine le rôle des entrées et des sorties. Par exemple, 120 valeurs de sortie peuvent décrire les niveaux de 96 partiels et de 24 bandes de bruit. Un synthétiseur doit ensuite convertir ces niveaux en son.</p>\n<p>CyNAM 0.1.0 permet d’exporter et d’exécuter des réseaux. Les deux <a href=\"#/fr/trial/methods\">essais de modélisation sonore</a> sont indépendants de cette bibliothèque. Le format d’instrument <code>.cynam</code>, l’outil général d’entraînement et l’instrument polyphonique restent à développer.</p>\n",
-      "text": "Avec CyNAM, une application audio peut exécuter un petit réseau dense écrit en Python. L’application lit les données une fois. Les voix partagent ensuite les poids du réseau et disposent chacune de leur propre mémoire de travail. Un mélangeur à deux entrées # Prenez la moitié de la première valeur, retranchez le quart de la seconde et ajoutez un biais de 0,125. Une seule couche linéaire suffit pour effectuer ce calcul. Ces deux trames permettent de vérifier l’ordre des entrées. Trame Entrée 0 Entrée 1 Sortie 0 1 0,5 0,5 1 0 1 −0,125 Compilez la bibliothèque et liez-la à votre application. Enregistrez la couche dans un fichier .cydn de 44 octets. Calculez les deux trames en C++ et comparez les résultats avec le tableau. Contenu du fichier # Un fichier CYDN v1 contient la structure du réseau, ses fonctions d’activation, ses poids et ses biais. L’application détermine le rôle des entrées et des sorties. Par exemple, 120 valeurs de sortie peuvent décrire les niveaux de 96 partiels et de 24 bandes de bruit. Un synthétiseur doit ensuite convertir ces niveaux en son. CyNAM 0.1.0 permet d’exporter et d’exécuter des réseaux. Les deux essais de modélisation sonore sont indépendants de cette bibliothèque. Le format d’instrument .cynam , l’outil général d’entraînement et l’instrument polyphonique restent à développer.",
+      "html": "<p>CyNAM fait apprendre le son d’un instrument à un petit réseau de neurones, puis le joue en direct sur plusieurs notes en C++. Il exécute aussi tout petit réseau dense écrit en Python.</p>\n<h2 id=\"instrument\">Des enregistrements à l’instrument<a class=\"heading-anchor\" href=\"#/fr/overview/instrument\" aria-label=\"Lien vers Des enregistrements à l’instrument\">#</a></h2><ol>\n<li><a href=\"#/fr/build/windows\">Compilez la bibliothèque</a> et préparez l’environnement Python.</li>\n<li><a href=\"#/fr/create/train\">Entraînez un réseau sur un dossier de notes</a>. Une commande écrit un modèle <code>.cynam</code> et un rapport qui dit comment il joue des notes jamais entendues.</li>\n<li><a href=\"#/fr/play/prepare\">Jouez le modèle en C++</a> avec polyphonie, pédale de maintien et hauteur continue pour chaque note.</li>\n</ol>\n<p>À chaque instant d’une note, le réseau donne les niveaux de 96 partiels et de 24 bandes de bruit. L’instrument les transforme en son. Cela convient aux instruments qui ont une hauteur. Les percussions et les effets comme les amplis sont hors de son champ.</p>\n<h2 id=\"mixer\">Un mélangeur à deux entrées<a class=\"heading-anchor\" href=\"#/fr/overview/mixer\" aria-label=\"Lien vers Un mélangeur à deux entrées\">#</a></h2><p>Pour exécuter plutôt votre propre réseau, commencez par celui-ci. Prenez la moitié de la première valeur, retranchez le quart de la seconde et ajoutez un biais de 0,125. Une seule couche linéaire suffit pour effectuer ce calcul. Ces deux trames permettent de vérifier l’ordre des entrées.</p>\n<table>\n<thead>\n<tr>\n<th>Trame</th>\n<th align=\"right\">Entrée 0</th>\n<th align=\"right\">Entrée 1</th>\n<th align=\"right\">Sortie</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">0,5</td>\n<td align=\"right\">0,5</td>\n</tr>\n<tr>\n<td>1</td>\n<td align=\"right\">0</td>\n<td align=\"right\">1</td>\n<td align=\"right\">−0,125</td>\n</tr>\n</tbody></table>\n<ol>\n<li><a href=\"#/fr/build/host\">Liez la bibliothèque</a> à votre application.</li>\n<li><a href=\"#/fr/export/write\">Enregistrez la couche</a> dans un fichier <code>.cydn</code> de 44 octets.</li>\n<li><a href=\"#/fr/run/example\">Calculez les deux trames en C++</a> et comparez les résultats avec le tableau.</li>\n</ol>\n<h2 id=\"scope\">Contenu des fichiers<a class=\"heading-anchor\" href=\"#/fr/overview/scope\" aria-label=\"Lien vers Contenu des fichiers\">#</a></h2><p>Un fichier CYDN v1 contient la structure du réseau, ses fonctions d’activation, ses poids et ses biais. L’application détermine le rôle des entrées et des sorties.</p>\n<p>Un fichier <code>.cynam</code> v1 contient un tel réseau avec ce rôle, l’étendue des notes apprises, ainsi que le nom, l’origine et la licence des sons. <code>docs/Format.fr.md</code> en décrit chaque octet. Ces fichiers ne sont pas ceux de Neural Amp Modeler, dont l’extension est <code>.nam</code>.</p>\n",
+      "text": "CyNAM fait apprendre le son d’un instrument à un petit réseau de neurones, puis le joue en direct sur plusieurs notes en C++. Il exécute aussi tout petit réseau dense écrit en Python. Des enregistrements à l’instrument # Compilez la bibliothèque et préparez l’environnement Python. Entraînez un réseau sur un dossier de notes . Une commande écrit un modèle .cynam et un rapport qui dit comment il joue des notes jamais entendues. Jouez le modèle en C++ avec polyphonie, pédale de maintien et hauteur continue pour chaque note. À chaque instant d’une note, le réseau donne les niveaux de 96 partiels et de 24 bandes de bruit. L’instrument les transforme en son. Cela convient aux instruments qui ont une hauteur. Les percussions et les effets comme les amplis sont hors de son champ. Un mélangeur à deux entrées # Pour exécuter plutôt votre propre réseau, commencez par celui-ci. Prenez la moitié de la première valeur, retranchez le quart de la seconde et ajoutez un biais de 0,125. Une seule couche linéaire suffit pour effectuer ce calcul. Ces deux trames permettent de vérifier l’ordre des entrées. Trame Entrée 0 Entrée 1 Sortie 0 1 0,5 0,5 1 0 1 −0,125 Liez la bibliothèque à votre application. Enregistrez la couche dans un fichier .cydn de 44 octets. Calculez les deux trames en C++ et comparez les résultats avec le tableau. Contenu des fichiers # Un fichier CYDN v1 contient la structure du réseau, ses fonctions d’activation, ses poids et ses biais. L’application détermine le rôle des entrées et des sorties. Un fichier .cynam v1 contient un tel réseau avec ce rôle, l’étendue des notes apprises, ainsi que le nom, l’origine et la licence des sons. docs/Format.fr.md en décrit chaque octet. Ces fichiers ne sont pas ceux de Neural Amp Modeler, dont l’extension est .nam .",
       "headings": [
+        {
+          "id": "instrument",
+          "text": "Des enregistrements à l’instrument",
+          "level": 2
+        },
         {
           "id": "mixer",
           "text": "Un mélangeur à deux entrées",
@@ -572,21 +874,26 @@
         },
         {
           "id": "scope",
-          "text": "Contenu du fichier",
+          "text": "Contenu des fichiers",
           "level": 2
         }
       ],
       "anchors": [],
       "searchSections": [
         {
+          "anchor": "instrument",
+          "start": 221,
+          "end": 782
+        },
+        {
           "anchor": "mixer",
-          "start": 260,
-          "end": 728
+          "start": 813,
+          "end": 1332
         },
         {
           "anchor": "scope",
-          "start": 750,
-          "end": 1327
+          "start": 1356,
+          "end": 1782
         }
       ],
       "languages": [],
@@ -594,12 +901,115 @@
       "assets": [],
       "links": [
         "#/fr/build/windows",
+        "#/fr/create/train",
+        "#/fr/play/prepare",
+        "#/fr/build/host",
         "#/fr/export/write",
-        "#/fr/run/example",
-        "#/fr/trial/methods"
+        "#/fr/run/example"
       ],
       "kind": "guide",
-      "revision": "818443a33126"
+      "revision": "2103dfa30504"
+    },
+    {
+      "id": "play",
+      "title": "Jouer en C++",
+      "description": "Chargez un modèle .cynam, envoyez des notes à l’instrument et remplacez le modèle pendant qu’il joue.",
+      "section": "Premiers pas",
+      "parent": "overview",
+      "order": 4,
+      "sourceRevision": "2",
+      "previous": "create",
+      "next": "export",
+      "locale": "fr",
+      "html": "<h2 id=\"chord\">Entendre un accord<a class=\"heading-anchor\" href=\"#/fr/play/chord\" aria-label=\"Lien vers Entendre un accord\">#</a></h2><p>La <a href=\"#/fr/build/windows\">compilation</a> comprend un petit programme qui joue trois notes d’un modèle dans un fichier WAV. Le dépôt contient une clarinette, une flûte et un piano à essayer.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">.\\build\\windows-x64\\Release\\play_model.exe examples/clarinet.cynam build/chord.wav</span></code></pre></div><p>Son code, <code>examples/PlayModel.cpp</code>, montre chaque étape à suivre dans une application.</p>\n<h2 id=\"prepare\">Charger et préparer<a class=\"heading-anchor\" href=\"#/fr/play/prepare\" aria-label=\"Lien vers Charger et préparer\">#</a></h2><p>Faites-le sur un thread de contrôle. L’application lit le fichier. <code>Model::load</code> vérifie les octets et laisse son résultat intact quand elle <a href=\"#/fr/errors/load\">les refuse</a>.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"code-2-L1\" data-line=\"1\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;cynam/CyNAM.h></span></span></span><span class=\"code-line\" id=\"code-2-L2\" data-line=\"2\"> </span><span class=\"code-line\" id=\"code-2-L3\" data-line=\"3\"><span class=\"token keyword\">bool</span> <span class=\"token function\">open</span><span class=\"token punctuation\">(</span>std<span class=\"token double-colon punctuation\">::</span>span<span class=\"token operator\">&lt;</span><span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>byte<span class=\"token operator\">></span> bytes<span class=\"token punctuation\">,</span> <span class=\"token keyword\">double</span> sampleRate<span class=\"token punctuation\">,</span> cynam<span class=\"token double-colon punctuation\">::</span>Instrument<span class=\"token operator\">&amp;</span> instrument<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"code-2-L4\" data-line=\"4\">    std<span class=\"token double-colon punctuation\">::</span>shared_ptr<span class=\"token operator\">&lt;</span><span class=\"token keyword\">const</span> cynam<span class=\"token double-colon punctuation\">::</span>Model<span class=\"token operator\">></span> model<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-2-L5\" data-line=\"5\">    <span class=\"token keyword\">return</span> cynam<span class=\"token double-colon punctuation\">::</span><span class=\"token class-name\">Model</span><span class=\"token double-colon punctuation\">::</span><span class=\"token function\">load</span><span class=\"token punctuation\">(</span>bytes<span class=\"token punctuation\">,</span> model<span class=\"token punctuation\">)</span> <span class=\"token operator\">==</span> cynam<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token double-colon punctuation\">::</span>ok <span class=\"token operator\">&amp;&amp;</span></span><span class=\"code-line\" id=\"code-2-L6\" data-line=\"6\">           instrument<span class=\"token punctuation\">.</span><span class=\"token function\">prepare</span><span class=\"token punctuation\">(</span>sampleRate<span class=\"token punctuation\">,</span> <span class=\"token punctuation\">{</span><span class=\"token punctuation\">.</span>polyphony <span class=\"token operator\">=</span> <span class=\"token number\">16</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">)</span> <span class=\"token operator\">==</span> cynam<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token double-colon punctuation\">::</span>ok <span class=\"token operator\">&amp;&amp;</span></span><span class=\"code-line\" id=\"code-2-L7\" data-line=\"7\">           instrument<span class=\"token punctuation\">.</span><span class=\"token function\">setModel</span><span class=\"token punctuation\">(</span>model<span class=\"token punctuation\">)</span> <span class=\"token operator\">==</span> cynam<span class=\"token double-colon punctuation\">::</span>Status<span class=\"token double-colon punctuation\">::</span>ok<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-2-L8\" data-line=\"8\"><span class=\"token punctuation\">}</span></span></code></pre></div><p>Un modèle ne change jamais. Plusieurs instruments peuvent le partager. <code>model-&gt;info()</code> donne son nom, son origine, sa licence et son étendue de notes.</p>\n<h2 id=\"notes\">Envoyer les notes<a class=\"heading-anchor\" href=\"#/fr/play/notes\" aria-label=\"Lien vers Envoyer les notes\">#</a></h2><p>Dans la fonction de traitement audio, passez le bloc de sortie et ce qui s’y produit. Chaque événement porte sa trame dans le bloc, en ordre croissant.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>cpp</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-cpp\"><span class=\"code-line\" id=\"code-3-L1\" data-line=\"1\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;array></span></span></span><span class=\"code-line\" id=\"code-3-L2\" data-line=\"2\"><span class=\"token macro property\"><span class=\"token directive-hash\">#</span><span class=\"token directive keyword\">include</span> <span class=\"token string\">&lt;cynam/CyNAM.h></span></span></span><span class=\"code-line\" id=\"code-3-L3\" data-line=\"3\"> </span><span class=\"code-line\" id=\"code-3-L4\" data-line=\"4\"><span class=\"token keyword\">void</span> <span class=\"token function\">callback</span><span class=\"token punctuation\">(</span>cynam<span class=\"token double-colon punctuation\">::</span>Instrument<span class=\"token operator\">&amp;</span> instrument<span class=\"token punctuation\">,</span> <span class=\"token keyword\">float</span><span class=\"token operator\">*</span> <span class=\"token keyword\">const</span><span class=\"token operator\">*</span> channels<span class=\"token punctuation\">,</span> std<span class=\"token double-colon punctuation\">::</span>size_t frames<span class=\"token punctuation\">)</span> <span class=\"token punctuation\">{</span></span><span class=\"code-line\" id=\"code-3-L5\" data-line=\"5\">    <span class=\"token keyword\">using</span> cynam<span class=\"token double-colon punctuation\">::</span>NoteEvent<span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-3-L6\" data-line=\"6\">    <span class=\"token keyword\">const</span> std<span class=\"token double-colon punctuation\">::</span>array events<span class=\"token punctuation\">{</span><span class=\"token class-name\">NoteEvent</span><span class=\"token double-colon punctuation\">::</span><span class=\"token function\">on</span><span class=\"token punctuation\">(</span><span class=\"token number\">0</span><span class=\"token punctuation\">,</span> <span class=\"token number\">60</span><span class=\"token punctuation\">,</span> <span class=\"token number\">60.0f</span><span class=\"token punctuation\">,</span> <span class=\"token number\">0.8f</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">,</span></span><span class=\"code-line\" id=\"code-3-L7\" data-line=\"7\">                            <span class=\"token class-name\">NoteEvent</span><span class=\"token double-colon punctuation\">::</span><span class=\"token function\">toPitch</span><span class=\"token punctuation\">(</span>frames <span class=\"token operator\">/</span> <span class=\"token number\">2</span><span class=\"token punctuation\">,</span> <span class=\"token number\">60</span><span class=\"token punctuation\">,</span> <span class=\"token number\">60.5f</span><span class=\"token punctuation\">)</span><span class=\"token punctuation\">}</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-3-L8\" data-line=\"8\">    <span class=\"token keyword\">const</span> <span class=\"token keyword\">auto</span> status <span class=\"token operator\">=</span> instrument<span class=\"token punctuation\">.</span><span class=\"token function\">process</span><span class=\"token punctuation\">(</span>cydsp<span class=\"token double-colon punctuation\">::</span><span class=\"token generic-function\"><span class=\"token function\">AudioBlock</span><span class=\"token generic class-name\"><span class=\"token operator\">&lt;</span><span class=\"token keyword\">float</span><span class=\"token operator\">></span></span></span><span class=\"token punctuation\">(</span>channels<span class=\"token punctuation\">,</span> <span class=\"token number\">2</span><span class=\"token punctuation\">,</span> frames<span class=\"token punctuation\">)</span><span class=\"token punctuation\">,</span> events<span class=\"token punctuation\">)</span><span class=\"token punctuation\">;</span></span><span class=\"code-line\" id=\"code-3-L9\" data-line=\"9\">    <span class=\"token comment\">// En cas d’échec, la sortie reste intacte. L’application peut la mettre à zéro ici.</span></span><span class=\"code-line\" id=\"code-3-L10\" data-line=\"10\"><span class=\"token punctuation\">}</span></span></code></pre></div><table>\n<thead>\n<tr>\n<th>Événement</th>\n<th>Effet</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>on(frame, id, note, velocity)</code></td>\n<td>Commence une note. L’identifiant est le numéro de la touche ou tout autre nombre.</td>\n</tr>\n<tr>\n<td><code>off(frame, id)</code></td>\n<td>Relève la touche. La note est relâchée ou attend la pédale.</td>\n</tr>\n<tr>\n<td><code>toPitch(frame, id, note)</code></td>\n<td>Amène une note à une autre hauteur, fractions comprises, sans clic.</td>\n</tr>\n<tr>\n<td><code>toPedal(frame, down)</code></td>\n<td>Enfonce ou relève la pédale de maintien.</td>\n</tr>\n</tbody></table>\n<p><code>allNotesOff</code> relève toutes les touches en tenant compte de la pédale de maintien. <code>allSoundOff</code> éteint le son par un fondu de 5 ms, même si la pédale reste enfoncée.</p>\n<p>À la limite de polyphonie, une nouvelle note remplace en priorité la plus ancienne voix déjà relâchée. Si toutes les voix sont maintenues, la plus ancienne s’éteint. Le son ne dépend pas de la taille des blocs.</p>\n<h2 id=\"quality\">Alléger le calcul<a class=\"heading-anchor\" href=\"#/fr/play/quality\" aria-label=\"Lien vers Alléger le calcul\">#</a></h2><p><code>setSettings</code> peut être appelée sur le thread audio, entre deux blocs.</p>\n<table>\n<thead>\n<tr>\n<th>Réglage</th>\n<th>Effet</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>controlFrames</code></td>\n<td>Nombre de trames entre deux calculs du réseau. Utilisez un multiple de 32 entre 32 et 512. La valeur par défaut est 64. Un intervalle plus long coûte moins et adoucit les attaques rapides.</td>\n</tr>\n<tr>\n<td><code>partials</code></td>\n<td>Le nombre maximal de partiels joués. En jouer moins coûte moins et assombrit les notes graves.</td>\n</tr>\n<tr>\n<td><code>gainDb</code>, <code>velocityDb</code></td>\n<td>Le niveau, et la baisse des notes jouées sous la plus faible vélocité apprise.</td>\n</tr>\n<tr>\n<td><code>releaseSeconds</code></td>\n<td>La durée d’extinction d’une note quand le modèle n’a pas appris son relâchement.</td>\n</tr>\n</tbody></table>\n<h2 id=\"replace\">Remplacer le modèle pendant qu’il joue<a class=\"heading-anchor\" href=\"#/fr/play/replace\" aria-label=\"Lien vers Remplacer le modèle pendant qu’il joue\">#</a></h2><p>Appelez <code>setModel</code> sur le thread de contrôle. Dès que la transition peut commencer, les notes en cours passent au nouveau modèle par un fondu enchaîné de 20 ms. Si une transition est déjà en cours, la demande la plus récente attend. Appelez <code>freeUnused</code> sur le thread de contrôle pour libérer les anciens modèles. L’appel suivant à <code>setModel</code> effectue aussi ce nettoyage.</p>\n",
+      "text": "Entendre un accord # La compilation comprend un petit programme qui joue trois notes d’un modèle dans un fichier WAV. Le dépôt contient une clarinette, une flûte et un piano à essayer. powershell Copier .\\build\\windows-x64\\Release\\play_model.exe examples/clarinet.cynam build/chord.wav Son code, examples/PlayModel.cpp , montre chaque étape à suivre dans une application. Charger et préparer # Faites-le sur un thread de contrôle. L’application lit le fichier. Model::load vérifie les octets et laisse son résultat intact quand elle les refuse . cpp Copier # include <cynam/CyNAM.h> bool open ( std :: span < const std :: byte > bytes , double sampleRate , cynam :: Instrument & instrument ) { std :: shared_ptr < const cynam :: Model > model ; return cynam :: Model :: load ( bytes , model ) == cynam :: Status :: ok && instrument . prepare ( sampleRate , { . polyphony = 16 } ) == cynam :: Status :: ok && instrument . setModel ( model ) == cynam :: Status :: ok ; } Un modèle ne change jamais. Plusieurs instruments peuvent le partager. model->info() donne son nom, son origine, sa licence et son étendue de notes. Envoyer les notes # Dans la fonction de traitement audio, passez le bloc de sortie et ce qui s’y produit. Chaque événement porte sa trame dans le bloc, en ordre croissant. cpp Copier # include <array> # include <cynam/CyNAM.h> void callback ( cynam :: Instrument & instrument , float * const * channels , std :: size_t frames ) { using cynam :: NoteEvent ; const std :: array events { NoteEvent :: on ( 0 , 60 , 60.0f , 0.8f ) , NoteEvent :: toPitch ( frames / 2 , 60 , 60.5f ) } ; const auto status = instrument . process ( cydsp :: AudioBlock < float > ( channels , 2 , frames ) , events ) ; // En cas d’échec, la sortie reste intacte. L’application peut la mettre à zéro ici. } Événement Effet on(frame, id, note, velocity) Commence une note. L’identifiant est le numéro de la touche ou tout autre nombre. off(frame, id) Relève la touche. La note est relâchée ou attend la pédale. toPitch(frame, id, note) Amène une note à une autre hauteur, fractions comprises, sans clic. toPedal(frame, down) Enfonce ou relève la pédale de maintien. allNotesOff relève toutes les touches en tenant compte de la pédale de maintien. allSoundOff éteint le son par un fondu de 5 ms, même si la pédale reste enfoncée. À la limite de polyphonie, une nouvelle note remplace en priorité la plus ancienne voix déjà relâchée. Si toutes les voix sont maintenues, la plus ancienne s’éteint. Le son ne dépend pas de la taille des blocs. Alléger le calcul # setSettings peut être appelée sur le thread audio, entre deux blocs. Réglage Effet controlFrames Nombre de trames entre deux calculs du réseau. Utilisez un multiple de 32 entre 32 et 512. La valeur par défaut est 64. Un intervalle plus long coûte moins et adoucit les attaques rapides. partials Le nombre maximal de partiels joués. En jouer moins coûte moins et assombrit les notes graves. gainDb , velocityDb Le niveau, et la baisse des notes jouées sous la plus faible vélocité apprise. releaseSeconds La durée d’extinction d’une note quand le modèle n’a pas appris son relâchement. Remplacer le modèle pendant qu’il joue # Appelez setModel sur le thread de contrôle. Dès que la transition peut commencer, les notes en cours passent au nouveau modèle par un fondu enchaîné de 20 ms. Si une transition est déjà en cours, la demande la plus récente attend. Appelez freeUnused sur le thread de contrôle pour libérer les anciens modèles. L’appel suivant à setModel effectue aussi ce nettoyage. .\\build\\windows-x64\\Release\\play_model.exe examples/clarinet.cynam build/chord.wav #include <cynam/CyNAM.h> bool open(std::span<const std::byte> bytes, double sampleRate, cynam::Instrument& instrument) { std::shared_ptr<const cynam::Model> model; return cynam::Model::load(bytes, model) == cynam::Status::ok && instrument.prepare(sampleRate, {.polyphony = 16}) == cynam::Status::ok && instrument.setModel(model) == cynam::Status::ok; } #include <array> #include <cynam/CyNAM.h> void callback(cynam::Instrument& instrument, float* const* channels, std::size_t frames) { using cynam::NoteEvent; const std::array events{NoteEvent::on(0, 60, 60.0f, 0.8f), NoteEvent::toPitch(frames / 2, 60, 60.5f)}; const auto status = instrument.process(cydsp::AudioBlock<float>(channels, 2, frames), events); // En cas d’échec, la sortie reste intacte. L’application peut la mettre à zéro ici. }",
+      "headings": [
+        {
+          "id": "chord",
+          "text": "Entendre un accord",
+          "level": 2
+        },
+        {
+          "id": "prepare",
+          "text": "Charger et préparer",
+          "level": 2
+        },
+        {
+          "id": "notes",
+          "text": "Envoyer les notes",
+          "level": 2
+        },
+        {
+          "id": "quality",
+          "text": "Alléger le calcul",
+          "level": 2
+        },
+        {
+          "id": "replace",
+          "text": "Remplacer le modèle pendant qu’il joue",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4",
+        "code-2-L5",
+        "code-2-L6",
+        "code-2-L7",
+        "code-2-L8",
+        "code-3-L1",
+        "code-3-L2",
+        "code-3-L3",
+        "code-3-L4",
+        "code-3-L5",
+        "code-3-L6",
+        "code-3-L7",
+        "code-3-L8",
+        "code-3-L9",
+        "code-3-L10"
+      ],
+      "searchSections": [
+        {
+          "anchor": "chord",
+          "start": 21,
+          "end": 371
+        },
+        {
+          "anchor": "prepare",
+          "start": 394,
+          "end": 1117
+        },
+        {
+          "anchor": "notes",
+          "start": 1138,
+          "end": 2530
+        },
+        {
+          "anchor": "quality",
+          "start": 2551,
+          "end": 3135
+        },
+        {
+          "anchor": "replace",
+          "start": 3177,
+          "end": 3542
+        }
+      ],
+      "languages": [
+        "powershell",
+        "cpp"
+      ],
+      "code": ".\\build\\windows-x64\\Release\\play_model.exe examples/clarinet.cynam build/chord.wav\n#include <cynam/CyNAM.h>\n\nbool open(std::span<const std::byte> bytes, double sampleRate, cynam::Instrument& instrument) {\n    std::shared_ptr<const cynam::Model> model;\n    return cynam::Model::load(bytes, model) == cynam::Status::ok &&\n           instrument.prepare(sampleRate, {.polyphony = 16}) == cynam::Status::ok &&\n           instrument.setModel(model) == cynam::Status::ok;\n}\n#include <array>\n#include <cynam/CyNAM.h>\n\nvoid callback(cynam::Instrument& instrument, float* const* channels, std::size_t frames) {\n    using cynam::NoteEvent;\n    const std::array events{NoteEvent::on(0, 60, 60.0f, 0.8f),\n                            NoteEvent::toPitch(frames / 2, 60, 60.5f)};\n    const auto status = instrument.process(cydsp::AudioBlock<float>(channels, 2, frames), events);\n    // En cas d’échec, la sortie reste intacte. L’application peut la mettre à zéro ici.\n}",
+      "assets": [],
+      "links": [
+        "#/fr/build/windows",
+        "#/fr/errors/load"
+      ],
+      "kind": "guide",
+      "revision": "ecfa99ae7b26"
     },
     {
       "id": "run",
@@ -607,8 +1017,8 @@
       "description": "Chargez les octets, préparez une voix et traitez des trames ou des blocs audio.",
       "section": "Premiers pas",
       "parent": "overview",
-      "order": 4,
-      "sourceRevision": "1",
+      "order": 6,
+      "sourceRevision": "2",
       "previous": "export",
       "next": "errors",
       "locale": "fr",
@@ -685,12 +1095,12 @@
       "title": "Explorer les essais sonores",
       "description": "Comparez échantillons et partiels à partir des mesures de clarinette, de flûte et de piano.",
       "section": "Référence",
-      "order": 6,
-      "sourceRevision": "1",
+      "order": 8,
+      "sourceRevision": "2",
       "previous": "errors",
       "locale": "fr",
-      "html": "<h2 id=\"methods\">Que prédisent A et B ?<a class=\"heading-anchor\" href=\"#/fr/trial/methods\" aria-label=\"Lien vers Que prédisent A et B ?\">#</a></h2><p>Les deux méthodes utilisent la note, la vélocité et le temps écoulé. Elles diffèrent par la sortie du réseau.</p>\n<table>\n<thead>\n<tr>\n<th>Méthode</th>\n<th>Sortie</th>\n<th>Ce que l’application doit fournir</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>Un échantillon audio par calcul</td>\n<td>Les signaux d’oscillateurs et de bruit à la fréquence audio.</td>\n</tr>\n<tr>\n<td>B</td>\n<td>Les niveaux de 96 partiels et de 24 bandes de bruit</td>\n<td>Un banc d’oscillateurs et de filtres de bruit qui interpole les niveaux.</td>\n</tr>\n</tbody></table>\n<p>Les fichiers <code>.cydn</code> de <code>trial/results/</code> contiennent uniquement les réseaux. Aucun des essais ne définit un fichier d’instrument complet. Le choix de la méthode reste ouvert.</p>\n<h2 id=\"compare\">Lire les mesures<a class=\"heading-anchor\" href=\"#/fr/trial/compare\" aria-label=\"Lien vers Lire les mesures\">#</a></h2><p>Ouvrez <code>trial/results/measures-clarinet.json</code>. Dans <code>networks</code>, vérifiez <code>inputs</code>, <code>outputs</code> et <code>bytes</code> avant de charger un fichier. Dans <code>rows</code>, comparez les entrées ayant les mêmes valeurs de <code>note</code> et de <code>split</code>. Plus la valeur de <code>band</code> est basse, plus le son est proche de l’enregistrement en dB par tiers d’octave.</p>\n<p>Choisissez <code>pitch</code> pour une hauteur absente de l’apprentissage ou <code>velocity</code> pour une vélocité absente. Comparez <code>A</code> et <code>B</code> à <code>harmonic</code>, le modèle classique de référence. Consultez les autres entraînements (<code>A2</code>, <code>B2</code> et <code>B3</code>) avant d’interpréter un faible écart.</p>\n<p>Avec NumPy et PyTorch dans l’environnement du projet, lancez <code>.\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet</code> pour afficher un résumé. La lecture des mesures existantes ne nécessite aucune banque sonore. Les entraînements et les exemples d’écoute utilisent les enregistrements locaux de VSCO et de VCSL.</p>\n",
-      "text": "Que prédisent A et B ? # Les deux méthodes utilisent la note, la vélocité et le temps écoulé. Elles diffèrent par la sortie du réseau. Méthode Sortie Ce que l’application doit fournir A Un échantillon audio par calcul Les signaux d’oscillateurs et de bruit à la fréquence audio. B Les niveaux de 96 partiels et de 24 bandes de bruit Un banc d’oscillateurs et de filtres de bruit qui interpole les niveaux. Les fichiers .cydn de trial/results/ contiennent uniquement les réseaux. Aucun des essais ne définit un fichier d’instrument complet. Le choix de la méthode reste ouvert. Lire les mesures # Ouvrez trial/results/measures-clarinet.json . Dans networks , vérifiez inputs , outputs et bytes avant de charger un fichier. Dans rows , comparez les entrées ayant les mêmes valeurs de note et de split . Plus la valeur de band est basse, plus le son est proche de l’enregistrement en dB par tiers d’octave. Choisissez pitch pour une hauteur absente de l’apprentissage ou velocity pour une vélocité absente. Comparez A et B à harmonic , le modèle classique de référence. Consultez les autres entraînements ( A2 , B2 et B3 ) avant d’interpréter un faible écart. Avec NumPy et PyTorch dans l’environnement du projet, lancez .\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet pour afficher un résumé. La lecture des mesures existantes ne nécessite aucune banque sonore. Les entraînements et les exemples d’écoute utilisent les enregistrements locaux de VSCO et de VCSL.",
+      "html": "<h2 id=\"methods\">Que prédisent A et B ?<a class=\"heading-anchor\" href=\"#/fr/trial/methods\" aria-label=\"Lien vers Que prédisent A et B ?\">#</a></h2><p>Les deux méthodes utilisent la note, la vélocité et le temps écoulé. Elles diffèrent par la sortie du réseau.</p>\n<table>\n<thead>\n<tr>\n<th>Méthode</th>\n<th>Sortie</th>\n<th>Ce que l’application doit fournir</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>A</td>\n<td>Un échantillon audio par calcul</td>\n<td>Les signaux d’oscillateurs et de bruit à la fréquence audio.</td>\n</tr>\n<tr>\n<td>B</td>\n<td>Les niveaux de 96 partiels et de 24 bandes de bruit</td>\n<td>Un banc d’oscillateurs et de filtres de bruit qui interpole les niveaux.</td>\n</tr>\n</tbody></table>\n<p>Les fichiers <code>.cydn</code> de <code>trial/results/</code> contiennent uniquement les réseaux. La méthode B a été choisie le 27 décembre 2026. Elle est devenue le format <code>.cynam</code> et <a href=\"#/fr/play\">l’instrument</a>. Ces scripts et ces mesures gardent la trace de l’essai.</p>\n<h2 id=\"compare\">Lire les mesures<a class=\"heading-anchor\" href=\"#/fr/trial/compare\" aria-label=\"Lien vers Lire les mesures\">#</a></h2><p>Ouvrez <code>trial/results/measures-clarinet.json</code>. Dans <code>networks</code>, vérifiez <code>inputs</code>, <code>outputs</code> et <code>bytes</code> avant de charger un fichier. Dans <code>rows</code>, comparez les entrées ayant les mêmes valeurs de <code>note</code> et de <code>split</code>. Plus la valeur de <code>band</code> est basse, plus le son est proche de l’enregistrement en dB par tiers d’octave.</p>\n<p>Choisissez <code>pitch</code> pour une hauteur absente de l’apprentissage ou <code>velocity</code> pour une vélocité absente. Comparez <code>A</code> et <code>B</code> à <code>harmonic</code>, le modèle classique de référence. Consultez les autres entraînements (<code>A2</code>, <code>B2</code> et <code>B3</code>) avant d’interpréter un faible écart.</p>\n<p>Avec NumPy et PyTorch dans l’environnement du projet, lancez <code>.\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet</code> pour afficher un résumé. La lecture des mesures existantes ne nécessite aucune banque sonore. Les entraînements et les exemples d’écoute utilisent les enregistrements locaux de VSCO et de VCSL.</p>\n",
+      "text": "Que prédisent A et B ? # Les deux méthodes utilisent la note, la vélocité et le temps écoulé. Elles diffèrent par la sortie du réseau. Méthode Sortie Ce que l’application doit fournir A Un échantillon audio par calcul Les signaux d’oscillateurs et de bruit à la fréquence audio. B Les niveaux de 96 partiels et de 24 bandes de bruit Un banc d’oscillateurs et de filtres de bruit qui interpole les niveaux. Les fichiers .cydn de trial/results/ contiennent uniquement les réseaux. La méthode B a été choisie le 27 décembre 2026. Elle est devenue le format .cynam et l’instrument . Ces scripts et ces mesures gardent la trace de l’essai. Lire les mesures # Ouvrez trial/results/measures-clarinet.json . Dans networks , vérifiez inputs , outputs et bytes avant de charger un fichier. Dans rows , comparez les entrées ayant les mêmes valeurs de note et de split . Plus la valeur de band est basse, plus le son est proche de l’enregistrement en dB par tiers d’octave. Choisissez pitch pour une hauteur absente de l’apprentissage ou velocity pour une vélocité absente. Comparez A et B à harmonic , le modèle classique de référence. Consultez les autres entraînements ( A2 , B2 et B3 ) avant d’interpréter un faible écart. Avec NumPy et PyTorch dans l’environnement du projet, lancez .\\.venv\\Scripts\\python.exe -B trial/report.py tables clarinet pour afficher un résumé. La lecture des mesures existantes ne nécessite aucune banque sonore. Les entraînements et les exemples d’écoute utilisent les enregistrements locaux de VSCO et de VCSL.",
       "headings": [
         {
           "id": "methods",
@@ -708,20 +1118,22 @@
         {
           "anchor": "methods",
           "start": 25,
-          "end": 576
+          "end": 634
         },
         {
           "anchor": "compare",
-          "start": 596,
-          "end": 1473
+          "start": 654,
+          "end": 1531
         }
       ],
       "languages": [],
       "code": "",
       "assets": [],
-      "links": [],
+      "links": [
+        "#/fr/play"
+      ],
       "kind": "guide",
-      "revision": "2a48e64c7c36"
+      "revision": "6cbd63e90c3a"
     }
   ]
 }

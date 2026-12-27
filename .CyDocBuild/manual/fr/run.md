@@ -4,8 +4,8 @@ title: Exécuter le réseau en C++
 description: Chargez les octets, préparez une voix et traitez des trames ou des blocs audio.
 section: Premiers pas
 parent: overview
-order: 4
-sourceRevision: 1
+order: 6
+sourceRevision: 2
 previous: export
 next: errors
 ---

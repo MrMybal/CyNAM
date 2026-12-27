@@ -4,9 +4,9 @@ title: Exporter avec NumPy
 description: Choisissez les dimensions, vérifiez les valeurs de référence et créez un fichier CYDN.
 section: Premiers pas
 parent: overview
-order: 3
-sourceRevision: 1
-previous: build
+order: 5
+sourceRevision: 2
+previous: play
 next: run
 ---
 
